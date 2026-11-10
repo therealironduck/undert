@@ -27,7 +27,7 @@ Titel und die Undert-Wortmarke verwenden [Trykker](https://fonts.google.com/spec
 | Haupttitel                 | `font-heading text-4xl sm:text-6xl tracking-tight text-white`                                      |
 | Abschnittstitel            | `font-heading text-2xl tracking-tight`                                                             |
 | Begleittext                | `text-sm leading-relaxed text-neutral-400`                                                         |
-| Zahlen und kleine Labels   | `text-xs` in Overpass, Labels bei Bedarf mit `uppercase tracking-widest`                            |
+| Zahlen und kleine Labels   | `text-xs` in Overpass, Labels bei Bedarf mit `uppercase tracking-widest`                           |
 | Primäre Aktion             | `bg-white text-neutral-950 rounded-lg`, Hover mit `bg-neutral-200`                                 |
 | Sekundäre Aktion           | `bg-neutral-900 border border-neutral-700 rounded-lg`, Hover mit `bg-neutral-800`                  |
 | Fortschrittsbalken         | `h-1.5 rounded-full`, neutrale dunkle Spur und helle Füllung, ergänzt durch Zähler und Prozentwert |
