@@ -1,8 +1,8 @@
 <x-signed-in-layout title="Settings">
     <div class="mx-auto flex max-w-3xl flex-col gap-8">
         <div class="flex flex-col gap-2">
-            <p class="font-mono text-xs uppercase tracking-widest text-neutral-400">Your account</p>
-            <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl">Settings</h1>
+            <p class="text-xs uppercase tracking-widest text-neutral-400">Your account</p>
+            <h1 class="font-heading text-4xl tracking-tight text-white sm:text-6xl">Settings</h1>
         </div>
 
         @if (session('status'))
@@ -15,7 +15,7 @@
 
         <section aria-labelledby="steam-account-title" class="flex flex-col gap-6 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 sm:p-8">
             <div class="flex flex-col gap-1">
-                <h2 id="steam-account-title" class="text-xl font-semibold text-white">Attached Steam account</h2>
+                <h2 id="steam-account-title" class="font-heading text-xl text-white">Attached Steam account</h2>
                 <p class="text-sm text-neutral-400">Your Undert profile is linked to this Steam account.</p>
             </div>
 
@@ -25,7 +25,7 @@
                 @endif
                 <div class="min-w-0">
                     <p class="truncate font-medium text-white">{{ auth()->user()->name }}</p>
-                    <p class="font-mono text-xs text-neutral-400">Steam ID: {{ auth()->user()->steam_id }}</p>
+                    <p class="text-xs text-neutral-400">Steam ID: {{ auth()->user()->steam_id }}</p>
                 </div>
                 <a href="{{ auth()->user()->profile_url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-white underline underline-offset-4 hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">View on Steam</a>
             </div>
@@ -38,7 +38,7 @@
 
         <section aria-labelledby="delete-account-title" class="flex flex-col gap-4 rounded-2xl border border-red-950 bg-neutral-900 p-6 sm:p-8" x-data>
             <div class="flex flex-col gap-1">
-                <h2 id="delete-account-title" class="text-xl font-semibold text-white">Delete account</h2>
+                <h2 id="delete-account-title" class="font-heading text-xl text-white">Delete account</h2>
                 <p class="text-sm text-neutral-400">This permanently removes your Undert account and its data.</p>
             </div>
 
@@ -49,7 +49,7 @@
             <dialog x-ref="deleteDialog" aria-labelledby="confirm-delete-title" aria-describedby="confirm-delete-description" class="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-neutral-700 bg-neutral-900 p-6 text-neutral-100 shadow-2xl backdrop:bg-black/75 sm:p-8">
                 <div class="flex flex-col gap-5">
                     <div class="flex flex-col gap-2">
-                        <h3 id="confirm-delete-title" class="text-xl font-semibold text-white">Delete your account?</h3>
+                        <h3 id="confirm-delete-title" class="font-heading text-xl text-white">Delete your account?</h3>
                         <p id="confirm-delete-description" class="text-sm leading-relaxed text-neutral-400">Your account and its data will be permanently deleted. This cannot be undone.</p>
                     </div>
                     <div class="flex flex-wrap justify-end gap-3">

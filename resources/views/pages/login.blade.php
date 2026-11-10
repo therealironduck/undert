@@ -2,9 +2,9 @@
     <main class="mx-auto flex min-h-screen w-full items-center justify-center px-5 py-12 sm:px-8">
         <section class="flex w-full max-w-lg flex-col gap-9 rounded-2xl border border-neutral-800 bg-neutral-900 p-8 sm:p-10" aria-labelledby="login-title">
             <div class="flex flex-col gap-7">
-                <p class="text-2xl font-bold tracking-tight text-white">Undert<span class="text-neutral-500">.</span></p>
+                <p class="font-heading text-2xl tracking-tight text-white">Undert<span class="text-neutral-500">.</span></p>
                 <div class="flex flex-col gap-4">
-                    <h1 id="login-title" class="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl">Find your next win.</h1>
+                    <h1 id="login-title" class="font-heading text-4xl leading-tight tracking-tight text-white sm:text-5xl">Find your next win.</h1>
                     <p class="max-w-sm text-base leading-relaxed text-neutral-400">Keep up to three Steam games in focus and choose the achievement you want to unlock next.</p>
                 </div>
             </div>
