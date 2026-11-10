@@ -74,5 +74,4 @@ publish:
 # # Restart sub-services running on the application. Needed when code is changed which is handled by those services
 [group('utilities')]
 reload:
-    # php artisan reverb:restart
-    # php artisan pulse:restart
+    php artisan horizon:terminate
