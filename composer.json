@@ -15,6 +15,7 @@
         "laravel/horizon": "^5.51",
         "laravel/nightwatch": "^1.30",
         "laravel/socialite": "^5.29",
+        "laravel/telescope": "^5.28",
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.4",
         "socialiteproviders/steam": "^4.6"

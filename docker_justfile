@@ -69,7 +69,7 @@ queue:
 # # Publish third-party dependencies. Run after `composer update`
 [group('utilities')]
 publish:
-    # php artisan telescope:publish
+    php artisan telescope:publish
 
 # # Restart sub-services running on the application. Needed when code is changed which is handled by those services
 [group('utilities')]

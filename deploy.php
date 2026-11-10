@@ -30,6 +30,7 @@ task('mc:info', function () {
 
 task('mc:reload', function () {
     run('cluster-control php:reload C-6 srv-a');
+    run('cluster-control supervisor:group:restart C-6 srv-a --group_name=undert');
 })->desc('Reload maxcluster services')->verbose();
 
 task('mc:logout', function () {

@@ -13,6 +13,7 @@
         "configuring-horizon",
         "configure-nightwatch",
         "socialite-development",
+        "telescope-debugging",
         "livewire-development",
         "tailwindcss-development"
     ]
