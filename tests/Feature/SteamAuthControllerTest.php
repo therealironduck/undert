@@ -1,0 +1,71 @@
+<?php
+
+use App\Models\User;
+use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\User as TwoUser;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertAuthenticatedAs;
+use function Pest\Laravel\get;
+
+it('redirects guests to Steam authentication', function (): void {
+    Socialite::fake('steam');
+
+    get(route('auth.redirect'))->assertRedirect('https://socialite.fake/steam/authorize');
+});
+
+it('creates and signs in a user from the Steam callback', function (): void {
+    Socialite::fake('steam', TwoUser::fake([
+        'id'         => '76561198000000001',
+        'nickname'   => 'Uru Puru',
+        'avatar'     => 'https://example.com/avatar.jpg',
+        'profileurl' => 'https://steamcommunity.com/profiles/76561198000000001',
+    ]));
+
+    get(route('auth.callback'))->assertRedirect('/dashboard');
+
+    $user = User::whereSteamId('76561198000000001')->first();
+    expect($user)->not->toBeNull()
+        ->and($user->name)->toBe('Uru Puru')
+        ->and($user->avatar)->toBe('https://example.com/avatar.jpg')
+        ->and($user->profile_url)->toBe('https://steamcommunity.com/profiles/76561198000000001');
+
+    assertAuthenticatedAs($user);
+});
+
+it('updates and signs in a returning Steam user', function (): void {
+    $user = User::factory()->create([
+        'steam_id' => '76561198000000001',
+        'name'     => 'Old Name',
+    ]);
+
+    Socialite::fake('steam', TwoUser::fake([
+        'id'         => '76561198000000001',
+        'nickname'   => 'New Name',
+        'avatar'     => 'https://example.com/new-avatar.jpg',
+        'profileurl' => 'https://steamcommunity.com/profiles/76561198000000001',
+    ]));
+
+    get(route('auth.callback'))->assertRedirect('/dashboard');
+
+    $user->refresh();
+
+    expect($user->name)->toBe('New Name')
+        ->and($user->avatar)->toBe('https://example.com/new-avatar.jpg')
+        ->and($user->profile_url)->toBe('https://steamcommunity.com/profiles/76561198000000001')
+        ->and(User::count())->toBe(1);
+
+    assertAuthenticatedAs($user);
+});
+
+it('redirects signed-in users away from Steam authentication routes', function (string $routeName): void {
+    $user = User::factory()->create();
+
+    actingAs($user)->get(route($routeName))->assertRedirect(route('dashboard'));
+
+    assertAuthenticatedAs($user);
+    expect(User::count())->toBe(1);
+})->with([
+    'redirect' => 'auth.redirect',
+    'callback' => 'auth.callback',
+]);

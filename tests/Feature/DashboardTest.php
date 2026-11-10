@@ -15,6 +15,7 @@ test('authenticated users can visit the dashboard', function () {
 
     get(route('dashboard'))
         ->assertOk()
+        ->assertSee('<title>Dashboard · Undert</title>', false)
         ->assertSee('wire:id=', false)
         ->assertSee('aria-label="Main navigation"', false)
         ->assertSee('aria-current="page"', false)

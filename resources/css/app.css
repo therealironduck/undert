@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Overpass", sans-serif;
+    --font-heading: "Trykker", serif;
+}

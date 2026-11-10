@@ -1,10 +1,10 @@
 @props(['title'])
 
-<x-base-layout :title="$title" livewire>
+<x-base-layout :title="$title.' · Undert'" livewire>
     <div class="min-h-screen">
         <header class="border-b border-neutral-800 bg-neutral-950">
             <div class="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-4 px-5 py-4 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-                <a href="{{ route('dashboard') }}" class="w-fit rounded-lg text-2xl font-bold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="Undert Dashboard">Undert</a>
+                <a href="{{ route('dashboard') }}" class="font-heading w-fit rounded-lg text-2xl tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="Undert Dashboard">Undert</a>
 
                 <nav aria-label="Main navigation" class="col-span-2 row-start-2 flex items-center gap-6 text-sm md:col-span-1 md:col-start-2 md:row-start-1">
                     <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif class="border-b-2 py-2 font-medium transition-colors focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none {{ request()->routeIs('dashboard') ? 'border-white text-white' : 'border-transparent text-neutral-400 hover:text-white' }}">Dashboard</a>
@@ -16,7 +16,7 @@
                         @if (auth()->user()->avatar)
                             <img src="{{ auth()->user()->avatar }}" alt="" class="size-8 shrink-0 rounded-full bg-neutral-800 object-cover">
                         @else
-                            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-800 font-mono text-xs text-white" aria-hidden="true">{{ mb_substr(auth()->user()->name, 0, 1) }}</span>
+                            <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-800 text-xs text-white" aria-hidden="true">{{ mb_substr(auth()->user()->name, 0, 1) }}</span>
                         @endif
                         <span class="truncate">{{ auth()->user()->name }}</span>
                         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" class="size-4 shrink-0 text-neutral-400" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg>

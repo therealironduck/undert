@@ -8,19 +8,14 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    public function edit(): Response
+    public function edit(): View
     {
-        // TODO
-        return new Response('todo');
-
-        // return Inertia::render('settings/Profile', [
-        // 'status' => $request->session()->get('status'),
-        // ]);
+        return view('pages.settings.profile');
     }
 
     public function destroy(Request $request): RedirectResponse

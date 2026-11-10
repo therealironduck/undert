@@ -15,17 +15,19 @@ Diese Datei beschreibt das aktuelle Mockup und gibt Leitplanken für neue Entwü
 
 Neutraler Schwarz-Weiß-Dark-Mode. Graustufen, Bildausschnitte und Typografie geben den Ansichten Hierarchie. Spielbanner sind entsättigt. Steam-Achievement-Icons bleiben bei freigeschalteten Achievements erkennbar und können dort ihre Originalfarben behalten. Offene Achievements haben ein Schloss und gedämpfte Icons.
 
-Verwende ausschließlich Standard-Utilities und Standard-Tokens von Tailwind CSS. Halte die Oberfläche in der Palette `neutral`, Schwarz und Weiß. Wiederverwende vorhandene Buttons, Icons und Fortschrittsanzeigen. Das aktuelle Mockup verwendet Tailwind CSS v4.
+Verwende für Layout, Abstände und Farben Standard-Utilities und Standard-Tokens von Tailwind CSS. Halte die Oberfläche in der Palette `neutral`, Schwarz und Weiß. Wiederverwende vorhandene Buttons, Icons und Fortschrittsanzeigen. Das aktuelle Mockup verwendet Tailwind CSS v4.
+
+Titel und die Undert-Wortmarke verwenden [Trykker](https://fonts.google.com/specimen/Trykker?preview.script=Latn) über `font-heading` in der verfügbaren regulären Stärke. Fließtext, Navigation, Buttons, Labels und Zahlen verwenden [Overpass](https://fonts.google.com/specimen/Overpass) über die globale `font-sans`-Schrift. Die Schriften werden über den Vite-Font-Provider geladen.
 
 | Element                    | Richtwert                                                                                          |
 | -------------------------- | -------------------------------------------------------------------------------------------------- |
 | App-Hintergrund            | `bg-neutral-950 text-neutral-100`                                                                  |
 | Karten und Dialoge         | `bg-neutral-900 border border-neutral-800 rounded-2xl`                                             |
 | Verschachteltes Ziel-Panel | `bg-neutral-950 border border-neutral-800 rounded-xl p-3`                                          |
-| Haupttitel                 | `text-4xl sm:text-6xl font-bold tracking-tight text-white`                                         |
-| Abschnittstitel            | `text-2xl font-bold tracking-tight`                                                                |
+| Haupttitel                 | `font-heading text-4xl sm:text-6xl tracking-tight text-white`                                      |
+| Abschnittstitel            | `font-heading text-2xl tracking-tight`                                                             |
 | Begleittext                | `text-sm leading-relaxed text-neutral-400`                                                         |
-| Zahlen und kleine Labels   | `font-mono text-xs`, Labels bei Bedarf mit `uppercase tracking-widest`                             |
+| Zahlen und kleine Labels   | `text-xs` in Overpass, Labels bei Bedarf mit `uppercase tracking-widest`                           |
 | Primäre Aktion             | `bg-white text-neutral-950 rounded-lg`, Hover mit `bg-neutral-200`                                 |
 | Sekundäre Aktion           | `bg-neutral-900 border border-neutral-700 rounded-lg`, Hover mit `bg-neutral-800`                  |
 | Fortschrittsbalken         | `h-1.5 rounded-full`, neutrale dunkle Spur und helle Füllung, ergänzt durch Zähler und Prozentwert |
