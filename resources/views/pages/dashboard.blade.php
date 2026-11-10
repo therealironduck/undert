@@ -3,7 +3,7 @@
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
-new #[Layout('components.signed-in-layout', ['title' => 'Dashboard · Undert'])] class extends Component {};
+new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class extends Component {};
 ?>
 
 <div class="flex flex-col gap-8">

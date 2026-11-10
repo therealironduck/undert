@@ -1,6 +1,6 @@
 @props(['title'])
 
-<x-base-layout :title="$title" livewire>
+<x-base-layout :title="$title.' · Undert'" livewire>
     <div class="min-h-screen">
         <header class="border-b border-neutral-800 bg-neutral-950">
             <div class="mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-4 px-5 py-4 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
