@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Settings;
 
 use App\Http\Controllers\Controller;
+use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,7 +52,9 @@ class SteamAccountController extends Controller
             'profile_url' => $steamUser->getRaw()['profileurl'],
         ]);
 
+        FetchUserSteamGames::dispatch($user);
+
         return redirect()->route('profile.edit')
-            ->with('status', 'Steam account data refreshed.');
+            ->with('status', 'Steam account refreshed. Your games are updating.');
     }
 }

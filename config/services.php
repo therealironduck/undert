@@ -19,6 +19,6 @@ return [
     'steam' => [
         'client_id'     => null,
         'client_secret' => env('STEAM_CLIENT_SECRET'),
-        'redirect'      => '/auth/callback', // env('STEAM_REDIRECT_URI'),
+        'redirect'      => '/auth/callback',
     ],
 ];

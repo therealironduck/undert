@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
@@ -32,6 +33,7 @@ class SteamAuthController extends Controller
         ]);
 
         Auth::login($user);
+        FetchUserSteamGames::dispatch($user);
 
         return redirect('/dashboard');
     }

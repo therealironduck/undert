@@ -23,7 +23,12 @@ class User extends Authenticatable
     /** @return BelongsToMany<SteamGame, $this> */
     public function steamGames(): BelongsToMany
     {
-        return $this->belongsToMany(SteamGame::class);
+        return $this->belongsToMany(SteamGame::class)->withPivot([
+            'focused_at',
+            'achievement_total',
+            'achievement_unlocked',
+            'achievements_fetched_at',
+        ]);
     }
 
     /** @return array<string, class-string<UserFetchStatus>> */

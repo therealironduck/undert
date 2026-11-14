@@ -8,7 +8,7 @@
 
                 <nav aria-label="Main navigation" class="col-span-2 row-start-2 flex items-center gap-6 text-sm md:col-span-1 md:col-start-2 md:row-start-1">
                     <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif class="border-b-2 py-2 font-medium transition-colors focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none {{ request()->routeIs('dashboard') ? 'border-white text-white' : 'border-transparent text-neutral-400 hover:text-white' }}">Dashboard</a>
-                    <span aria-disabled="true" class="border-b-2 border-transparent py-2 text-neutral-500">Library</span>
+                    <a href="{{ route('library') }}" @if (request()->routeIs('library')) aria-current="page" @endif class="border-b-2 py-2 font-medium transition-colors focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none {{ request()->routeIs('library') ? 'border-white text-white' : 'border-transparent text-neutral-400 hover:text-white' }}">Library</a>
                 </nav>
 
                 <div x-data="{ profileOpen: false }" @keydown.escape.window="if (profileOpen) { profileOpen = false; $refs.profileButton.focus() }" @click.outside="profileOpen = false" class="relative col-start-2 row-start-1 justify-self-end md:col-start-3">

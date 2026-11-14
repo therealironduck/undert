@@ -1,6 +1,8 @@
 <?php
 
+use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as TwoUser;
 
@@ -23,6 +25,7 @@ it('refreshes the attached Steam account after authentication', function (): voi
         'steam_id' => '76561198000000001',
         'name'     => 'Old Name',
     ]);
+    Queue::fake([FetchUserSteamGames::class]);
     Socialite::fake('steam', TwoUser::fake([
         'id'         => '76561198000000001',
         'nickname'   => 'New Name',
@@ -32,7 +35,7 @@ it('refreshes the attached Steam account after authentication', function (): voi
 
     actingAs($user)->get(route('profile.steam.callback'))
         ->assertRedirect(route('profile.edit'))
-        ->assertSessionHas('status', 'Steam account data refreshed.');
+        ->assertSessionHas('status', 'Steam account refreshed. Your games are updating.');
 
     $user->refresh();
     expect($user->name)->toBe('New Name')
@@ -40,6 +43,7 @@ it('refreshes the attached Steam account after authentication', function (): voi
         ->and($user->profile_url)->toBe('https://steamcommunity.com/profiles/76561198000000001')
         ->and(User::count())->toBe(1);
     assertAuthenticatedAs($user);
+    Queue::assertPushed(FetchUserSteamGames::class, 1);
 });
 
 it('keeps the attached account unchanged when a different Steam account signs in', function (): void {
@@ -47,6 +51,7 @@ it('keeps the attached account unchanged when a different Steam account signs in
         'steam_id' => '76561198000000001',
         'name'     => 'Original Name',
     ]);
+    Queue::fake([FetchUserSteamGames::class]);
     Socialite::fake('steam', TwoUser::fake([
         'id'         => '76561198000000002',
         'nickname'   => 'Other Player',
@@ -61,6 +66,7 @@ it('keeps the attached account unchanged when a different Steam account signs in
     expect($user->fresh()->name)->toBe('Original Name')
         ->and(User::count())->toBe(1);
     assertAuthenticatedAs($user);
+    Queue::assertNotPushed(FetchUserSteamGames::class);
 });
 
 it('requires authentication for both Steam refresh endpoints', function (string $routeName, string $method): void {

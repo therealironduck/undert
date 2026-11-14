@@ -3,6 +3,7 @@
 use App\Models\User;
 
 use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertAuthenticatedAs;
 use function Pest\Laravel\assertGuest;
 use function Pest\Laravel\get;
 
@@ -21,6 +22,51 @@ it('shows guests the Steam sign-in page', function (): void {
         ->assertOk()
         ->assertSee('Sign in with Steam')
         ->assertSee(route('auth.redirect'));
+});
+
+it('shows local guests a link to sign in as the first user', function (): void {
+    app()->instance('env', 'local');
+
+    get(route('login'))
+        ->assertOk()
+        ->assertSee('Sign in as first user (local only)')
+        ->assertSee(route('auth.local'));
+});
+
+it('does not show the local sign-in link outside the local environment', function (): void {
+    app()->instance('env', 'production');
+
+    get(route('login'))
+        ->assertOk()
+        ->assertDontSee('Sign in as first user (local only)')
+        ->assertDontSee(route('auth.local'));
+});
+
+it('signs in as the first user in the local environment', function (): void {
+    app()->instance('env', 'local');
+    $firstUser = User::factory()->create();
+    User::factory()->create();
+
+    get(route('auth.local'))->assertRedirect(route('dashboard'));
+
+    assertAuthenticatedAs($firstUser);
+});
+
+it('returns not found for local sign-in when no user exists', function (): void {
+    app()->instance('env', 'local');
+
+    get(route('auth.local'))->assertNotFound();
+
+    assertGuest();
+});
+
+it('does not allow local sign-in outside the local environment', function (): void {
+    app()->instance('env', 'production');
+    User::factory()->create();
+
+    get(route('auth.local'))->assertNotFound();
+
+    assertGuest();
 });
 
 it('redirects signed-in users away from the login page', function (): void {

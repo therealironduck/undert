@@ -1,6 +1,8 @@
 <?php
 
+use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as TwoUser;
 
@@ -15,6 +17,7 @@ it('redirects guests to Steam authentication', function (): void {
 });
 
 it('creates and signs in a user from the Steam callback', function (): void {
+    Queue::fake([FetchUserSteamGames::class]);
     Socialite::fake('steam', TwoUser::fake([
         'id'         => '76561198000000001',
         'nickname'   => 'Uru Puru',
@@ -31,6 +34,7 @@ it('creates and signs in a user from the Steam callback', function (): void {
         ->and($user->profile_url)->toBe('https://steamcommunity.com/profiles/76561198000000001');
 
     assertAuthenticatedAs($user);
+    Queue::assertPushed(FetchUserSteamGames::class, 1);
 });
 
 it('updates and signs in a returning Steam user', function (): void {
@@ -38,6 +42,7 @@ it('updates and signs in a returning Steam user', function (): void {
         'steam_id' => '76561198000000001',
         'name'     => 'Old Name',
     ]);
+    Queue::fake([FetchUserSteamGames::class]);
 
     Socialite::fake('steam', TwoUser::fake([
         'id'         => '76561198000000001',
@@ -56,6 +61,7 @@ it('updates and signs in a returning Steam user', function (): void {
         ->and(User::count())->toBe(1);
 
     assertAuthenticatedAs($user);
+    Queue::assertPushed(FetchUserSteamGames::class, 1);
 });
 
 it('redirects signed-in users away from Steam authentication routes', function (string $routeName): void {

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
 use App\Steam\SteamGameDto;
@@ -16,7 +17,7 @@ it('returns game DTOs from the owned games response', function (): void {
             'response' => [
                 'game_count' => 2,
                 'games'      => [
-                    ['appid' => 10, 'name' => 'Counter-Strike', 'playtime_forever' => 801],
+                    ['appid' => 10, 'name' => 'Counter-Strike', 'playtime_forever' => 801, 'img_icon_url' => str_repeat('a', 40)],
                     ['appid' => 20, 'name' => 'Team Fortress Classic', 'playtime_forever' => 0],
                 ],
             ],
@@ -26,7 +27,7 @@ it('returns game DTOs from the owned games response', function (): void {
     $games = Steam::getUserGames($user);
 
     expect($games)->toEqual([
-        new SteamGameDto(10, 'Counter-Strike'),
+        new SteamGameDto(10, 'Counter-Strike', str_repeat('a', 40)),
         new SteamGameDto(20, 'Team Fortress Classic'),
     ]);
 
@@ -36,11 +37,44 @@ it('returns game DTOs from the owned games response', function (): void {
         return $request->method() === 'GET'
             && parse_url($request->url(), PHP_URL_PATH) === '/IPlayerService/GetOwnedGames/v1'
             && $query === [
-                'key'             => 'test-api-key',
-                'steamid'         => '76561198000000001',
-                'include_appinfo' => '1',
+                'key'                       => 'test-api-key',
+                'steamid'                   => '76561198000000001',
+                'include_appinfo'           => '1',
+                'include_played_free_games' => '1',
             ];
     });
+});
+
+it('returns achievement progress from Steam', function (): void {
+    $user = User::factory()->make();
+    $game = SteamGame::factory()->make(['app_id' => 10]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([
+            'playerstats' => [
+                'success'      => true,
+                'achievements' => [
+                    ['apiname' => 'ONE', 'achieved' => 1],
+                    ['apiname' => 'TWO', 'achieved' => 0],
+                ],
+            ],
+        ]),
+    ]);
+
+    expect(Steam::getGameAchievementProgress($user, $game))->toBe(['unlocked' => 1, 'total' => 2]);
+});
+
+it('returns unavailable progress when Steam has no achievement data', function (): void {
+    $user = User::factory()->make();
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([
+            'playerstats' => ['success' => false],
+        ]),
+    ]);
+
+    expect(Steam::getGameAchievementProgress($user, $game))->toBeNull();
 });
 
 it('returns an empty array when Steam reports no games', function (): void {
