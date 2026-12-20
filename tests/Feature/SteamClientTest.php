@@ -5,6 +5,7 @@ use App\Models\User;
 use App\Steam\Steam;
 use App\Steam\SteamAchievementDto;
 use App\Steam\SteamGameDto;
+use App\Steam\SteamPlayerAchievementDto;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
@@ -63,6 +64,55 @@ it('returns achievement progress from Steam', function (): void {
     ]);
 
     expect(Steam::getGameAchievementProgress($user, $game))->toBe(['unlocked' => 1, 'total' => 2]);
+});
+
+it('returns player achievements with unlock times from Steam', function (): void {
+    config()->set('services.steam.client_secret', 'test-api-key');
+    $user = User::factory()->make(['steam_id' => '76561198063384779']);
+    $game = SteamGame::factory()->make(['app_id' => 1868140]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([
+            'playerstats' => [
+                'success'      => true,
+                'achievements' => [
+                    ['apiname' => 'Achievement_14130001', 'achieved' => 1, 'unlocktime' => 1788704674],
+                    ['apiname' => 'Achievement_14130002', 'achieved' => 0, 'unlocktime' => 0],
+                ],
+            ],
+        ]),
+    ]);
+
+    $achievements = Steam::getPlayerAchievements($user, $game);
+
+    expect($achievements)->toEqual([
+        new SteamPlayerAchievementDto('Achievement_14130001', true, 1788704674),
+        new SteamPlayerAchievementDto('Achievement_14130002', false, 0),
+    ]);
+    Http::assertSent(function (Request $request): bool {
+        parse_str(parse_url($request->url(), PHP_URL_QUERY) ?: '', $query);
+
+        return $request->method() === 'GET'
+            && parse_url($request->url(), PHP_URL_PATH) === '/ISteamUserStats/GetPlayerAchievements/v1'
+            && $query === ['key' => 'test-api-key', 'steamid' => '76561198063384779', 'appid' => '1868140'];
+    });
+});
+
+it('rejects invalid player unlock times', function (): void {
+    $user = User::factory()->make();
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([
+            'playerstats' => [
+                'success'      => true,
+                'achievements' => [['apiname' => 'ONE', 'achieved' => 1, 'unlocktime' => 'yesterday']],
+            ],
+        ]),
+    ]);
+
+    expect(fn (): ?array => Steam::getPlayerAchievements($user, $game))
+        ->toThrow(UnexpectedValueException::class, 'Steam returned invalid achievement data.');
 });
 
 it('returns game achievements from the Steam schema', function (): void {

@@ -50,6 +50,20 @@ class SteamClient
     /** @return array{unlocked: int, total: int}|null */
     public function getGameAchievementProgress(User $user, SteamGame $game): ?array
     {
+        $achievements = $this->getPlayerAchievements($user, $game);
+
+        if ($achievements === null) {
+            return null;
+        }
+
+        $unlocked = count(array_filter($achievements, fn (SteamPlayerAchievementDto $achievement): bool => $achievement->achieved));
+
+        return ['unlocked' => $unlocked, 'total' => count($achievements)];
+    }
+
+    /** @return array<SteamPlayerAchievementDto>|null */
+    public function getPlayerAchievements(User $user, SteamGame $game): ?array
+    {
         $response = Http::connectTimeout(3)
             ->timeout(15)
             ->get('https://api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1', [
@@ -74,17 +88,28 @@ class SteamClient
             return null;
         }
 
-        $unlocked = 0;
+        $names = [];
+        $playerAchievements = [];
 
         foreach ($achievements as $achievement) {
-            if (! is_array($achievement) || ! in_array($achievement['achieved'] ?? null, [0, 1], true)) {
+            if (! is_array($achievement)
+                || ! is_string($achievement['apiname'] ?? null)
+                || $achievement['apiname'] === ''
+                || ! in_array($achievement['achieved'] ?? null, [0, 1], true)
+                || (isset($achievement['unlocktime']) && (! is_int($achievement['unlocktime']) || $achievement['unlocktime'] < 0))
+                || isset($names[$achievement['apiname']])) {
                 throw new UnexpectedValueException('Steam returned invalid achievement data.');
             }
 
-            $unlocked += $achievement['achieved'];
+            $names[$achievement['apiname']] = true;
+            $playerAchievements[] = new SteamPlayerAchievementDto(
+                $achievement['apiname'],
+                $achievement['achieved'] === 1,
+                $achievement['unlocktime'] ?? null,
+            );
         }
 
-        return ['unlocked' => $unlocked, 'total' => count($achievements)];
+        return $playerAchievements;
     }
 
     /** @return array<SteamAchievementDto>|null */

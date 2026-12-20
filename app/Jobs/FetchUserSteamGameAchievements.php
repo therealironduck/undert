@@ -6,6 +6,7 @@ use App\Models\Achievement;
 use App\Models\User;
 use App\Steam\Steam;
 use App\Steam\SteamAchievementDto;
+use App\Steam\SteamPlayerAchievementDto;
 use DateTimeInterface;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -58,11 +59,10 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
             return;
         }
 
-        $progress = Steam::getGameAchievementProgress($user, $game);
-
         $achievements = Steam::getGameAchievements($game);
+        $playerAchievements = Steam::getPlayerAchievements($user, $game);
 
-        DB::transaction(function () use ($user, $game, $progress, $achievements): void {
+        DB::transaction(function () use ($user, $game, $achievements, $playerAchievements): void {
             $focusedGame = DB::table('steam_game_user')
                 ->where('user_id', $user->id)
                 ->where('steam_game_id', $game->id)
@@ -74,20 +74,26 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
                 return;
             }
 
+            if ($achievements !== null) {
+                $this->syncAchievements($game->id, $achievements);
+            }
+
+            if ($playerAchievements !== null) {
+                $this->syncPlayerAchievements($user->id, $game->id, $playerAchievements);
+            }
+
+            $unlocked = $playerAchievements === null
+                ? null
+                : count(array_filter($playerAchievements, fn (SteamPlayerAchievementDto $achievement): bool => $achievement->achieved));
+
             DB::table('steam_game_user')
                 ->where('user_id', $user->id)
                 ->where('steam_game_id', $game->id)
                 ->update([
-                    'achievement_total'       => $progress['total'] ?? null,
-                    'achievement_unlocked'    => $progress['unlocked'] ?? null,
+                    'achievement_total'       => $playerAchievements === null ? null : count($playerAchievements),
+                    'achievement_unlocked'    => $unlocked,
                     'achievements_fetched_at' => now(),
                 ]);
-
-            if ($achievements === null) {
-                return;
-            }
-
-            $this->syncAchievements($game->id, $achievements);
         });
     }
 
@@ -125,6 +131,51 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
         }
 
         $staleAchievements->delete();
+    }
+
+    /** @param array<SteamPlayerAchievementDto> $playerAchievements */
+    private function syncPlayerAchievements(int $userId, int $gameId, array $playerAchievements): void
+    {
+        $achievementIdsByName = Achievement::query()
+            ->where('steam_game_id', $gameId)
+            ->pluck('id', 'name');
+
+        $rows = [];
+        $seenIds = [];
+
+        foreach ($playerAchievements as $playerAchievement) {
+            $achievementId = $achievementIdsByName->get($playerAchievement->name);
+
+            if (! is_int($achievementId)) {
+                continue;
+            }
+
+            $seenIds[] = $achievementId;
+            $rows[] = [
+                'achievement_id' => $achievementId,
+                'user_id'        => $userId,
+                'achieved'       => $playerAchievement->achieved,
+                'unlock_time'    => $playerAchievement->unlockTime,
+            ];
+        }
+
+        foreach (array_chunk($rows, 500) as $chunk) {
+            DB::table('achievement_user')->upsert($chunk, ['achievement_id', 'user_id'], ['achieved', 'unlock_time']);
+        }
+
+        if ($achievementIdsByName->isEmpty()) {
+            return;
+        }
+
+        $stalePlayerAchievements = DB::table('achievement_user')
+            ->where('user_id', $userId)
+            ->whereIn('achievement_id', $achievementIdsByName->values());
+
+        if ($seenIds !== []) {
+            $stalePlayerAchievements->whereNotIn('achievement_id', $seenIds);
+        }
+
+        $stalePlayerAchievements->delete();
     }
 
     public function failed(): void
