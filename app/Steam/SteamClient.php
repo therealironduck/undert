@@ -86,4 +86,58 @@ class SteamClient
 
         return ['unlocked' => $unlocked, 'total' => count($achievements)];
     }
+
+    /** @return array<SteamAchievementDto>|null */
+    public function getGameAchievements(SteamGame $game): ?array
+    {
+        $response = Http::connectTimeout(3)
+            ->timeout(15)
+            ->get('https://api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2', [
+                'key'   => config('services.steam.client_secret'),
+                'appid' => $game->app_id,
+            ]);
+
+        if (in_array($response->status(), [400, 403, 404], true)) {
+            return null;
+        }
+
+        $response->throw();
+
+        $achievements = $response->json('game.availableGameStats.achievements');
+
+        if ($achievements === null) {
+            return null;
+        }
+
+        if (! is_array($achievements) || ! array_is_list($achievements)) {
+            throw new UnexpectedValueException('Steam returned an invalid game achievement list.');
+        }
+
+        $names = [];
+
+        return array_map(function (mixed $achievement) use (&$names): SteamAchievementDto {
+            if (! is_array($achievement)
+                || ! is_string($achievement['name'] ?? null)
+                || $achievement['name'] === ''
+                || ! in_array($achievement['hidden'] ?? null, [0, 1], true)
+                || ! is_string($achievement['icon'] ?? null)
+                || ! is_string($achievement['icongray'] ?? null)
+                || (isset($achievement['displayName']) && ! is_string($achievement['displayName']))
+                || (isset($achievement['description']) && ! is_string($achievement['description']))
+                || isset($names[$achievement['name']])) {
+                throw new UnexpectedValueException('Steam returned invalid game achievement data.');
+            }
+
+            $names[$achievement['name']] = true;
+
+            return new SteamAchievementDto(
+                $achievement['name'],
+                $achievement['displayName'] ?? $achievement['name'],
+                $achievement['hidden'] === 1,
+                $achievement['description'] ?? null,
+                $achievement['icon'],
+                $achievement['icongray'],
+            );
+        }, $achievements);
+    }
 }

@@ -3,6 +3,7 @@
 use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
+use App\Steam\SteamAchievementDto;
 use App\Steam\SteamGameDto;
 use Illuminate\Http\Client\Request;
 use Illuminate\Http\Client\RequestException;
@@ -62,6 +63,98 @@ it('returns achievement progress from Steam', function (): void {
     ]);
 
     expect(Steam::getGameAchievementProgress($user, $game))->toBe(['unlocked' => 1, 'total' => 2]);
+});
+
+it('returns game achievements from the Steam schema', function (): void {
+    config()->set('services.steam.client_secret', 'test-api-key');
+    $game = SteamGame::factory()->make(['app_id' => 1868140]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2*' => Http::response([
+            'game' => ['availableGameStats' => ['achievements' => [
+                [
+                    'name'        => 'FIRST_WIN',
+                    'displayName' => 'First Win',
+                    'hidden'      => 0,
+                    'description' => 'Win once',
+                    'icon'        => 'https://example.com/icon.png',
+                    'icongray'    => 'https://example.com/icon-gray.png',
+                ],
+                [
+                    'name'     => 'SECRET',
+                    'hidden'   => 1,
+                    'icon'     => 'https://example.com/secret.png',
+                    'icongray' => 'https://example.com/secret-gray.png',
+                ],
+            ]]],
+        ]),
+    ]);
+
+    $achievements = Steam::getGameAchievements($game);
+
+    expect($achievements)->toEqual([
+        new SteamAchievementDto('FIRST_WIN', 'First Win', false, 'Win once', 'https://example.com/icon.png', 'https://example.com/icon-gray.png'),
+        new SteamAchievementDto('SECRET', 'SECRET', true, null, 'https://example.com/secret.png', 'https://example.com/secret-gray.png'),
+    ]);
+    Http::assertSent(function (Request $request): bool {
+        parse_str(parse_url($request->url(), PHP_URL_QUERY) ?: '', $query);
+
+        return $request->method() === 'GET'
+            && parse_url($request->url(), PHP_URL_PATH) === '/ISteamUserStats/GetSchemaForGame/v2'
+            && $query === ['key' => 'test-api-key', 'appid' => '1868140'];
+    });
+});
+
+it('returns no schema when Steam omits game achievements', function (): void {
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2*' => Http::response(['game' => []]),
+    ]);
+
+    expect(Steam::getGameAchievements($game))->toBeNull();
+});
+
+it('returns an empty game achievement list when Steam explicitly reports one', function (): void {
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2*' => Http::response([
+            'game' => ['availableGameStats' => ['achievements' => []]],
+        ]),
+    ]);
+
+    expect(Steam::getGameAchievements($game))->toBe([]);
+});
+
+it('rejects malformed game achievement schema entries', function (mixed $achievements): void {
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2*' => Http::response([
+            'game' => ['availableGameStats' => ['achievements' => $achievements]],
+        ]),
+    ]);
+
+    expect(fn (): ?array => Steam::getGameAchievements($game))->toThrow(UnexpectedValueException::class);
+})->with([
+    'invalid list'  => 'invalid',
+    'missing name'  => [['hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray']],
+    'missing icon'  => [['name' => 'A', 'hidden' => 0, 'icongray' => 'gray']],
+    'duplicate ids' => [
+        ['name' => 'A', 'hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray'],
+        ['name' => 'A', 'hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray'],
+    ],
+]);
+
+it('throws when the Steam schema request fails', function (): void {
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2*' => Http::response([], 500),
+    ]);
+
+    expect(fn (): ?array => Steam::getGameAchievements($game))->toThrow(RequestException::class);
 });
 
 it('returns unavailable progress when Steam has no achievement data', function (): void {
