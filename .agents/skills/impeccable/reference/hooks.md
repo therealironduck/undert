@@ -30,26 +30,26 @@ When `hook.consent` is `"accepted"` in the project's `config.local.json` and the
 
 The first argument is the action. Defaults to `status`.
 
-| Action | What it does |
-|---|---|
-| `status` | Print current state, shared/local config paths, ignored rules / files / values, env override, and actual manifest wiring for each harness. |
-| `on` | Set `enabled: true` in `.impeccable/config.json`, record local hook consent as accepted, and install/repair provider hook manifests when the skill is installed. |
-| `off` | Set `enabled: false` in `.impeccable/config.json`. |
-| `ignore-rule <id>` | Append `<id>` to `detector.ignoreRules`; for `overused-font`, requires `--all-values`. Suppresses the rule across the whole project. |
-| `ignore-file <glob>` | Append `<glob>` to `detector.ignoreFiles`. Suppresses **every** rule for matching files. |
-| `ignore-value <id> <value> [--shared] [--reason "..."]` | Append a rule/value suppression to shared `.impeccable/config.json`. |
-| `ignore-value <id> <value> --local [--reason "..."]` | Append a private rule/value suppression to `.impeccable/config.local.json`. |
-| `ignore-value <id> "*" --file <glob> [--file <glob>...]` | Turn one rule off in matching files only, leaving it active everywhere else. Repeat `--file`, or use `--file=<glob>` / `--files=<glob>`. A bare `"*"` with no `--file` is refused: use `ignore-rule <id>` if you really mean project-wide. |
-| `reset` | Delete the project config, dedup cache, and Cursor pending queue, and remove the hook's entries from every provider manifest `on` installs, the committed Copilot file included (a team-shared `settings.json` that `on` never writes is never touched). |
+| Action                                                   | What it does                                                                                                                                                                                                                                             |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `status`                                                 | Print current state, shared/local config paths, ignored rules / files / values, env override, and actual manifest wiring for each harness.                                                                                                               |
+| `on`                                                     | Set `enabled: true` in `.impeccable/config.json`, record local hook consent as accepted, and install/repair provider hook manifests when the skill is installed.                                                                                         |
+| `off`                                                    | Set `enabled: false` in `.impeccable/config.json`.                                                                                                                                                                                                       |
+| `ignore-rule <id>`                                       | Append `<id>` to `detector.ignoreRules`; for `overused-font`, requires `--all-values`. Suppresses the rule across the whole project.                                                                                                                     |
+| `ignore-file <glob>`                                     | Append `<glob>` to `detector.ignoreFiles`. Suppresses **every** rule for matching files.                                                                                                                                                                 |
+| `ignore-value <id> <value> [--shared] [--reason "..."]`  | Append a rule/value suppression to shared `.impeccable/config.json`.                                                                                                                                                                                     |
+| `ignore-value <id> <value> --local [--reason "..."]`     | Append a private rule/value suppression to `.impeccable/config.local.json`.                                                                                                                                                                              |
+| `ignore-value <id> "*" --file <glob> [--file <glob>...]` | Turn one rule off in matching files only, leaving it active everywhere else. Repeat `--file`, or use `--file=<glob>` / `--files=<glob>`. A bare `"*"` with no `--file` is refused: use `ignore-rule <id>` if you really mean project-wide.               |
+| `reset`                                                  | Delete the project config, dedup cache, and Cursor pending queue, and remove the hook's entries from every provider manifest `on` installs, the committed Copilot file included (a team-shared `settings.json` that `on` never writes is never touched). |
 
 ## Flow
 
 1. Resolve the action from the user's argument. If no action was given, default to `status`.
 2. Invoke the admin script and pass the user's output through verbatim:
 
-   ```bash
-   .agents/skills/impeccable/scripts/impeccable hooks <action> [args...]
-   ```
+    ```bash
+    .agents/skills/impeccable/scripts/impeccable hooks <action> [args...]
+    ```
 
 3. If `<action>` is `off`, follow up with a one-line note: "Done. New edits will not trigger the design hook in this project until you run `$impeccable hooks on`."
 4. If `<action>` is `on`, report what the command installed or repaired. If no installed skill folders were found or settings were skipped, surface that result and do not claim the hook will run. Otherwise note that the harness must load the updated settings (and satisfy any trust requirements) before it runs. On Hermes Agent, `on` cannot install or enable the plugin: if `impeccable context` reported `MANUAL_DETECTOR_REQUIRED`, tell the user to run `npx impeccable install` and then `hermes plugins enable impeccable-design-hook` instead.

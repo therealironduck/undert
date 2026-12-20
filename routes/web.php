@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\SteamAuthController;
+use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -25,7 +26,9 @@ Route::middleware(['guest'])->name('auth.')->group(function (): void {
     Route::get('/auth/local', function () {
         abort_unless(app()->environment('local'), 404);
 
-        Auth::login(User::query()->firstOrFail());
+        $user = User::query()->firstOrFail();
+        Auth::login($user);
+        FetchUserSteamGames::dispatch($user);
 
         return redirect()->route('dashboard');
     })->name('local');

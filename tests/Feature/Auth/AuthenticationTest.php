@@ -1,6 +1,8 @@
 <?php
 
+use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
+use Illuminate\Support\Facades\Queue;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;
@@ -47,9 +49,12 @@ it('signs in as the first user in the local environment', function (): void {
     $firstUser = User::factory()->create();
     User::factory()->create();
 
+    Queue::fake([FetchUserSteamGames::class]);
+
     get(route('auth.local'))->assertRedirect(route('dashboard'));
 
     assertAuthenticatedAs($firstUser);
+    Queue::assertPushed(FetchUserSteamGames::class);
 });
 
 it('returns not found for local sign-in when no user exists', function (): void {

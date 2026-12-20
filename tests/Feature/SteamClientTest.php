@@ -77,6 +77,54 @@ it('returns unavailable progress when Steam has no achievement data', function (
     expect(Steam::getGameAchievementProgress($user, $game))->toBeNull();
 });
 
+it('returns unavailable progress for a Steam achievement error', function (int $status): void {
+    $user = User::factory()->make();
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([], $status),
+    ]);
+
+    expect(Steam::getGameAchievementProgress($user, $game))->toBeNull();
+})->with([
+    'bad request' => 400,
+    'forbidden'   => 403,
+    'not found'   => 404,
+]);
+
+it('returns unavailable progress when Steam omits the achievement list', function (): void {
+    $user = User::factory()->make();
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([
+            'playerstats' => ['success' => true],
+        ]),
+    ]);
+
+    expect(Steam::getGameAchievementProgress($user, $game))->toBeNull();
+});
+
+it('rejects malformed achievement entries from Steam', function (mixed $achievement): void {
+    $user = User::factory()->make();
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([
+            'playerstats' => [
+                'success'      => true,
+                'achievements' => [$achievement],
+            ],
+        ]),
+    ]);
+
+    expect(fn (): ?array => Steam::getGameAchievementProgress($user, $game))
+        ->toThrow(UnexpectedValueException::class, 'Steam returned invalid achievement data.');
+})->with([
+    'non-array entry' => 'invalid',
+    'invalid status'  => [['achieved' => 2]],
+]);
+
 it('returns an empty array when Steam reports no games', function (): void {
     $user = User::factory()->make();
     Http::preventStrayRequests();

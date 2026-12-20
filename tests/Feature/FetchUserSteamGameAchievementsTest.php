@@ -6,6 +6,43 @@ use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Queue\Middleware\RateLimited;
+use Illuminate\Support\Facades\RateLimiter;
+
+it('stops retrying six hours after the achievement check is queued', function (): void {
+    $this->travelTo('2026-01-01 12:00:00');
+    $job = new FetchUserSteamGameAchievements(1, 2);
+
+    expect($job->retryUntil()->format('Y-m-d H:i:s'))->toBe('2026-01-01 18:00:00');
+});
+
+it('applies the Steam achievement rate limit before checking progress', function (): void {
+    $limiterWasCalled = false;
+    RateLimiter::for('steam-achievements', function () use (&$limiterWasCalled): Limit {
+        $limiterWasCalled = true;
+
+        return Limit::none();
+    });
+    $job = new FetchUserSteamGameAchievements(1, 2);
+
+    $middleware = $job->middleware();
+    $middleware[0]->handle($job, fn (): null => null);
+
+    expect($middleware)->toHaveCount(1);
+    expect($middleware[0])->toBeInstanceOf(RateLimited::class);
+    expect($limiterWasCalled)->toBeTrue();
+});
+
+it('skips an achievement check when its user has been deleted', function (): void {
+    $user = User::factory()->create();
+    $user->delete();
+    Steam::shouldReceive('getGameAchievementProgress')->never();
+
+    $result = (new FetchUserSteamGameAchievements($user->id, 1))->handle();
+
+    expect($result)->toBeNull();
+});
 
 it('stores player-specific achievement counts for an owned game', function (): void {
     $user = User::factory()->create();

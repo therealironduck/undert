@@ -9,7 +9,9 @@ use App\Models\User;
 use App\Models\UserFetchStatus;
 use App\Steam\Steam;
 use App\Steam\SteamGameDto;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Queue\Jobs\FakeJob;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 
 it('creates missing games and attaches all fetched games to only its user', function (UserFetchStatus $initialStatus): void {
@@ -96,6 +98,56 @@ it('does not queue achievement checks for games outside focus', function (): voi
     (new FetchUserSteamGames($user))->handle();
 
     expect($user->steamGames()->count())->toBe(1);
+    Queue::assertNotPushed(FetchUserSteamGameAchievements::class);
+});
+
+it('rolls back when an inserted game cannot be resolved', function (): void {
+    $user = User::factory()->create();
+    Steam::fake([new SteamGameDto(10, 'Game')]);
+    $removeInsertedGame = true;
+    DB::listen(function (QueryExecuted $query) use (&$removeInsertedGame): void {
+        if ($removeInsertedGame && str_starts_with($query->sql, 'insert') && str_contains($query->sql, 'steam_games')) {
+            $removeInsertedGame = false;
+            DB::table('steam_games')->where('app_id', 10)->delete();
+        }
+    });
+
+    try {
+        expect(fn () => (new FetchUserSteamGames($user))->handle())
+            ->toThrow(UnexpectedValueException::class, 'A Steam game could not be resolved.');
+    } finally {
+        $removeInsertedGame = false;
+    }
+
+    expect($user->fresh()->fetch_status)->toBe(UserFetchStatus::Pending);
+    expect(SteamGame::query()->count())->toBe(0);
+});
+
+it('rejects a focused game ID returned as a string before dispatching an achievement check', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create(['app_id' => 10]);
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Queue::fake([FetchUserSteamGameAchievements::class]);
+    Steam::fake([new SteamGameDto(10, 'Game')]);
+    $pdo = DB::connection()->getPdo();
+    $stringifyFetches = $pdo->getAttribute(PDO::ATTR_STRINGIFY_FETCHES);
+    $enableStringifyFetches = true;
+    DB::listen(function (QueryExecuted $query) use ($pdo, &$enableStringifyFetches): void {
+        if ($enableStringifyFetches && str_starts_with($query->sql, 'select') && str_contains($query->sql, 'steam_games')) {
+            $pdo->setAttribute(PDO::ATTR_STRINGIFY_FETCHES, true);
+            $enableStringifyFetches = false;
+        }
+    });
+
+    try {
+        expect(fn () => (new FetchUserSteamGames($user))->handle())
+            ->toThrow(UnexpectedValueException::class, 'A Steam game ID could not be resolved.');
+    } finally {
+        $enableStringifyFetches = false;
+        $pdo->setAttribute(PDO::ATTR_STRINGIFY_FETCHES, $stringifyFetches);
+    }
+
+    expect($user->fresh()->fetch_status)->toBe(UserFetchStatus::Pending);
     Queue::assertNotPushed(FetchUserSteamGameAchievements::class);
 });
 
