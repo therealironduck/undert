@@ -1,0 +1,323 @@
+<?php
+
+use App\Jobs\FetchUserSteamGameAchievements;
+use App\Jobs\FetchUserSteamGames;
+use App\Models\SteamGame;
+use App\Models\User;
+use App\Models\UserFetchStatus;
+use Illuminate\Support\Facades\Queue;
+use Livewire\Livewire;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\get;
+
+test('guests are redirected to the login page', function () {
+    get(route('library'))->assertRedirect(route('login'));
+});
+
+test('players see their Steam games in the library', function () {
+    $user = User::factory()->create();
+    $firstGame = SteamGame::factory()->create(['name' => 'Alpha Game']);
+    $secondGame = SteamGame::factory()->create(['name' => 'Beta Game']);
+    $otherGame = SteamGame::factory()->create(['name' => 'Another Player Game']);
+    $user->steamGames()->attach([$firstGame->id, $secondGame->id]);
+    User::factory()->create()->steamGames()->attach($otherGame);
+    actingAs($user);
+
+    get(route('library'))
+        ->assertOk()
+        ->assertSee('<title>Library · Undert</title>', false)
+        ->assertSee('aria-current="page"', false)
+        ->assertSee('Alpha Game')
+        ->assertSee('Beta Game')
+        ->assertSee('images/game-placeholder.svg')
+        ->assertDontSee('Another Player Game');
+});
+
+test('players with no Steam games see an empty library message', function () {
+    actingAs(User::factory()->create());
+
+    get(route('library'))
+        ->assertOk()
+        ->assertSee('No games in your library yet.')
+        ->assertSee('Your Steam games are being imported.')
+        ->assertDontSee('aria-label="Steam games"', false);
+});
+
+test('players see a retry path when the Steam import failed', function (): void {
+    actingAs(User::factory()->create(['fetch_status' => UserFetchStatus::Failed]));
+
+    get(route('library'))
+        ->assertOk()
+        ->assertSee('The import failed.')
+        ->assertSee('Use Reload library to try again.');
+});
+
+test('players can reload their games and focused achievements', function (): void {
+    Queue::fake();
+    $user = User::factory()->create(['fetch_status' => UserFetchStatus::Done]);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->assertSee('Reload library')
+        ->call('reloadLibrary')
+        ->assertSee('Steam library import queued');
+
+    expect($user->fresh()->fetch_status)->toBe(UserFetchStatus::Pending);
+    Queue::assertPushed(FetchUserSteamGames::class, fn (FetchUserSteamGames $job): bool => $job->user->is($user) && $job->refreshFocusedAchievements);
+    Queue::assertPushed(FetchUserSteamGames::class, 1);
+});
+
+test('players cannot queue another reload while a library import is active', function (UserFetchStatus $status): void {
+    Queue::fake();
+    $user = User::factory()->create(['fetch_status' => $status]);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('reloadLibrary');
+
+    expect($user->fresh()->fetch_status)->toBe($status);
+    Queue::assertNotPushed(FetchUserSteamGames::class);
+})->with([UserFetchStatus::Pending, UserFetchStatus::Fetching]);
+
+test('players can retry a failed library import', function (): void {
+    Queue::fake();
+    $user = User::factory()->create(['fetch_status' => UserFetchStatus::Failed]);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('reloadLibrary');
+
+    expect($user->fresh()->fetch_status)->toBe(UserFetchStatus::Pending);
+    Queue::assertPushed(FetchUserSteamGames::class, 1);
+});
+
+test('focusing a game queues its achievement check', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('addToFocus', $game->id)
+        ->assertSee('Remove from focus');
+
+    expect($user->steamGames()->findOrFail($game->id)->pivot->focused_at)->not->toBeNull();
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+});
+
+test('the library stops showing the loading indicator after the import finishes', function (): void {
+    $user = User::factory()->create(['fetch_status' => UserFetchStatus::Fetching]);
+    $library = Livewire::actingAs($user)
+        ->test('pages::library')
+        ->assertSee('Importing your Steam library…');
+
+    $user->update(['fetch_status' => UserFetchStatus::Done]);
+
+    $library->call('$refresh')
+        ->assertDontSee('Importing your Steam library…')
+        ->assertDontSee('wire:poll.5s', false);
+});
+
+test('the library hides achievement progress even for a focused game', function (): void {
+    $user = User::factory()->create(['fetch_status' => UserFetchStatus::Done]);
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, [
+        'focused_at'              => now(),
+        'achievement_total'       => 10,
+        'achievement_unlocked'    => 4,
+        'achievements_fetched_at' => now(),
+    ]);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->assertDontSee('4 / 10 achievements')
+        ->assertDontSee('hours played')
+        ->assertDontSee('Most played')
+        ->assertDontSee('Most complete');
+});
+
+test('the library shows twenty games per page', function (): void {
+    $user = User::factory()->create();
+
+    for ($number = 1; $number <= 21; $number++) {
+        $game = SteamGame::factory()->create(['name' => sprintf('Game %02d', $number)]);
+        $user->steamGames()->attach($game);
+    }
+
+    actingAs($user);
+
+    get(route('library'))
+        ->assertOk()
+        ->assertSee('Game 01')
+        ->assertSee('Game 20')
+        ->assertDontSee('Game 21')
+        ->assertSee('Showing 1–20 of 21 games');
+
+    get(route('library', ['page' => 2]))
+        ->assertOk()
+        ->assertSee('Game 21')
+        ->assertDontSee('Game 01');
+});
+
+test('players can search and filter only their own games', function (): void {
+    $user = User::factory()->create();
+    $focused = SteamGame::factory()->create(['name' => 'Celeste']);
+    $available = SteamGame::factory()->create(['name' => 'Hades']);
+    $foreign = SteamGame::factory()->create(['name' => 'Other Player Game']);
+    $user->steamGames()->attach($focused, ['focused_at' => now()]);
+    $user->steamGames()->attach($available);
+    User::factory()->create()->steamGames()->attach($foreign);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->set('search', 'Hades')
+        ->assertSee('Hades')
+        ->assertDontSee('Celeste')
+        ->assertDontSee('Other Player Game')
+        ->set('search', '')
+        ->call('setFilter', 'focused')
+        ->assertSee('Celeste')
+        ->assertDontSee('Hades');
+});
+
+test('returning from game details restores the selected library filter', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $availableGame = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    $user->steamGames()->attach($availableGame);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('setFilter', 'focused')
+        ->assertSee('href="'.route('game.show', ['game' => $game, 'filter' => 'focused']).'"', false);
+
+    actingAs($user);
+
+    get(route('game.show', ['game' => $game, 'filter' => 'focused']))
+        ->assertOk()
+        ->assertSee('href="'.route('library', ['filter' => 'focused']).'"', false);
+
+    get(route('library', ['filter' => 'focused']))
+        ->assertOk()
+        ->assertSee('wire:click="setFilter(\'focused\')" aria-pressed="true"', false)
+        ->assertSee($game->name)
+        ->assertDontSee($availableGame->name);
+});
+
+test('the library filter does not expose achievement progress', function (): void {
+    $user = User::factory()->create();
+    $complete = SteamGame::factory()->create(['name' => 'Complete Game']);
+    $incomplete = SteamGame::factory()->create(['name' => 'Incomplete Game']);
+    $user->steamGames()->attach($complete, ['focused_at' => now(), 'achievement_total' => 10, 'achievement_unlocked' => 10]);
+    $user->steamGames()->attach($incomplete, ['focused_at' => now(), 'achievement_total' => 10, 'achievement_unlocked' => 9]);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('setFilter', 'completed')
+        ->assertSee('Complete Game')
+        ->assertSee('Incomplete Game')
+        ->assertDontSee('Completed');
+});
+
+test('players can add and remove an owned game from focus', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, [
+        'achievement_total'       => 10,
+        'achievement_unlocked'    => 4,
+        'achievements_fetched_at' => now(),
+    ]);
+
+    $library = Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('addToFocus', $game->id)
+        ->assertSee('Remove from focus');
+
+    expect($user->steamGames()->findOrFail($game->id)->pivot->achievement_total)->toBeNull();
+
+    $user->steamGames()->updateExistingPivot($game->id, [
+        'achievement_total'       => 10,
+        'achievement_unlocked'    => 4,
+        'achievements_fetched_at' => now(),
+    ]);
+
+    $library->call('removeFromFocus', $game->id)->assertSee('Add to focus');
+
+    $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
+    expect($pivot->focused_at)->toBeNull();
+    expect($pivot->achievement_total)->toBeNull();
+    expect($pivot->achievement_unlocked)->toBeNull();
+    expect($pivot->achievements_fetched_at)->toBeNull();
+});
+
+test('players cannot add a fourth focus game', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $games = SteamGame::factory()->count(4)->create();
+
+    foreach ($games->take(3) as $game) {
+        $user->steamGames()->attach($game, ['focused_at' => now()]);
+    }
+
+    $fourth = $games->last();
+    $user->steamGames()->attach($fourth);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('addToFocus', $fourth->id)
+        ->assertHasErrors('focus');
+
+    expect($user->steamGames()->findOrFail($fourth->id)->pivot->focused_at)->toBeNull();
+    Queue::assertNotPushed(FetchUserSteamGameAchievements::class);
+});
+
+test('players cannot focus another players game', function (): void {
+    $user = User::factory()->create();
+    $otherGame = SteamGame::factory()->create();
+    User::factory()->create()->steamGames()->attach($otherGame);
+
+    Livewire::actingAs($user)
+        ->test('pages::library')
+        ->call('addToFocus', $otherGame->id)
+        ->assertNotFound();
+});
+
+test('game details are only available to their owner', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create(['name' => 'Celeste']);
+    $user->steamGames()->attach($game);
+
+    actingAs($user);
+
+    get(route('game.show', $game))
+        ->assertOk()
+        ->assertSee('Celeste')
+        ->assertDontSee('Playtime');
+
+    actingAs(User::factory()->create());
+
+    get(route('game.show', $game))->assertNotFound();
+});
+
+test('game details distinguish pending progress from unavailable progress', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    actingAs($user);
+
+    get(route('game.show', $game))
+        ->assertOk()
+        ->assertSee('Progress pending')
+        ->assertSee('wire:poll.10s.visible', false);
+
+    $user->steamGames()->updateExistingPivot($game->id, ['achievements_fetched_at' => now()]);
+
+    get(route('game.show', $game))
+        ->assertOk()
+        ->assertSee('Progress unavailable')
+        ->assertDontSee('Progress pending');
+});

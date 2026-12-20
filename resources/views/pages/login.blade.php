@@ -15,6 +15,9 @@
                 </svg>
                 Sign in with Steam
             </a>
+            @env('local')
+                <a href="{{ route('auth.local') }}" class="text-center text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Sign in as first user (local only)</a>
+            @endenv
         </section>
     </main>
 </x-base-layout>
