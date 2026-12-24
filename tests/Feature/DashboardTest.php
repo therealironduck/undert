@@ -6,6 +6,8 @@ use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
+use App\Steam\Steam;
+use App\Steam\SteamPlayerAchievementDto;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 
@@ -195,11 +197,11 @@ test('the last locked achievement cannot be rerolled', function (): void {
         ->assertSee('Last Goal');
 });
 
-test('an unlocked focused achievement makes way for a new roll', function (): void {
+test('an unlocked focused achievement is celebrated until the next roll', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     [$current, $next] = Achievement::factory()->for($game)->count(2)->sequence(
-        ['name' => 'CURRENT', 'display_name' => 'Current Goal'],
+        ['name' => 'CURRENT', 'display_name' => 'Current Goal', 'icon' => 'https://example.test/unlocked.png'],
         ['name' => 'NEXT', 'display_name' => 'Following Goal'],
     )->create();
     $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $current->id]);
@@ -207,10 +209,100 @@ test('an unlocked focused achievement makes way for a new roll', function (): vo
     $user->achievements()->attach($next, ['achieved' => false]);
 
     Livewire::actingAs($user)->test('pages::dashboard')
-        ->assertDontSee('Current Goal')
-        ->assertSee('Roll for achievement')
+        ->assertSee('Current Goal')
+        ->assertSee('https://example.test/unlocked.png')
+        ->assertSee('Achievement unlocked')
+        ->assertSee('Roll next achievement')
+        ->assertDontSee('Achievement to reach')
         ->call('rollAchievement', $game->id)
-        ->assertSee('Following Goal');
+        ->assertSee('Following Goal')
+        ->assertSee('Achievement to reach')
+        ->assertDontSee('Current Goal')
+        ->assertDontSee('Achievement unlocked');
+});
+
+test('unlocking the last achievement offers no further roll', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $last = Achievement::factory()->for($game)->create(['display_name' => 'Last Goal']);
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $last->id]);
+    $user->achievements()->attach($last, ['achieved' => true]);
+    actingAs($user);
+
+    get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('Last Goal')
+        ->assertSee('All achievements unlocked')
+        ->assertDontSee('Roll next achievement');
+});
+
+test('refetching queues a fetch for each focused game that is not already waiting', function (): void {
+    Queue::fake();
+    [$user, $otherUser] = User::factory()->count(2)->create();
+    [$fetched, $failed, $waiting, $unfocused] = SteamGame::factory()->count(4)->create();
+    $user->steamGames()->attach($fetched, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    $user->steamGames()->attach($failed, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'achievements_fetch_failed' => true]);
+    $user->steamGames()->attach($waiting, ['focused_at' => now()]);
+    $user->steamGames()->attach($unfocused);
+    $otherUser->steamGames()->attach($fetched, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('refetchAchievements')
+        ->assertSee('Loading achievements from Steam…')
+        ->call('refetchAchievements');
+
+    $queuedGameIds = Queue::pushed(FetchUserSteamGameAchievements::class, fn (FetchUserSteamGameAchievements $job): bool => $job->userId === $user->id)->pluck('gameId');
+    expect($queuedGameIds->all())->toEqualCanonicalizing([$fetched->id, $failed->id]);
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, 2);
+    expect($otherUser->steamGames()->findOrFail($fetched->id)->pivot->achievements_fetched_at)->not->toBeNull();
+});
+
+test('the refetch button needs a game in focus', function (): void {
+    Livewire::actingAs(User::factory()->create())->test('pages::dashboard')
+        ->assertDontSee('Refetch achievements');
+});
+
+test('a refetch that finds the focused achievement unlocked updates the open dashboard', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    [$goal, $other] = Achievement::factory()->for($game)->count(2)->sequence(['name' => 'GOAL'], ['name' => 'OTHER'])->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $goal->id]);
+    $user->achievements()->attach([$goal->id, $other->id], ['achieved' => false]);
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertSee('Refetch achievements')
+        ->assertDontSee('Achievement unlocked')
+        ->call('refetchAchievements');
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([
+        new SteamPlayerAchievementDto('GOAL', true, 1788704674),
+        new SteamPlayerAchievementDto('OTHER', false, 0),
+    ]);
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    $dashboard->dispatch("echo-private:App.Models.User.{$user->id},UserAchievementsFetched");
+
+    $dashboard->assertSee('Achievement unlocked')
+        ->assertSee('Roll next achievement')
+        ->assertDontSee('Loading achievements from Steam…');
+});
+
+test('a failed refetch keeps the known progress and says that it is outdated', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $goal = Achievement::factory()->for($game)->create(['display_name' => 'Next Goal']);
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $goal->id]);
+    $user->achievements()->attach($goal, ['achieved' => false]);
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertDontSee('Steam could not be reached')
+        ->call('refetchAchievements');
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->failed();
+
+    $dashboard->dispatch("echo-private:App.Models.User.{$user->id},UserAchievementsFetched");
+
+    $dashboard->assertSee('Steam could not be reached for every game.')
+        ->assertSee('Next Goal');
 });
 
 test('a focused achievement removed from the game can be rolled again', function (): void {
