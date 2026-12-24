@@ -4,18 +4,13 @@ use App\Enums\AchievementProgressStatus;
 use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
-use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
-use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class extends Component
 {
-    /** @var array<int, int> The achievement ID to reach, by game ID. */
-    #[Locked]
-    public array $targetIds = [];
-
     /** @return array<int, array{game: SteamGame, status: AchievementProgressStatus, total: int, unlocked: int, percentage: int, target: ?Achievement}> */
     #[Computed]
     public function focusSlots(): array
@@ -28,13 +23,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
             ->limit(User::MAX_FOCUSED_GAMES)
             ->get();
 
-        $lockedAchievementsByGame = $user->achievements()
-            ->whereIn('achievements.steam_game_id', $games->modelKeys())
+        $targets = $user->achievements()
+            ->whereKey($games->pluck('pivot.focused_achievement_id')->filter())
             ->wherePivot('achieved', false)
             ->get()
-            ->groupBy('steam_game_id');
+            ->keyBy('id');
 
-        return $games->map(function (SteamGame $game) use ($lockedAchievementsByGame): array {
+        return $games->map(function (SteamGame $game) use ($targets): array {
             $total = $game->player_achievements_count;
             $unlocked = $game->unlocked_achievements_count;
 
@@ -44,22 +39,36 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                 'total' => $total,
                 'unlocked' => $unlocked,
                 'percentage' => $total > 0 ? (int) round($unlocked / $total * 100) : 0,
-                'target' => $this->pickTarget($game->id, $lockedAchievementsByGame->get($game->id, collect())),
+                'target' => $targets->get($game->pivot->focused_achievement_id),
             ];
         })->all();
     }
 
-    /** Keeps the current target while it is still locked, so polling does not replace it. */
-    private function pickTarget(int $gameId, Collection $lockedAchievements): ?Achievement
+    /** Persists a random locked achievement, never the current one again. */
+    public function rollAchievement(int $gameId): void
     {
-        $target = $lockedAchievements->firstWhere('id', $this->targetIds[$gameId] ?? null)
-            ?? $lockedAchievements->shuffle()->first();
+        DB::transaction(function () use ($gameId): void {
+            $user = User::query()->lockForUpdate()->findOrFail(auth()->id());
+            $game = $user->steamGames()->whereKey($gameId)->wherePivotNotNull('focused_at')->first();
 
-        if ($target !== null) {
-            $this->targetIds[$gameId] = $target->id;
-        }
+            abort_unless($game, 404);
 
-        return $target;
+            $lockedAchievements = $user->achievements()
+                ->where('achievements.steam_game_id', $game->id)
+                ->wherePivot('achieved', false)
+                ->get()
+                ->except([$game->pivot->focused_achievement_id]);
+
+            if ($lockedAchievements->isEmpty()) {
+                return;
+            }
+
+            $user->steamGames()->updateExistingPivot($game->id, [
+                'focused_achievement_id' => $lockedAchievements->random()->id,
+            ]);
+        });
+
+        unset($this->focusSlots);
     }
 };
 ?>
@@ -75,17 +84,17 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
             @php($focus = $this->focusSlots[$slot] ?? null)
 
             @if ($focus === null)
-                <div wire:key="focus-slot-{{ $slot }}" class="flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/50 p-8 text-center">
+                <div wire:key="focus-slot-{{ $slot }}" class="row-span-3 flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/50 p-8 text-center">
                     <p class="text-sm text-neutral-400">No game in focus</p>
                 </div>
             @else
-                <article wire:key="focus-slot-{{ $slot }}" class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900" @if ($focus['status'] === AchievementProgressStatus::Pending) wire:poll.10s.visible @endif>
+                <article wire:key="focus-slot-{{ $slot }}" class="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900" @if ($focus['status'] === AchievementProgressStatus::Pending) wire:poll.10s.visible @endif>
                     <a href="{{ route('game.show', $focus['game']) }}" class="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         <x-fallback-image :cover="[$focus['game']->landscape_image, $focus['game']->coverUrl()]" :contain="[$focus['game']->image, asset('images/game-placeholder.svg')]" class="aspect-[3/2] w-full bg-neutral-800 grayscale transition group-hover:grayscale-0 motion-reduce:transition-none" />
                         <h2 class="px-5 pt-5 font-heading text-2xl leading-tight text-white group-hover:underline">{{ $focus['game']->name }}</h2>
                     </a>
 
-                    <div class="flex flex-1 flex-col gap-6 p-5">
+                    <div class="row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-6 p-5">
                         <div class="flex flex-col gap-2">
                             <div class="flex items-center justify-between gap-3 text-sm">
                                 <span class="text-neutral-400">Total unlock progress</span>
@@ -104,8 +113,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                             </div>
                         </div>
 
-                        <div class="mt-auto border-t border-neutral-800 pt-5">
-                            <h3 class="text-xs uppercase tracking-widest text-neutral-400">Achievement to reach</h3>
+                        <div class="border-t border-neutral-800 pt-5">
+                            <div class="flex min-h-6 items-center justify-between gap-3">
+                                <h3 class="text-xs uppercase tracking-widest text-neutral-400">Achievement to reach</h3>
+                                @if ($focus['target'] !== null && $focus['total'] - $focus['unlocked'] > 1)
+                                    <button type="button" wire:click="rollAchievement({{ $focus['game']->id }})" wire:loading.attr="disabled" wire:target="rollAchievement({{ $focus['game']->id }})" aria-label="Reroll achievement in {{ $focus['game']->name }}" class="-my-2 min-h-10 shrink-0 text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:text-neutral-500">Reroll</button>
+                                @endif
+                            </div>
                             @if ($focus['target'] !== null)
                                 <div class="mt-3 flex items-start gap-3">
                                     <x-fallback-image :cover="[$focus['target']->icon_gray, asset('images/achievement-placeholder.svg')]" class="size-12 shrink-0 rounded bg-neutral-800" />
@@ -116,6 +130,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                                         @endif
                                     </div>
                                 </div>
+                            @elseif ($focus['unlocked'] < $focus['total'])
+                                <button type="button" wire:click="rollAchievement({{ $focus['game']->id }})" wire:loading.attr="disabled" wire:target="rollAchievement({{ $focus['game']->id }})" aria-label="Roll for achievement in {{ $focus['game']->name }}" class="mt-3 min-h-10 w-full rounded-lg border border-neutral-600 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-neutral-800 disabled:text-neutral-500">Roll for achievement</button>
                             @else
                                 <p class="mt-3 text-sm text-neutral-400">{{ match ($focus['status']) {
                                     AchievementProgressStatus::Pending => 'Finding your achievements…',

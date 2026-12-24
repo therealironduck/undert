@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
- * @property-read Pivot&object{achievements_fetched_at: string|null, achievements_fetch_failed: bool|int} $pivot
+ * @property-read Pivot&object{achievements_fetched_at: string|null, achievements_fetch_failed: bool|int, focused_achievement_id: int|null} $pivot
  * @property-read int $achievements_count
  * @property-read int $player_achievements_count
  * @property-read int $unlocked_achievements_count

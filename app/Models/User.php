@@ -30,6 +30,7 @@ class User extends Authenticatable
             'focused_at',
             'achievements_fetched_at',
             'achievements_fetch_failed',
+            'focused_achievement_id',
         ]);
     }
 
