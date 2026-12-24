@@ -25,8 +25,6 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(SteamGame::class)->withPivot([
             'focused_at',
-            'achievement_total',
-            'achievement_unlocked',
             'achievements_fetched_at',
         ]);
     }

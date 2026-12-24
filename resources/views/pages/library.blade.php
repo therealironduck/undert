@@ -119,8 +119,6 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 
             $user->steamGames()->updateExistingPivot($gameId, [
                 'focused_at' => now(),
-                'achievement_total' => null,
-                'achievement_unlocked' => null,
                 'achievements_fetched_at' => null,
             ]);
 
@@ -143,8 +141,6 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 
             $user->steamGames()->updateExistingPivot($gameId, [
                 'focused_at' => null,
-                'achievement_total' => null,
-                'achievement_unlocked' => null,
                 'achievements_fetched_at' => null,
             ]);
         });

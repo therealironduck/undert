@@ -82,18 +82,10 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
                 $this->syncPlayerAchievements($user->id, $game->id, $playerAchievements);
             }
 
-            $unlocked = $playerAchievements === null
-                ? null
-                : count(array_filter($playerAchievements, fn (SteamPlayerAchievementDto $achievement): bool => $achievement->achieved));
-
             DB::table('steam_game_user')
                 ->where('user_id', $user->id)
                 ->where('steam_game_id', $game->id)
-                ->update([
-                    'achievement_total'       => $playerAchievements === null ? null : count($playerAchievements),
-                    'achievement_unlocked'    => $unlocked,
-                    'achievements_fetched_at' => now(),
-                ]);
+                ->update(['achievements_fetched_at' => now()]);
         });
     }
 

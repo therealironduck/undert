@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Facade;
 
 /**
  * @method static array<SteamGameDto> getUserGames(\App\Models\User $user)
- * @method static array{unlocked: int, total: int}|null getGameAchievementProgress(\App\Models\User $user, \App\Models\SteamGame $game)
  * @method static array<SteamPlayerAchievementDto>|null getPlayerAchievements(\App\Models\User $user, \App\Models\SteamGame $game)
  * @method static array<SteamAchievementDto>|null getGameAchievements(\App\Models\SteamGame $game)
  */

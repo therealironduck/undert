@@ -47,25 +47,6 @@ it('returns game DTOs from the owned games response', function (): void {
     });
 });
 
-it('returns achievement progress from Steam', function (): void {
-    $user = User::factory()->make();
-    $game = SteamGame::factory()->make(['app_id' => 10]);
-    Http::preventStrayRequests();
-    Http::fake([
-        'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([
-            'playerstats' => [
-                'success'      => true,
-                'achievements' => [
-                    ['apiname' => 'ONE', 'achieved' => 1],
-                    ['apiname' => 'TWO', 'achieved' => 0],
-                ],
-            ],
-        ]),
-    ]);
-
-    expect(Steam::getGameAchievementProgress($user, $game))->toBe(['unlocked' => 1, 'total' => 2]);
-});
-
 it('returns player achievements with unlock times from Steam', function (): void {
     config()->set('services.steam.client_secret', 'test-api-key');
     $user = User::factory()->make(['steam_id' => '76561198063384779']);
@@ -217,7 +198,7 @@ it('returns unavailable progress when Steam has no achievement data', function (
         ]),
     ]);
 
-    expect(Steam::getGameAchievementProgress($user, $game))->toBeNull();
+    expect(Steam::getPlayerAchievements($user, $game))->toBeNull();
 });
 
 it('returns unavailable progress for a Steam achievement error', function (int $status): void {
@@ -228,7 +209,7 @@ it('returns unavailable progress for a Steam achievement error', function (int $
         'api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1*' => Http::response([], $status),
     ]);
 
-    expect(Steam::getGameAchievementProgress($user, $game))->toBeNull();
+    expect(Steam::getPlayerAchievements($user, $game))->toBeNull();
 })->with([
     'bad request' => 400,
     'forbidden'   => 403,
@@ -245,7 +226,7 @@ it('returns unavailable progress when Steam omits the achievement list', functio
         ]),
     ]);
 
-    expect(Steam::getGameAchievementProgress($user, $game))->toBeNull();
+    expect(Steam::getPlayerAchievements($user, $game))->toBeNull();
 });
 
 it('rejects malformed achievement entries from Steam', function (mixed $achievement): void {
@@ -261,7 +242,7 @@ it('rejects malformed achievement entries from Steam', function (mixed $achievem
         ]),
     ]);
 
-    expect(fn (): ?array => Steam::getGameAchievementProgress($user, $game))
+    expect(fn (): ?array => Steam::getPlayerAchievements($user, $game))
         ->toThrow(UnexpectedValueException::class, 'Steam returned invalid achievement data.');
 })->with([
     'non-array entry' => 'invalid',

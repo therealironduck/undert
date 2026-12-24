@@ -47,23 +47,16 @@ it('skips an achievement check when its user has been deleted', function (): voi
     expect($result)->toBeNull();
 });
 
-it('stores player-specific achievement counts for an owned game', function (): void {
+it('marks a successful achievement check as fetched', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now()]);
-    Steam::shouldReceive('getPlayerAchievements')
-        ->once()
-        ->andReturn([
-            new SteamPlayerAchievementDto('ONE', true, 1788704674),
-            new SteamPlayerAchievementDto('TWO', false, 0),
-        ]);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([]);
     Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
     $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
-    expect($pivot->achievement_unlocked)->toBe(1);
-    expect($pivot->achievement_total)->toBe(2);
     expect($pivot->achievements_fetched_at)->not->toBeNull();
 });
 
@@ -85,7 +78,7 @@ it('skips a queued achievement check after a game leaves focus', function (): vo
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
-    expect($user->steamGames()->findOrFail($game->id)->pivot->achievement_total)->toBeNull();
+    expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
 });
 
 it('cannot restore achievement data if a game leaves focus during the Steam request', function (): void {
@@ -103,10 +96,10 @@ it('cannot restore achievement data if a game leaves focus during the Steam requ
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
-    expect($user->steamGames()->findOrFail($game->id)->pivot->achievement_total)->toBeNull();
+    expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
 });
 
-it('records unavailable progress without inventing a count', function (): void {
+it('marks an unavailable achievement check as fetched', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now()]);
@@ -116,7 +109,6 @@ it('records unavailable progress without inventing a count', function (): void {
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
     $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
-    expect($pivot->achievement_total)->toBeNull();
     expect($pivot->achievements_fetched_at)->not->toBeNull();
 });
 
@@ -227,9 +219,6 @@ it('syncs player achievements without changing other users or games', function (
     expect($user->achievements()->whereKey($stale->id)->exists())->toBeFalse();
     expect($user->achievements()->whereKey($otherAchievement->id)->exists())->toBeTrue();
     expect($otherUser->achievements()->whereKey($stale->id)->exists())->toBeTrue();
-    $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
-    expect($pivot->achievement_unlocked)->toBe(1);
-    expect($pivot->achievement_total)->toBe(2);
 });
 
 it('keeps player achievements when Steam cannot provide a player list', function (): void {
@@ -254,7 +243,6 @@ it('stops showing pending progress after a focused game exhausts retries', funct
     (new FetchUserSteamGameAchievements($user->id, $game->id))->failed(new RuntimeException('Steam unavailable'));
 
     $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
-    expect($pivot->achievement_total)->toBeNull();
     expect($pivot->achievements_fetched_at)->not->toBeNull();
 });
 

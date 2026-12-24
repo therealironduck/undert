@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\SteamGame;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
@@ -26,6 +27,19 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
     {
         return auth()->user()->steamGames()->findOrFail($this->gameId);
     }
+
+    /** @return array{total: int, unlocked: int} */
+    #[Computed]
+    public function achievementProgress(): array
+    {
+        $achievements = Auth::user()->achievements()
+            ->where('achievements.steam_game_id', $this->gameId);
+
+        return [
+            'total' => $achievements->count(),
+            'unlocked' => $achievements->wherePivot('achieved', true)->count(),
+        ];
+    }
 };
 ?>
 
@@ -44,12 +58,10 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
                         Add to focus to see progress
                     @elseif ($this->game->pivot->achievements_fetched_at === null)
                         Progress pending
-                    @elseif ($this->game->pivot->achievement_total === null)
-                        Progress unavailable
-                    @elseif ($this->game->pivot->achievement_total === 0)
-                        No achievements
+                    @elseif ($this->achievementProgress['total'] === 0)
+                        No achievement progress available
                     @else
-                        {{ $this->game->pivot->achievement_unlocked }} of {{ $this->game->pivot->achievement_total }} unlocked
+                        {{ $this->achievementProgress['unlocked'] }} of {{ $this->achievementProgress['total'] }} unlocked
                     @endif
                 </p>
             </div>

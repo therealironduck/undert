@@ -47,20 +47,6 @@ class SteamClient
         );
     }
 
-    /** @return array{unlocked: int, total: int}|null */
-    public function getGameAchievementProgress(User $user, SteamGame $game): ?array
-    {
-        $achievements = $this->getPlayerAchievements($user, $game);
-
-        if ($achievements === null) {
-            return null;
-        }
-
-        $unlocked = count(array_filter($achievements, fn (SteamPlayerAchievementDto $achievement): bool => $achievement->achieved));
-
-        return ['unlocked' => $unlocked, 'total' => count($achievements)];
-    }
-
     /** @return array<SteamPlayerAchievementDto>|null */
     public function getPlayerAchievements(User $user, SteamGame $game): ?array
     {
