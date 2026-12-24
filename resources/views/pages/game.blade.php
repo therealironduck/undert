@@ -39,6 +39,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
 ?>
 
 <div class="flex flex-col gap-8">
+    <x-live-refresh :waiting="$this->game->pivot->focused_at !== null && $this->game->achievementProgressStatus() === AchievementProgressStatus::Pending" />
+
     <a href="{{ route('library', ['filter' => $filter]) }}" class="w-fit text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Back to library</a>
 
     <section class="grid gap-8 md:grid-cols-[minmax(0,18rem)_1fr]">
@@ -46,7 +48,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
         <div class="flex flex-col gap-6">
             <h1 class="font-heading text-4xl tracking-tight text-white sm:text-6xl">{{ $this->game->name }}</h1>
 
-            <div class="max-w-md rounded-xl border border-neutral-800 bg-neutral-900 p-5" @if ($this->game->pivot->focused_at !== null && $this->game->pivot->achievements_fetched_at === null) wire:poll.10s.visible @endif>
+            <div class="max-w-md rounded-xl border border-neutral-800 bg-neutral-900 p-5">
                 <h2 class="text-sm text-neutral-400">Achievements</h2>
                 <p class="mt-2 text-2xl font-semibold text-white">
                     @if ($this->game->pivot->focused_at === null)

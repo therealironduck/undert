@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\UserFetchStatus;
+use App\Events\UserLibraryStatusChanged;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
@@ -13,6 +14,7 @@ use App\Steam\SteamGameDto;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Queue\Jobs\FakeJob;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
 
 it('creates missing games and attaches all fetched games to only its user', function (UserFetchStatus $initialStatus): void {
@@ -188,4 +190,37 @@ it('marks a timed out job failed through its failure callback', function (): voi
     (new FetchUserSteamGames($user))->failed(new RuntimeException('Timed out'));
 
     expect($user->fresh()->fetch_status)->toBe(UserFetchStatus::Failed);
+});
+
+it('tells the player when their import starts and finishes', function (): void {
+    $user = User::factory()->create();
+    Steam::fake([new SteamGameDto(10, 'Game')]);
+    $announcedStatuses = [];
+    Event::listen(function (UserLibraryStatusChanged $event) use ($user, &$announcedStatuses): void {
+        expect($event->broadcastOn()->name)->toBe('private-App.Models.User.'.$user->id);
+        $announcedStatuses[] = $user->fresh()->fetch_status;
+    });
+
+    (new FetchUserSteamGames($user))->handle();
+
+    expect($announcedStatuses)->toBe([UserFetchStatus::Fetching, UserFetchStatus::Done]);
+});
+
+it('tells the player when their import fails', function (): void {
+    $user = User::factory()->create(['fetch_status' => UserFetchStatus::Fetching]);
+    Event::fake([UserLibraryStatusChanged::class]);
+
+    (new FetchUserSteamGames($user))->failed();
+
+    Event::assertDispatched(fn (UserLibraryStatusChanged $event): bool => $event->userId === $user->id);
+});
+
+it('does not announce an import that is already running', function (): void {
+    $user = User::factory()->create(['fetch_status' => UserFetchStatus::Fetching]);
+    Event::fake([UserLibraryStatusChanged::class]);
+    Steam::fake();
+
+    (new FetchUserSteamGames($user))->handle();
+
+    Event::assertNotDispatched(UserLibraryStatusChanged::class);
 });

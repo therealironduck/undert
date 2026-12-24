@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\Achievement;
@@ -443,4 +444,42 @@ test('fetched achievements replace the loading state when their event arrives', 
     $dashboard->assertSee('1/2 · 50%')
         ->assertSee('Earlier Goal')
         ->assertDontSee('Loading achievements from Steam…');
+});
+
+test('the game picker fills up when the library import finishes', function (): void {
+    $user = User::factory()->create(['fetch_status' => UserFetchStatus::Fetching]);
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('openGamePicker')
+        ->assertSee('Importing your Steam library…')
+        ->assertDontSee('No games available to select.');
+    $user->steamGames()->attach(SteamGame::factory()->create(['name' => 'Celeste']));
+    $user->update(['fetch_status' => UserFetchStatus::Done]);
+
+    $dashboard->dispatch("echo-private:App.Models.User.{$user->id},UserLibraryStatusChanged");
+
+    $dashboard->assertSee('Celeste')
+        ->assertDontSee('Importing your Steam library…');
+});
+
+test('the game picker explains why it is empty', function (UserFetchStatus $status, string $message): void {
+    $user = User::factory()->create(['fetch_status' => $status]);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('openGamePicker')
+        ->assertSee($message);
+})->with([
+    'failed import'  => [UserFetchStatus::Failed, 'The Steam library import failed.'],
+    'no owned games' => [UserFetchStatus::Done, 'No games available to select.'],
+]);
+
+test('a fetched landscape image appears on the focused game', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard');
+    $game->update(['landscape_image' => 'https://example.test/landscape.jpg']);
+
+    $dashboard->dispatch("echo-private:App.Models.User.{$user->id},GameLandscapeImageFetched");
+
+    $dashboard->assertSee('src="https://example.test/landscape.jpg"', false);
 });

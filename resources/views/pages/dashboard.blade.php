@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\AchievementProgressStatus;
+use App\Enums\UserFetchStatus;
 use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
@@ -29,7 +30,26 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     /** @return array<string, string> */
     protected function getListeners(): array
     {
-        return ['echo-private:App.Models.User.'.auth()->id().',UserAchievementsFetched' => '$refresh'];
+        $channel = 'echo-private:App.Models.User.'.auth()->id();
+
+        return [
+            $channel.',UserAchievementsFetched' => '$refresh',
+            $channel.',UserLibraryStatusChanged' => '$refresh',
+            $channel.',GameLandscapeImageFetched' => '$refresh',
+        ];
+    }
+
+    #[Computed]
+    public function fetchStatus(): UserFetchStatus
+    {
+        return auth()->user()->fresh()->fetch_status;
+    }
+
+    #[Computed]
+    public function isWaitingForSteam(): bool
+    {
+        return $this->fetchStatus->isInProgress()
+            || collect($this->focusSlots)->contains('status', AchievementProgressStatus::Pending);
     }
 
     /** @return array<int, array{game: SteamGame, status: AchievementProgressStatus, total: int, unlocked: int, percentage: int, target: ?Achievement}> */
@@ -154,6 +174,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
 ?>
 
 <div x-data x-on:game-selected.window="$refs.gamePicker.close()" class="flex flex-col gap-8">
+    <x-live-refresh :waiting="$this->isWaitingForSteam" />
+
     <div class="flex flex-col gap-2">
         <p class="text-xs uppercase tracking-widest text-neutral-400">Your games in focus</p>
         <h1 class="font-heading text-4xl tracking-tight text-white sm:text-6xl">Dashboard</h1>
@@ -169,7 +191,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                     <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker" aria-haspopup="dialog" class="min-h-10 rounded-lg border border-neutral-600 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Select game</button>
                 </div>
             @else
-                <article wire:key="focus-slot-{{ $slot }}" class="relative row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900" @if ($focus['status'] === AchievementProgressStatus::Pending) wire:poll.10s.visible @endif>
+                <article wire:key="focus-slot-{{ $slot }}" class="relative row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900">
                     <a href="{{ route('game.show', $focus['game']) }}" class="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         <x-fallback-image :cover="[$focus['game']->landscape_image, $focus['game']->coverUrl()]" :contain="[$focus['game']->image, asset('images/game-placeholder.svg')]" class="aspect-[3/2] w-full bg-neutral-800 grayscale transition group-hover:grayscale-0 motion-reduce:transition-none" />
                         <h2 class="px-5 pt-5 font-heading text-2xl leading-tight text-white group-hover:underline">{{ $focus['game']->name }}</h2>
@@ -253,8 +275,15 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
         <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2" wire:loading.class="opacity-60" wire:target="search,selectGame">
             @if (! $isPickingGame)
                 <p class="p-3 text-sm text-neutral-400">Loading games…</p>
+            @elseif ($this->selectableGames->isEmpty() && trim($search) !== '')
+                <p class="p-3 text-sm text-neutral-400">No matching games. Try a different search.</p>
+            @elseif ($this->selectableGames->isEmpty() && $this->fetchStatus->isInProgress())
+                <div role="status" class="flex items-center gap-3 p-3 text-sm text-neutral-300">
+                    <x-spinner class="size-4" />
+                    <span>Importing your Steam library…</span>
+                </div>
             @elseif ($this->selectableGames->isEmpty())
-                <p class="p-3 text-sm text-neutral-400">{{ trim($search) === '' ? 'No games available to select.' : 'No matching games. Try a different search.' }}</p>
+                <p class="p-3 text-sm text-neutral-400">{{ $this->fetchStatus === UserFetchStatus::Failed ? 'The Steam library import failed. Reload it from your library.' : 'No games available to select.' }}</p>
             @else
                 <ul>
                     @foreach ($this->selectableGames->take($pickerLimit) as $game)

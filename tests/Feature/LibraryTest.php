@@ -118,9 +118,8 @@ test('the library stops showing the loading indicator after the import finishes'
 
     $user->update(['fetch_status' => UserFetchStatus::Done]);
 
-    $library->call('$refresh')
-        ->assertDontSee('Importing your Steam library…')
-        ->assertDontSee('wire:poll.5s', false);
+    $library->dispatch("echo-private:App.Models.User.{$user->id},UserLibraryStatusChanged")
+        ->assertDontSee('Importing your Steam library…');
 });
 
 test('the library hides achievement progress even for a focused game', function (): void {
@@ -309,8 +308,7 @@ test('game details distinguish pending progress from no available progress', fun
 
     get(route('game.show', $game))
         ->assertOk()
-        ->assertSee('Loading from Steam…')
-        ->assertSee('wire:poll.10s.visible', false);
+        ->assertSee('Loading from Steam…');
 
     $user->steamGames()->updateExistingPivot($game->id, ['achievements_fetched_at' => now()]);
 
