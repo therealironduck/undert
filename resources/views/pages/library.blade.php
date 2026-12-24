@@ -1,8 +1,6 @@
 <?php
 
 use App\Enums\UserFetchStatus;
-use App\Jobs\FetchSteamGameLandscapeImage;
-use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\SteamGame;
 use App\Models\User;
@@ -80,12 +78,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
     #[Computed]
     public function games(): LengthAwarePaginator
     {
-        $games = auth()->user()->steamGames();
-
-        if (trim($this->search) !== '') {
-            $search = addcslashes(mb_substr(trim($this->search), 0, 100), '\\%_');
-            $games->where('steam_games.name', 'like', '%'.$search.'%');
-        }
+        $games = auth()->user()->steamGames()->searchName($this->search);
 
         match ($this->filter) {
             'available' => $games->wherePivotNull('focused_at'),
@@ -102,34 +95,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
     {
         $this->resetErrorBag('focus');
 
-        $focusedUserId = DB::transaction(function () use ($gameId): ?int {
-            $user = User::query()->lockForUpdate()->findOrFail(auth()->id());
-            $game = $user->steamGames()->whereKey($gameId)->first();
-
-            abort_unless($game, 404);
-
-            if ($game->pivot->focused_at !== null) {
-                return null;
-            }
-
-            if ($user->steamGames()->wherePivotNotNull('focused_at')->count() >= User::MAX_FOCUSED_GAMES) {
-                $this->addError('focus', 'All focus slots are filled. Remove a game first.');
-
-                return null;
-            }
-
-            $user->steamGames()->updateExistingPivot($gameId, [
-                'focused_at' => now(),
-                'achievements_fetched_at' => null,
-                'achievements_fetch_failed' => false,
-            ]);
-
-            return $user->id;
-        });
-
-        if ($focusedUserId !== null) {
-            FetchUserSteamGameAchievements::dispatch($focusedUserId, $gameId);
-            FetchSteamGameLandscapeImage::dispatch($gameId);
+        if (! auth()->user()->focusGame($gameId)) {
+            $this->addError('focus', 'All focus slots are filled. Remove a game first.');
         }
 
         unset($this->games, $this->focusCount);

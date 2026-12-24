@@ -1,8 +1,11 @@
 <?php
 
+use App\Jobs\FetchSteamGameLandscapeImage;
+use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
+use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 
 use function Pest\Laravel\actingAs;
@@ -273,4 +276,148 @@ test('game images fall back in order and try each source once', function (): voi
     get(route('dashboard'))
         ->assertOk()
         ->assertSeeInOrder(['src="https://example.test/landscape.jpg"', 'library_600x900.jpg', 'icon.jpg', 'game-placeholder.svg', 'fallbacks.shift()'], false);
+});
+
+test('the game picker lists and searches only the players unfocused games', function (): void {
+    $user = User::factory()->create();
+    $user->steamGames()->attach(SteamGame::factory()->create(['name' => 'Celeste']));
+    $user->steamGames()->attach(SteamGame::factory()->create(['name' => 'Hades']));
+    $user->steamGames()->attach(SteamGame::factory()->create(['name' => 'Focused Game']), ['focused_at' => now()]);
+    User::factory()->create()->steamGames()->attach(SteamGame::factory()->create(['name' => 'Another Players Game']));
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertSee('Select game')
+        ->assertDontSee('Celeste')
+        ->call('openGamePicker')
+        ->assertSeeInOrder(['Celeste', 'Hades'])
+        ->assertDontSee('Another Players Game')
+        ->set('search', 'had')
+        ->assertSee('Hades')
+        ->assertDontSee('Celeste')
+        ->set('search', 'focused')
+        ->assertSee('No matching games.');
+});
+
+test('the game picker loads more games on demand', function (): void {
+    $user = User::factory()->create();
+    $games = SteamGame::factory()->count(31)->sequence(fn ($sequence): array => ['name' => sprintf('Game %02d', $sequence->index + 1)])->create();
+    $user->steamGames()->attach($games);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('openGamePicker')
+        ->assertSee('Game 30')
+        ->assertDontSee('Game 31')
+        ->call('loadMoreGames')
+        ->assertSee('Game 31')
+        ->assertDontSee('Loading more games');
+});
+
+test('selecting a game fills a focus slot and queues its fetches', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('openGamePicker')
+        ->call('selectGame', $game->id)
+        ->assertDispatched('game-selected')
+        ->assertSee('Progress pending');
+
+    expect($user->steamGames()->findOrFail($game->id)->pivot->focused_at)->not->toBeNull();
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, 1);
+});
+
+test('selecting a game is rejected when all focus slots are filled', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $user->steamGames()->attach(SteamGame::factory()->count(3)->create(), ['focused_at' => now()]);
+    $fourth = SteamGame::factory()->create();
+    $user->steamGames()->attach($fourth);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertDontSee('Select game')
+        ->call('selectGame', $fourth->id)
+        ->assertHasErrors('focus')
+        ->assertNotDispatched('game-selected');
+
+    expect($user->steamGames()->findOrFail($fourth->id)->pivot->focused_at)->toBeNull();
+    Queue::assertNothingPushed();
+});
+
+test('selecting a game the player does not own returns 404', function (): void {
+    $game = SteamGame::factory()->create();
+    User::factory()->create()->steamGames()->attach($game);
+
+    Livewire::actingAs(User::factory()->create())->test('pages::dashboard')
+        ->call('selectGame', $game->id)
+        ->assertNotFound();
+});
+
+test('swapping a focused game puts the new game into the same slot', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    [$first, $second, $third, $replacement] = SteamGame::factory()->count(4)->sequence(
+        ['name' => 'First Game'],
+        ['name' => 'Second Game'],
+        ['name' => 'Third Game'],
+        ['name' => 'Replacement Game'],
+    )->create();
+    $user->steamGames()->attach($first, ['focused_at' => now()->subDays(3)]);
+    $user->steamGames()->attach($second, ['focused_at' => now()->subDays(2), 'achievements_fetched_at' => now()]);
+    $user->steamGames()->attach($third, ['focused_at' => now()->subDay()]);
+    $user->steamGames()->attach($replacement);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('openGamePicker', $second->id)
+        ->assertSee('Swap Second Game')
+        ->call('selectGame', $replacement->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('game-selected')
+        ->call('closeGamePicker')
+        ->assertSeeInOrder(['First Game', 'Replacement Game', 'Third Game'])
+        ->assertDontSee('Second Game');
+
+    $replacedPivot = $user->steamGames()->findOrFail($second->id)->pivot;
+    expect($replacedPivot->focused_at)->toBeNull();
+    expect($replacedPivot->achievements_fetched_at)->toBeNull();
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, fn (FetchUserSteamGameAchievements $job): bool => $job->gameId === $replacement->id);
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+});
+
+test('a swap does not exceed the focus limit when the old game already left focus', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $games = SteamGame::factory()->count(5)->create();
+    $user->steamGames()->attach($games->take(3), ['focused_at' => now()]);
+    $user->steamGames()->attach($games->skip(3));
+
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard')->call('openGamePicker', $games[0]->id);
+    $user->steamGames()->updateExistingPivot($games[0]->id, ['focused_at' => null]);
+    $user->steamGames()->updateExistingPivot($games[3]->id, ['focused_at' => now()]);
+
+    $dashboard->call('selectGame', $games[4]->id)
+        ->assertHasErrors('focus')
+        ->assertNotDispatched('game-selected');
+
+    expect($user->steamGames()->findOrFail($games[4]->id)->pivot->focused_at)->toBeNull();
+    Queue::assertNothingPushed();
+});
+
+test('selecting a game that is already in focus keeps its progress', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => '2026-01-01 12:00:00', 'achievements_fetched_at' => '2026-01-02 12:00:00']);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('selectGame', $game->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('game-selected');
+
+    $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
+    expect($pivot->focused_at)->toBe('2026-01-01 12:00:00');
+    expect($pivot->achievements_fetched_at)->toBe('2026-01-02 12:00:00');
+    Queue::assertNothingPushed();
 });

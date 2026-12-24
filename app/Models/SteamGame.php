@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\Pivot;
 
 /**
- * @property-read Pivot&object{achievements_fetched_at: string|null, achievements_fetch_failed: bool|int, focused_achievement_id: int|null} $pivot
+ * @property-read Pivot&object{focused_at: string|null, achievements_fetched_at: string|null, achievements_fetch_failed: bool|int, focused_achievement_id: int|null} $pivot
  * @property-read int $achievements_count
  * @property-read int $player_achievements_count
  * @property-read int $unlocked_achievements_count
@@ -26,6 +26,17 @@ class SteamGame extends Model
     public function coverUrl(): string
     {
         return 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'.$this->app_id.'/library_600x900.jpg';
+    }
+
+    /** @param Builder<SteamGame> $query */
+    #[Scope]
+    protected function searchName(Builder $query, string $search): void
+    {
+        $search = mb_substr(trim($search), 0, 100);
+
+        if ($search !== '') {
+            $query->where('steam_games.name', 'like', '%'.addcslashes($search, '\\%_').'%');
+        }
     }
 
     /**
