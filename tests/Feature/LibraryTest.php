@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\Achievement;
@@ -93,7 +94,7 @@ test('players can retry a failed library import', function (): void {
     Queue::assertPushed(FetchUserSteamGames::class, 1);
 });
 
-test('focusing a game queues its achievement check', function (): void {
+test('focusing a game queues its achievement and landscape image checks', function (): void {
     Queue::fake();
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
@@ -106,6 +107,7 @@ test('focusing a game queues its achievement check', function (): void {
 
     expect($user->steamGames()->findOrFail($game->id)->pivot->focused_at)->not->toBeNull();
     Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, fn (FetchSteamGameLandscapeImage $job): bool => $job->gameId === $game->id);
 });
 
 test('the library stops showing the loading indicator after the import finishes', function (): void {

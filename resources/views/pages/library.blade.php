@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\SteamGame;
@@ -127,6 +128,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 
         if ($focusedUserId !== null) {
             FetchUserSteamGameAchievements::dispatch($focusedUserId, $gameId);
+            FetchSteamGameLandscapeImage::dispatch($gameId);
         }
 
         unset($this->games, $this->focusCount);

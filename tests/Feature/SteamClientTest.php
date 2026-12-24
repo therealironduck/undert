@@ -47,6 +47,80 @@ it('returns game DTOs from the owned games response', function (): void {
     });
 });
 
+it('resolves a hashed main capsule URL from Steam store assets', function (): void {
+    config()->set('services.steam.client_secret', 'test-api-key');
+    $game = SteamGame::factory()->make(['app_id' => 10]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/IStoreBrowseService/GetItems/v1*' => Http::response([
+            'response' => ['store_items' => [[
+                'appid'  => 10,
+                'assets' => [
+                    'asset_url_format' => 'steam/apps/10/${FILENAME}?t=123',
+                    'main_capsule'     => str_repeat('a', 40).'/capsule_616x353.jpg',
+                ],
+            ]]],
+        ], 200, ['x-eresult' => '1']),
+    ]);
+
+    $landscapeImage = Steam::getGameLandscapeImage($game);
+
+    expect($landscapeImage)->toBe('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/10/'.str_repeat('a', 40).'/capsule_616x353.jpg?t=123');
+    Http::assertSent(function (Request $request): bool {
+        parse_str(parse_url($request->url(), PHP_URL_QUERY) ?: '', $query);
+
+        return $request->method() === 'GET'
+            && parse_url($request->url(), PHP_URL_PATH) === '/IStoreBrowseService/GetItems/v1'
+            && $query['key'] === 'test-api-key'
+            && json_decode($query['input_json'], true) === [
+                'ids'          => [['appid' => 10]],
+                'context'      => ['language' => 'english', 'country_code' => 'US', 'steam_realm' => 1],
+                'data_request' => ['include_assets' => true],
+            ];
+    });
+});
+
+it('returns no landscape image when Steam has no main capsule', function (): void {
+    $game = SteamGame::factory()->make(['app_id' => 10]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/IStoreBrowseService/GetItems/v1*' => Http::response([
+            'response' => ['store_items' => [['appid' => 10, 'assets' => ['asset_url_format' => 'steam/apps/10/${FILENAME}']]]],
+        ]),
+    ]);
+
+    expect(Steam::getGameLandscapeImage($game))->toBeNull();
+});
+
+it('rejects a Steam store error returned with HTTP 200', function (): void {
+    $game = SteamGame::factory()->make(['app_id' => 10]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/IStoreBrowseService/GetItems/v1*' => Http::response(['response' => []], 200, ['x-eresult' => '8']),
+    ]);
+
+    expect(fn (): ?string => Steam::getGameLandscapeImage($game))
+        ->toThrow(UnexpectedValueException::class, 'Steam rejected the store items request.');
+});
+
+it('rejects invalid Steam landscape image paths', function (): void {
+    $game = SteamGame::factory()->make(['app_id' => 10]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/IStoreBrowseService/GetItems/v1*' => Http::response([
+            'response' => ['store_items' => [[
+                'appid'  => 10,
+                'assets' => [
+                    'asset_url_format' => 'https://example.test/${FILENAME}',
+                    'main_capsule'     => 'capsule_616x353.jpg',
+                ],
+            ]]],
+        ]),
+    ]);
+
+    expect(Steam::getGameLandscapeImage($game))->toBeNull();
+});
+
 it('returns player achievements with unlock times from Steam', function (): void {
     config()->set('services.steam.client_secret', 'test-api-key');
     $user = User::factory()->make(['steam_id' => '76561198063384779']);

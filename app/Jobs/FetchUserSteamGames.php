@@ -40,7 +40,7 @@ class FetchUserSteamGames implements ShouldQueue
 
         try {
             $gameIds = $this->syncGames(Steam::getUserGames($this->user));
-            $this->dispatchAchievementRefreshes($gameIds);
+            $this->dispatchFocusedGameRefreshes($gameIds);
         } catch (Throwable $exception) {
             $status = $this->attempts() < self::MAX_TRIES
                 ? UserFetchStatus::Pending
@@ -149,8 +149,21 @@ class FetchUserSteamGames implements ShouldQueue
     }
 
     /** @param array<int, int> $gameIds */
-    private function dispatchAchievementRefreshes(array $gameIds): void
+    private function dispatchFocusedGameRefreshes(array $gameIds): void
     {
+        $focusedGameIds = DB::table('steam_game_user')
+            ->where('user_id', $this->user->id)
+            ->whereNotNull('focused_at')
+            ->pluck('steam_game_id');
+
+        foreach ($focusedGameIds as $gameId) {
+            if (! is_int($gameId)) {
+                throw new UnexpectedValueException('A Steam game ID could not be resolved.');
+            }
+
+            FetchSteamGameLandscapeImage::dispatch($gameId);
+        }
+
         $gameIdsToRefresh = DB::table('steam_game_user')
             ->where('user_id', $this->user->id)
             ->whereNotNull('focused_at')

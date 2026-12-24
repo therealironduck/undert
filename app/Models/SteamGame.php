@@ -29,4 +29,10 @@ class SteamGame extends Model
     {
         return $this->hasMany(Achievement::class);
     }
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return ['landscape_image_checked_at' => 'datetime'];
+    }
 }
