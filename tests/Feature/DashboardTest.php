@@ -354,3 +354,53 @@ test('selecting a game the player does not own returns 404', function (): void {
         ->call('selectGame', $game->id)
         ->assertNotFound();
 });
+
+test('swapping a focused game puts the new game into the same slot', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    [$first, $second, $third, $replacement] = SteamGame::factory()->count(4)->sequence(
+        ['name' => 'First Game'],
+        ['name' => 'Second Game'],
+        ['name' => 'Third Game'],
+        ['name' => 'Replacement Game'],
+    )->create();
+    $user->steamGames()->attach($first, ['focused_at' => now()->subDays(3)]);
+    $user->steamGames()->attach($second, ['focused_at' => now()->subDays(2), 'achievements_fetched_at' => now()]);
+    $user->steamGames()->attach($third, ['focused_at' => now()->subDay()]);
+    $user->steamGames()->attach($replacement);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('openGamePicker', $second->id)
+        ->assertSee('Swap Second Game')
+        ->call('selectGame', $replacement->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('game-selected')
+        ->call('closeGamePicker')
+        ->assertSeeInOrder(['First Game', 'Replacement Game', 'Third Game'])
+        ->assertDontSee('Second Game');
+
+    $replacedPivot = $user->steamGames()->findOrFail($second->id)->pivot;
+    expect($replacedPivot->focused_at)->toBeNull();
+    expect($replacedPivot->achievements_fetched_at)->toBeNull();
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, fn (FetchUserSteamGameAchievements $job): bool => $job->gameId === $replacement->id);
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+});
+
+test('a swap does not exceed the focus limit when the old game already left focus', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $games = SteamGame::factory()->count(5)->create();
+    $user->steamGames()->attach($games->take(3), ['focused_at' => now()]);
+    $user->steamGames()->attach($games->skip(3));
+
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard')->call('openGamePicker', $games[0]->id);
+    $user->steamGames()->updateExistingPivot($games[0]->id, ['focused_at' => null]);
+    $user->steamGames()->updateExistingPivot($games[3]->id, ['focused_at' => now()]);
+
+    $dashboard->call('selectGame', $games[4]->id)
+        ->assertHasErrors('focus')
+        ->assertNotDispatched('game-selected');
+
+    expect($user->steamGames()->findOrFail($games[4]->id)->pivot->focused_at)->toBeNull();
+    Queue::assertNothingPushed();
+});

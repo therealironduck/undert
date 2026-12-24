@@ -19,6 +19,9 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     public bool $isPickingGame = false;
 
     #[Locked]
+    public ?int $swappedGameId = null;
+
+    #[Locked]
     public int $pickerLimit = self::PICKER_PAGE_SIZE;
 
     public string $search = '';
@@ -73,14 +76,22 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
             ->get();
     }
 
-    public function openGamePicker(): void
+    /** The focused game the picker replaces, or null when it fills an empty slot. */
+    #[Computed]
+    public function swappedGame(): ?SteamGame
     {
+        return collect($this->focusSlots)->pluck('game')->firstWhere('id', $this->swappedGameId);
+    }
+
+    public function openGamePicker(?int $swappedGameId = null): void
+    {
+        $this->swappedGameId = $swappedGameId;
         $this->isPickingGame = true;
     }
 
     public function closeGamePicker(): void
     {
-        $this->reset('isPickingGame', 'pickerLimit', 'search');
+        $this->reset('isPickingGame', 'swappedGameId', 'pickerLimit', 'search');
         $this->resetErrorBag('focus');
     }
 
@@ -98,13 +109,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     {
         $this->resetErrorBag('focus');
 
-        if (auth()->user()->focusGame($gameId)) {
+        if (auth()->user()->focusGame($gameId, $this->swappedGameId)) {
             $this->dispatch('game-selected');
         } else {
             $this->addError('focus', 'All focus slots are filled. Remove a game first.');
         }
 
-        unset($this->focusSlots, $this->selectableGames);
+        unset($this->focusSlots, $this->selectableGames, $this->swappedGame);
     }
 
     /** Persists a random locked achievement, never the current one again. */
@@ -152,11 +163,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                     <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker" aria-haspopup="dialog" class="min-h-10 rounded-lg border border-neutral-600 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Select game</button>
                 </div>
             @else
-                <article wire:key="focus-slot-{{ $slot }}" class="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900" @if ($focus['status'] === AchievementProgressStatus::Pending) wire:poll.10s.visible @endif>
+                <article wire:key="focus-slot-{{ $slot }}" class="relative row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900" @if ($focus['status'] === AchievementProgressStatus::Pending) wire:poll.10s.visible @endif>
                     <a href="{{ route('game.show', $focus['game']) }}" class="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         <x-fallback-image :cover="[$focus['game']->landscape_image, $focus['game']->coverUrl()]" :contain="[$focus['game']->image, asset('images/game-placeholder.svg')]" class="aspect-[3/2] w-full bg-neutral-800 grayscale transition group-hover:grayscale-0 motion-reduce:transition-none" />
                         <h2 class="px-5 pt-5 font-heading text-2xl leading-tight text-white group-hover:underline">{{ $focus['game']->name }}</h2>
                     </a>
+                    <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker({{ $focus['game']->id }})" aria-haspopup="dialog" aria-label="Swap {{ $focus['game']->name }}" class="absolute top-3 right-3 min-h-10 rounded-lg border border-neutral-600 bg-neutral-950/80 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Swap</button>
 
                     <div class="row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-6 p-5">
                         <div class="flex flex-col gap-2">
@@ -215,7 +227,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     <dialog x-ref="gamePicker" wire:ignore.self x-on:close="$wire.closeGamePicker()" x-on:click.self="$el.close()" aria-labelledby="game-picker-title" class="m-auto scheme-dark h-[min(40rem,85dvh)] w-[calc(100%-2.5rem)] max-w-lg flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 text-neutral-100 shadow-xl backdrop:bg-black/70 open:flex">
         <div class="flex flex-col gap-4 border-b border-neutral-800 p-5">
             <div class="flex items-center justify-between gap-3">
-                <h2 id="game-picker-title" class="font-heading text-2xl text-white">Select a game</h2>
+                <h2 id="game-picker-title" class="min-w-0 truncate font-heading text-2xl text-white">{{ $this->swappedGame ? 'Swap '.$this->swappedGame->name : 'Select a game' }}</h2>
                 <button type="button" x-on:click="$refs.gamePicker.close()" class="-my-2 min-h-10 shrink-0 text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Close</button>
             </div>
             <input type="search" autofocus autocomplete="off" wire:model.live.debounce.350ms="search" aria-label="Search games by title" placeholder="Search games by title" class="min-h-12 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-4 text-white placeholder:text-neutral-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">

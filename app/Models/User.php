@@ -43,12 +43,15 @@ class User extends Authenticatable
         return $this->belongsToMany(Achievement::class)->withPivot(['achieved', 'unlock_time']);
     }
 
-    /** Puts an owned game into focus and queues its fetches. Returns false when all focus slots are filled. */
-    public function focusGame(int $gameId): bool
+    /**
+     * Puts an owned game into focus and queues its fetches. Returns false when all focus slots are filled.
+     * A replaced game leaves focus and hands its slot to the new game.
+     */
+    public function focusGame(int $gameId, ?int $replacedGameId = null): bool
     {
         $wasAdded = false;
 
-        $isFocused = DB::transaction(function () use ($gameId, &$wasAdded): bool {
+        $isFocused = DB::transaction(function () use ($gameId, $replacedGameId, &$wasAdded): bool {
             $user = self::query()->lockForUpdate()->findOrFail($this->id);
             $game = $user->steamGames()->whereKey($gameId)->first();
 
@@ -58,12 +61,21 @@ class User extends Authenticatable
                 return true;
             }
 
-            if ($user->steamGames()->wherePivotNotNull('focused_at')->count() >= self::MAX_FOCUSED_GAMES) {
+            $replacedGame = $replacedGameId === null
+                ? null
+                : $user->steamGames()->whereKey($replacedGameId)->wherePivotNotNull('focused_at')->first();
+
+            if ($replacedGame !== null) {
+                $user->steamGames()->updateExistingPivot($replacedGame->id, [
+                    'focused_at'              => null,
+                    'achievements_fetched_at' => null,
+                ]);
+            } elseif ($user->steamGames()->wherePivotNotNull('focused_at')->count() >= self::MAX_FOCUSED_GAMES) {
                 return false;
             }
 
             $user->steamGames()->updateExistingPivot($gameId, [
-                'focused_at'                => now(),
+                'focused_at'                => $replacedGame->pivot->focused_at ?? now(),
                 'achievements_fetched_at'   => null,
                 'achievements_fetch_failed' => false,
             ]);
