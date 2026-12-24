@@ -120,7 +120,7 @@ test('focused games distinguish pending, unavailable, and completed achievements
         ->assertSee('Loading achievements from Steam…')
         ->assertSee('No achievements available')
         ->assertSee('1/1 · 100%')
-        ->assertSee('All achievements unlocked.')
+        ->assertSee('All achievements unlocked')
         ->assertDontSee('No game in focus');
 });
 
@@ -234,6 +234,39 @@ test('unlocking the last achievement offers no further roll', function (): void 
         ->assertSee('Last Goal')
         ->assertSee('All achievements unlocked')
         ->assertDontSee('Roll next achievement');
+});
+
+test('a completed game shows its latest unlocks and what finished it', function (): void {
+    [$user, $otherUser] = User::factory()->count(2)->create();
+    $game = SteamGame::factory()->create();
+    [$final, $early] = Achievement::factory()->for($game)->count(2)->sequence(
+        ['name' => 'FINAL', 'display_name' => 'Final Goal', 'icon' => 'https://example.test/final.png'],
+        ['name' => 'EARLY', 'display_name' => 'Early Goal', 'icon' => 'https://example.test/early.png'],
+    )->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $early->id]);
+    $user->achievements()->attach($final, ['achieved' => true, 'unlock_time' => 1613389606]);
+    $user->achievements()->attach($early, ['achieved' => true, 'unlock_time' => 1520712345]);
+    $otherUser->achievements()->attach($early, ['achieved' => true, 'unlock_time' => 1788704674]);
+    actingAs($user);
+
+    get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeTextInOrder(['All achievements unlocked', 'Finished with Final Goal on 15 February 2021'])
+        ->assertSeeInOrder(['https://example.test/final.png', 'https://example.test/early.png']);
+});
+
+test('a completed game without unlock times does not claim what finished it', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $achievement = Achievement::factory()->for($game)->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    $user->achievements()->attach($achievement, ['achieved' => true, 'unlock_time' => 0]);
+    actingAs($user);
+
+    get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('All achievements unlocked')
+        ->assertDontSee('Finished with');
 });
 
 test('refetching queues a fetch for each focused game that is not already waiting', function (): void {

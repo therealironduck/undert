@@ -7,6 +7,7 @@ use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
@@ -16,6 +17,9 @@ use Livewire\Component;
 new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class extends Component
 {
     private const int PICKER_PAGE_SIZE = 30;
+
+    /** Enough icons to fill one row of the widest lane. */
+    private const int UNLOCK_SHELF_SIZE = 24;
 
     #[Locked]
     public bool $isPickingGame = false;
@@ -53,7 +57,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
             || collect($this->focusSlots)->contains('status', AchievementProgressStatus::Pending);
     }
 
-    /** @return array<int, array{game: SteamGame, status: AchievementProgressStatus, total: int, unlocked: int, percentage: int, target: ?Achievement, isTargetAchieved: bool}> */
+    /** @return array<int, array{game: SteamGame, status: AchievementProgressStatus, total: int, unlocked: int, percentage: int, target: ?Achievement, isTargetAchieved: bool, isCompleted: bool, latestUnlocks: Collection<int, Achievement>, finalUnlock: ?Achievement, finishedOn: ?string}> */
     #[Computed]
     public function focusSlots(): array
     {
@@ -70,21 +74,51 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
             ->get()
             ->keyBy('id');
 
-        return $games->map(function (SteamGame $game) use ($targets): array {
+        return $games->map(function (SteamGame $game) use ($user, $targets): array {
             $total = $game->player_achievements_count;
             $unlocked = $game->unlocked_achievements_count;
             $target = $targets->get($game->pivot->focused_achievement_id);
+            $isTargetAchieved = (bool) $target?->pivot->achieved;
+            $status = $game->achievementProgressStatus();
+            $isCompleted = $status === AchievementProgressStatus::Available && $unlocked === $total;
+            $latestUnlocks = $isCompleted ? $this->latestUnlocks($user, $game) : new Collection;
+            $latestUnlock = $latestUnlocks->first();
+            $isUnlockDated = $latestUnlock?->pivot->unlock_time > 0;
 
             return [
                 'game' => $game,
-                'status' => $game->achievementProgressStatus(),
+                'status' => $status,
                 'total' => $total,
                 'unlocked' => $unlocked,
                 'percentage' => $total > 0 ? (int) round($unlocked / $total * 100) : 0,
                 'target' => $target,
-                'isTargetAchieved' => (bool) $target?->pivot->achieved,
+                'isTargetAchieved' => $isTargetAchieved,
+                'isCompleted' => $isCompleted,
+                'latestUnlocks' => $latestUnlocks,
+                'finalUnlock' => match (true) {
+                    $isUnlockDated => $latestUnlock,
+                    $isCompleted && $isTargetAchieved => $target,
+                    default => null,
+                },
+                'finishedOn' => $isUnlockDated ? Date::createFromTimestamp($latestUnlock->pivot->unlock_time)->format('j F Y') : null,
             ];
         })->all();
+    }
+
+    /**
+     * Steam reports no time for some old unlocks, which sort last.
+     *
+     * @return Collection<int, Achievement>
+     */
+    private function latestUnlocks(User $user, SteamGame $game): Collection
+    {
+        return $user->achievements()
+            ->where('achievements.steam_game_id', $game->id)
+            ->wherePivot('achieved', true)
+            ->orderByPivot('unlock_time', 'desc')
+            ->orderByDesc('achievements.id')
+            ->limit(self::UNLOCK_SHELF_SIZE)
+            ->get();
     }
 
     /** A failed refetch keeps the earlier progress on screen, so the player has to be told that it is outdated. */
@@ -238,13 +272,33 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
 
                     <div class="flex flex-1 flex-col justify-between gap-5 px-5 pt-4 pb-5 lg:gap-4 lg:pt-3 lg:w-[49%] lg:pr-0 lg:pb-5 lg:pl-8">
                         <div>
-                            @if ($focus['target'] === null || $focus['status'] === AchievementProgressStatus::Pending)
+                            @if (! $focus['isCompleted'] && ($focus['target'] === null || $focus['status'] === AchievementProgressStatus::Pending))
                                 <h3 class="sr-only">Achievement to reach</h3>
                             @endif
                             @if ($focus['status'] === AchievementProgressStatus::Pending)
                                 <div role="status" class="flex min-h-18 items-center gap-3 text-ink-2">
                                     <x-spinner class="size-5" />
                                     <span>Loading achievements from Steam…</span>
+                                </div>
+                            @elseif ($focus['isCompleted'])
+                                <div class="flex flex-col gap-4">
+                                    <div class="flex flex-col gap-1.5">
+                                        <h3 class="flex items-center gap-3 text-2xl leading-tight xl:text-3xl">
+                                            <x-trophy class="-ml-1 size-8 text-success" />
+                                            All achievements unlocked
+                                        </h3>
+                                        @if ($focus['finalUnlock'] !== null)
+                                            <p class="max-w-prose text-ink-2">Finished with <span class="font-semibold text-ink">{{ $focus['finalUnlock']->display_name }}</span>{{ $focus['finishedOn'] ? ' on '.$focus['finishedOn'] : '' }}</p>
+                                        @endif
+                                    </div>
+                                    {{-- One row of whole icons: those that do not fit wrap out of sight. --}}
+                                    <div class="flex h-10 flex-wrap gap-2 overflow-hidden" aria-hidden="true">
+                                        @foreach ($focus['latestUnlocks'] as $achievement)
+                                            <div wire:key="unlock-{{ $achievement->id }}" title="{{ $achievement->display_name }}" class="size-10 shrink-0">
+                                                <x-fallback-image :cover="[$achievement->icon, asset('images/achievement-placeholder.svg')]" class="size-full rounded-image bg-paper-3" />
+                                            </div>
+                                        @endforeach
+                                    </div>
                                 </div>
                             @elseif ($focus['target'] !== null)
                                 <div class="flex items-start gap-4 lg:gap-5">
@@ -253,7 +307,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                                         @if ($focus['isTargetAchieved'])
                                             <h3 class="order-last flex items-center gap-2 font-body text-md font-semibold tracking-normal text-success">
                                                 <x-trophy class="size-6" />
-                                                {{ $focus['unlocked'] < $focus['total'] ? 'Achievement unlocked' : 'All achievements unlocked' }}
+                                                Achievement unlocked
                                             </h3>
                                         @else
                                             <h3 class="order-last font-body text-sm tracking-normal text-muted">Achievement to reach</h3>
@@ -272,7 +326,6 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                                 <p class="flex min-h-18 max-w-prose items-center text-ink-2">{{ match ($focus['status']) {
                                     AchievementProgressStatus::Unavailable => 'Steam did not share your progress. Check that your game details are public, then reload your library.',
                                     AchievementProgressStatus::Empty => 'No achievements available yet.',
-                                    AchievementProgressStatus::Available => 'All achievements unlocked.',
                                 } }}</p>
                             @endif
                         </div>
@@ -295,7 +348,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                                     @if ($focus['status'] === AchievementProgressStatus::Pending)
                                         <div wire:key="progress-loading" class="h-full animate-pulse rounded-full bg-edge motion-reduce:animate-none"></div>
                                     @else
-                                        <div wire:key="progress-value" class="h-full rounded-full bg-accent" style="width: {{ $focus['percentage'] }}%"></div>
+                                        <div wire:key="progress-value" @class(['h-full rounded-full', $focus['isCompleted'] ? 'bg-success' : 'bg-accent']) style="width: {{ $focus['percentage'] }}%"></div>
                                     @endif
                                 </div>
                             </div>
@@ -304,7 +357,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                                 @if ($focus['status'] !== AchievementProgressStatus::Pending && $focus['target'] !== null && $focus['total'] - $focus['unlocked'] > ($focus['isTargetAchieved'] ? 0 : 1))
                                     <button type="button" wire:click="rollAchievement({{ $focus['game']->id }})" wire:loading.attr="disabled" wire:target="rollAchievement({{ $focus['game']->id }})" aria-label="{{ $focus['isTargetAchieved'] ? 'Roll next achievement' : 'Reroll achievement' }} in {{ $focus['game']->name }}" @class(['btn', 'btn-primary' => $focus['isTargetAchieved']])>{{ $focus['isTargetAchieved'] ? 'Roll next achievement' : 'Reroll' }}</button>
                                 @endif
-                                <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker({{ $focus['game']->id }})" aria-haspopup="dialog" aria-label="Swap {{ $focus['game']->name }}" class="btn">Swap</button>
+                                <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker({{ $focus['game']->id }})" aria-haspopup="dialog" aria-label="Swap {{ $focus['game']->name }}" @class(['btn', 'btn-primary' => $focus['isCompleted']])>Swap</button>
                             </div>
                         </div>
                     </div>
