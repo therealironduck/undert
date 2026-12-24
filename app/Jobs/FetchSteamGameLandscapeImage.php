@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Events\GameLandscapeImageFetched;
 use App\Models\SteamGame;
 use App\Steam\Steam;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
@@ -40,10 +41,16 @@ class FetchSteamGameLandscapeImage implements ShouldBeUnique, ShouldQueue
             return;
         }
 
+        $landscapeImage = Steam::getGameLandscapeImage($game);
+
         $game->update([
-            'landscape_image'            => Steam::getGameLandscapeImage($game),
+            'landscape_image'            => $landscapeImage,
             'landscape_image_checked_at' => now(),
         ]);
+
+        if ($landscapeImage !== null) {
+            GameLandscapeImageFetched::dispatch($game->id);
+        }
     }
 
     public function failed(?Throwable $exception): void

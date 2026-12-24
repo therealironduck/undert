@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Jobs;
 
 use App\Enums\UserFetchStatus;
+use App\Events\UserLibraryStatusChanged;
 use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
@@ -45,9 +46,7 @@ class FetchUserSteamGames implements ShouldQueue
                 ? UserFetchStatus::Pending
                 : UserFetchStatus::Failed;
 
-            User::query()
-                ->whereKey($this->user->getKey())
-                ->update(['fetch_status' => $status]);
+            $this->updateFetchStatus($status);
 
             throw $exception;
         }
@@ -55,14 +54,21 @@ class FetchUserSteamGames implements ShouldQueue
 
     public function failed(): void
     {
+        $this->updateFetchStatus(UserFetchStatus::Failed);
+    }
+
+    private function updateFetchStatus(UserFetchStatus $status): void
+    {
         User::query()
             ->whereKey($this->user->getKey())
-            ->update(['fetch_status' => UserFetchStatus::Failed]);
+            ->update(['fetch_status' => $status]);
+
+        UserLibraryStatusChanged::dispatch($this->user->id);
     }
 
     private function claimFetch(): bool
     {
-        return User::query()
+        $isClaimed = User::query()
             ->whereKey($this->user->getKey())
             ->whereIn('fetch_status', [
                 UserFetchStatus::Pending->value,
@@ -70,6 +76,12 @@ class FetchUserSteamGames implements ShouldQueue
                 UserFetchStatus::Failed->value,
             ])
             ->update(['fetch_status' => UserFetchStatus::Fetching]) !== 0;
+
+        if ($isClaimed) {
+            UserLibraryStatusChanged::dispatch($this->user->id);
+        }
+
+        return $isClaimed;
     }
 
     /**
@@ -85,9 +97,7 @@ class FetchUserSteamGames implements ShouldQueue
                 array_push($gameIds, ...$this->syncGameChunk($gameChunk));
             }
 
-            User::query()
-                ->whereKey($this->user->getKey())
-                ->update(['fetch_status' => UserFetchStatus::Done]);
+            $this->updateFetchStatus(UserFetchStatus::Done);
 
             return $gameIds;
         });

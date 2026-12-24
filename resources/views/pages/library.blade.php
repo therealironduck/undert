@@ -23,6 +23,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
     #[Url(history: true)]
     public string $filter = 'all';
 
+    /** @return array<string, string> */
+    protected function getListeners(): array
+    {
+        return ['echo-private:App.Models.User.'.auth()->id().',UserLibraryStatusChanged' => '$refresh'];
+    }
+
     public function updatedSearch(): void
     {
         $this->resetPage();
@@ -121,6 +127,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 ?>
 
 <div class="flex flex-col gap-8">
+    <x-live-refresh :waiting="$this->fetchStatus->isInProgress()" />
+
     <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
             <h1 class="font-heading text-4xl tracking-tight text-white sm:text-6xl">Library</h1>
@@ -128,13 +136,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
         </div>
         <div class="flex flex-wrap items-center gap-3 sm:justify-end">
             <p class="text-sm text-neutral-300">{{ $this->focusCount }} of {{ User::MAX_FOCUSED_GAMES }} games in focus</p>
-            <button type="button" wire:click="reloadLibrary" wire:loading.attr="disabled" wire:target="reloadLibrary" @disabled(in_array($this->fetchStatus, [UserFetchStatus::Pending, UserFetchStatus::Fetching], true)) class="min-h-10 rounded-lg border border-neutral-600 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-neutral-800 disabled:text-neutral-500">Reload library</button>
+            <button type="button" wire:click="reloadLibrary" wire:loading.attr="disabled" wire:target="reloadLibrary" @disabled($this->fetchStatus->isInProgress()) class="min-h-10 rounded-lg border border-neutral-600 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-neutral-800 disabled:text-neutral-500">Reload library</button>
         </div>
     </div>
 
-    @if (in_array($this->fetchStatus, [UserFetchStatus::Pending, UserFetchStatus::Fetching], true))
-        <div wire:poll.5s role="status" class="flex items-center gap-3 text-sm text-neutral-300">
-            <svg class="size-4 shrink-0 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-30" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    @if ($this->fetchStatus->isInProgress())
+        <div role="status" class="flex items-center gap-3 text-sm text-neutral-300">
+            <x-spinner class="size-4" />
             <span>{{ $this->fetchStatus === UserFetchStatus::Pending ? 'Steam library import queued…' : 'Importing your Steam library…' }}</span>
         </div>
     @elseif ($this->fetchStatus === UserFetchStatus::Failed)
@@ -145,8 +153,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
         <section class="rounded-2xl border border-neutral-800 bg-neutral-900 p-8 sm:p-12" aria-label="Empty library">
             <h2 class="font-heading text-2xl text-white">Your library is empty</h2>
             <p class="mt-2 text-sm leading-relaxed text-neutral-400">No games in your library yet. Your Steam games will appear here once they have been fetched.</p>
-            @if (in_array($this->fetchStatus, [UserFetchStatus::Pending, UserFetchStatus::Fetching], true))
-                <p class="mt-3 text-sm text-neutral-300">Your Steam games are being imported. Check back shortly.</p>
+            @if ($this->fetchStatus->isInProgress())
+                <p class="mt-3 text-sm text-neutral-300">Your Steam games are being imported. They will appear here automatically.</p>
             @elseif ($this->fetchStatus === UserFetchStatus::Failed)
                 <p class="mt-3 text-sm text-neutral-300">The import failed. Use Reload library to try again.</p>
             @endif

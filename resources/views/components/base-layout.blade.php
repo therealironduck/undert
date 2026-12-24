@@ -16,6 +16,7 @@
         @fonts
         @vite('resources/css/app.css')
         @if ($livewire)
+            @vite('resources/js/echo.js')
             @livewireStyles
         @endif
     </head>

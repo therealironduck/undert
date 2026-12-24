@@ -75,3 +75,4 @@ publish:
 [group('utilities')]
 reload:
     php artisan horizon:terminate
+    php artisan reverb:restart
