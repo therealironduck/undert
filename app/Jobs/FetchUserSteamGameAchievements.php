@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Events\UserAchievementsFetched;
 use App\Models\Achievement;
 use App\Models\User;
 use App\Steam\Steam;
@@ -75,7 +76,7 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
             throw $schemaException;
         }
 
-        DB::transaction(function () use ($user, $game, $achievements, $playerAchievements): void {
+        $wasSaved = DB::transaction(function () use ($user, $game, $achievements, $playerAchievements): bool {
             $focusedGame = DB::table('steam_game_user')
                 ->where('user_id', $user->id)
                 ->where('steam_game_id', $game->id)
@@ -84,7 +85,7 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
                 ->first(['steam_game_id']);
 
             if ($focusedGame === null) {
-                return;
+                return false;
             }
 
             if ($achievements !== null) {
@@ -103,7 +104,13 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
                 ->where('user_id', $user->id)
                 ->where('steam_game_id', $game->id)
                 ->update(['achievements_fetched_at' => now(), 'achievements_fetch_failed' => false]);
+
+            return true;
         });
+
+        if ($wasSaved) {
+            UserAchievementsFetched::dispatch($user->id, $game->id);
+        }
 
         if ($schemaException !== null) {
             throw $schemaException;
@@ -215,11 +222,15 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
 
     public function failed(): void
     {
-        DB::table('steam_game_user')
+        $gaveUp = DB::table('steam_game_user')
             ->where('user_id', $this->userId)
             ->where('steam_game_id', $this->gameId)
             ->whereNotNull('focused_at')
             ->whereNull('achievements_fetched_at')
-            ->update(['achievements_fetched_at' => now(), 'achievements_fetch_failed' => true]);
+            ->update(['achievements_fetched_at' => now(), 'achievements_fetch_failed' => true]) > 0;
+
+        if ($gaveUp) {
+            UserAchievementsFetched::dispatch($this->userId, $this->gameId);
+        }
     }
 }

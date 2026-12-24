@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Events\UserAchievementsFetched;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\Achievement;
 use App\Models\SteamGame;
@@ -11,6 +12,7 @@ use App\Steam\SteamAchievementDto;
 use App\Steam\SteamPlayerAchievementDto;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Queue\Middleware\RateLimited;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 
 it('stops retrying six hours after the achievement check is queued', function (): void {
@@ -300,4 +302,49 @@ it('stays pending when neither the schema nor player progress can be fetched', f
         ->toThrow(RuntimeException::class, 'Schema unavailable');
 
     expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
+});
+
+it('tells only the player that their achievements were fetched', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Event::fake([UserAchievementsFetched::class]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([]);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    Event::assertDispatchedOnce(UserAchievementsFetched::class);
+    Event::assertDispatched(fn (UserAchievementsFetched $event): bool => $event->gameId === $game->id
+        && $event->broadcastOn()->name === 'private-App.Models.User.'.$user->id);
+});
+
+it('tells the player when a focused game exhausts its retries', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Event::fake([UserAchievementsFetched::class]);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->failed();
+
+    Event::assertDispatched(fn (UserAchievementsFetched $event): bool => $event->userId === $user->id && $event->gameId === $game->id);
+});
+
+it('does not announce achievements when nothing was saved', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Event::fake([UserAchievementsFetched::class]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturnUsing(function () use ($user, $game): array {
+        $user->steamGames()->updateExistingPivot($game->id, ['focused_at' => null]);
+
+        return [];
+    });
+    $job = new FetchUserSteamGameAchievements($user->id, $game->id);
+
+    $job->handle();
+    $job->failed();
+
+    Event::assertNotDispatched(UserAchievementsFetched::class);
 });

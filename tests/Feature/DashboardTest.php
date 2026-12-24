@@ -113,8 +113,8 @@ test('focused games distinguish pending, unavailable, and completed achievements
 
     get(route('dashboard'))
         ->assertOk()
-        ->assertSee('Progress pending')
-        ->assertSee('Finding your achievements…')
+        ->assertSee('Loading…')
+        ->assertSee('Loading achievements from Steam…')
         ->assertSee('No achievements available')
         ->assertSee('1/1 · 100%')
         ->assertSee('All achievements unlocked.')
@@ -322,7 +322,7 @@ test('selecting a game fills a focus slot and queues its fetches', function (): 
         ->call('openGamePicker')
         ->call('selectGame', $game->id)
         ->assertDispatched('game-selected')
-        ->assertSee('Progress pending');
+        ->assertSee('Loading…');
 
     expect($user->steamGames()->findOrFail($game->id)->pivot->focused_at)->not->toBeNull();
     Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
@@ -420,4 +420,27 @@ test('selecting a game that is already in focus keeps its progress', function ()
     expect($pivot->focused_at)->toBe('2026-01-01 12:00:00');
     expect($pivot->achievements_fetched_at)->toBe('2026-01-02 12:00:00');
     Queue::assertNothingPushed();
+});
+
+test('fetched achievements replace the loading state when their event arrives', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    [$earlierGoal, $unlocked] = Achievement::factory()->for($game)->count(2)->sequence(
+        ['name' => 'EARLIER', 'display_name' => 'Earlier Goal'],
+        ['name' => 'UNLOCKED'],
+    )->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'focused_achievement_id' => $earlierGoal->id]);
+    $user->achievements()->attach([$earlierGoal->id, $unlocked->id], ['achieved' => false]);
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertSee('Loading achievements from Steam…')
+        ->assertDontSee('Earlier Goal')
+        ->assertDontSee('Reroll');
+    $user->achievements()->updateExistingPivot($unlocked->id, ['achieved' => true]);
+    $user->steamGames()->updateExistingPivot($game->id, ['achievements_fetched_at' => now()]);
+
+    $dashboard->dispatch("echo-private:App.Models.User.{$user->id},UserAchievementsFetched");
+
+    $dashboard->assertSee('1/2 · 50%')
+        ->assertSee('Earlier Goal')
+        ->assertDontSee('Loading achievements from Steam…');
 });

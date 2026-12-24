@@ -26,6 +26,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
 
     public string $search = '';
 
+    /** @return array<string, string> */
+    protected function getListeners(): array
+    {
+        return ['echo-private:App.Models.User.'.auth()->id().',UserAchievementsFetched' => '$refresh'];
+    }
+
     /** @return array<int, array{game: SteamGame, status: AchievementProgressStatus, total: int, unlocked: int, percentage: int, target: ?Achievement}> */
     #[Computed]
     public function focusSlots(): array
@@ -178,25 +184,34 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                                     <span class="font-medium text-white">{{ $focus['unlocked'] }}/{{ $focus['total'] }} · {{ $focus['percentage'] }}%</span>
                                 @else
                                     <span class="text-neutral-300">{{ match ($focus['status']) {
-                                        AchievementProgressStatus::Pending => 'Progress pending',
+                                        AchievementProgressStatus::Pending => 'Loading…',
                                         AchievementProgressStatus::Unavailable => 'Progress unavailable',
                                         AchievementProgressStatus::Empty => 'No achievements available',
                                     } }}</span>
                                 @endif
                             </div>
-                            <div class="h-2 overflow-hidden rounded-full bg-neutral-700" role="progressbar" aria-label="{{ $focus['game']->name }} achievement progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ $focus['percentage'] }}">
-                                <div class="h-full rounded-full bg-white" style="width: {{ $focus['percentage'] }}%"></div>
+                            <div class="h-2 overflow-hidden rounded-full bg-neutral-700" role="progressbar" aria-label="{{ $focus['game']->name }} achievement progress" aria-valuemin="0" aria-valuemax="100" @if ($focus['status'] !== AchievementProgressStatus::Pending) aria-valuenow="{{ $focus['percentage'] }}" @endif>
+                                @if ($focus['status'] === AchievementProgressStatus::Pending)
+                                    <div wire:key="progress-loading" class="h-full animate-pulse rounded-full bg-neutral-500 motion-reduce:animate-none"></div>
+                                @else
+                                    <div wire:key="progress-value" class="h-full rounded-full bg-white" style="width: {{ $focus['percentage'] }}%"></div>
+                                @endif
                             </div>
                         </div>
 
                         <div class="border-t border-neutral-800 pt-5">
                             <div class="flex min-h-6 items-center justify-between gap-3">
                                 <h3 class="text-xs uppercase tracking-widest text-neutral-400">Achievement to reach</h3>
-                                @if ($focus['target'] !== null && $focus['total'] - $focus['unlocked'] > 1)
+                                @if ($focus['status'] !== AchievementProgressStatus::Pending && $focus['target'] !== null && $focus['total'] - $focus['unlocked'] > 1)
                                     <button type="button" wire:click="rollAchievement({{ $focus['game']->id }})" wire:loading.attr="disabled" wire:target="rollAchievement({{ $focus['game']->id }})" aria-label="Reroll achievement in {{ $focus['game']->name }}" class="-my-2 min-h-10 shrink-0 text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:text-neutral-500">Reroll</button>
                                 @endif
                             </div>
-                            @if ($focus['target'] !== null)
+                            @if ($focus['status'] === AchievementProgressStatus::Pending)
+                                <div role="status" class="mt-3 flex min-h-10 items-center gap-3 text-sm text-neutral-300">
+                                    <svg class="size-4 shrink-0 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-30" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                                    <span>Loading achievements from Steam…</span>
+                                </div>
+                            @elseif ($focus['target'] !== null)
                                 <div class="mt-3 flex items-start gap-3">
                                     <x-fallback-image :cover="[$focus['target']->icon_gray, asset('images/achievement-placeholder.svg')]" class="size-12 shrink-0 rounded bg-neutral-800" />
                                     <div class="min-w-0">
@@ -210,7 +225,6 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                                 <button type="button" wire:click="rollAchievement({{ $focus['game']->id }})" wire:loading.attr="disabled" wire:target="rollAchievement({{ $focus['game']->id }})" aria-label="Roll for achievement in {{ $focus['game']->name }}" class="mt-3 min-h-10 w-full rounded-lg border border-neutral-600 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-neutral-800 disabled:text-neutral-500">Roll for achievement</button>
                             @else
                                 <p class="mt-3 text-sm text-neutral-400">{{ match ($focus['status']) {
-                                    AchievementProgressStatus::Pending => 'Finding your achievements…',
                                     AchievementProgressStatus::Unavailable => 'Steam did not share your progress. Check that your game details are public, then reload your library.',
                                     AchievementProgressStatus::Empty => 'No achievements available yet.',
                                     AchievementProgressStatus::Available => 'All achievements unlocked.',
