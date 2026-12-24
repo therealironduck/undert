@@ -84,17 +84,17 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
             @php($focus = $this->focusSlots[$slot] ?? null)
 
             @if ($focus === null)
-                <div wire:key="focus-slot-{{ $slot }}" class="flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/50 p-8 text-center">
+                <div wire:key="focus-slot-{{ $slot }}" class="row-span-3 flex min-h-64 items-center justify-center rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/50 p-8 text-center">
                     <p class="text-sm text-neutral-400">No game in focus</p>
                 </div>
             @else
-                <article wire:key="focus-slot-{{ $slot }}" class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900" @if ($focus['status'] === AchievementProgressStatus::Pending) wire:poll.10s.visible @endif>
+                <article wire:key="focus-slot-{{ $slot }}" class="row-span-3 grid min-w-0 grid-cols-1 grid-rows-subgrid gap-y-0 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900" @if ($focus['status'] === AchievementProgressStatus::Pending) wire:poll.10s.visible @endif>
                     <a href="{{ route('game.show', $focus['game']) }}" class="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                         <x-fallback-image :cover="[$focus['game']->landscape_image, $focus['game']->coverUrl()]" :contain="[$focus['game']->image, asset('images/game-placeholder.svg')]" class="aspect-[3/2] w-full bg-neutral-800 grayscale transition group-hover:grayscale-0 motion-reduce:transition-none" />
                         <h2 class="px-5 pt-5 font-heading text-2xl leading-tight text-white group-hover:underline">{{ $focus['game']->name }}</h2>
                     </a>
 
-                    <div class="flex flex-1 flex-col gap-6 p-5">
+                    <div class="row-span-2 grid grid-cols-1 grid-rows-subgrid gap-y-6 p-5">
                         <div class="flex flex-col gap-2">
                             <div class="flex items-center justify-between gap-3 text-sm">
                                 <span class="text-neutral-400">Total unlock progress</span>
@@ -113,8 +113,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                             </div>
                         </div>
 
-                        <div class="mt-auto border-t border-neutral-800 pt-5">
-                            <div class="flex items-center justify-between gap-3">
+                        <div class="border-t border-neutral-800 pt-5">
+                            <div class="flex min-h-6 items-center justify-between gap-3">
                                 <h3 class="text-xs uppercase tracking-widest text-neutral-400">Achievement to reach</h3>
                                 @if ($focus['target'] !== null && $focus['total'] - $focus['unlocked'] > 1)
                                     <button type="button" wire:click="rollAchievement({{ $focus['game']->id }})" wire:loading.attr="disabled" wire:target="rollAchievement({{ $focus['game']->id }})" aria-label="Reroll achievement in {{ $focus['game']->name }}" class="-my-2 min-h-10 shrink-0 text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:text-neutral-500">Reroll</button>
