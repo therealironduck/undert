@@ -404,3 +404,20 @@ test('a swap does not exceed the focus limit when the old game already left focu
     expect($user->steamGames()->findOrFail($games[4]->id)->pivot->focused_at)->toBeNull();
     Queue::assertNothingPushed();
 });
+
+test('selecting a game that is already in focus keeps its progress', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => '2026-01-01 12:00:00', 'achievements_fetched_at' => '2026-01-02 12:00:00']);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('selectGame', $game->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('game-selected');
+
+    $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
+    expect($pivot->focused_at)->toBe('2026-01-01 12:00:00');
+    expect($pivot->achievements_fetched_at)->toBe('2026-01-02 12:00:00');
+    Queue::assertNothingPushed();
+});
