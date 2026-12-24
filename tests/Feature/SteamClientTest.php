@@ -194,8 +194,8 @@ it('returns game achievements from the Steam schema', function (): void {
                     'displayName' => 'First Win',
                     'hidden'      => 0,
                     'description' => 'Win once',
-                    'icon'        => 'https://example.com/icon.png',
-                    'icongray'    => 'https://example.com/icon-gray.png',
+                    'icon'        => 'https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1868140/icon.jpg',
+                    'icongray'    => 'https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/1868140/gray.jpg',
                 ],
                 [
                     'name'     => 'SECRET',
@@ -210,7 +210,7 @@ it('returns game achievements from the Steam schema', function (): void {
     $achievements = Steam::getGameAchievements($game);
 
     expect($achievements)->toEqual([
-        new SteamAchievementDto('FIRST_WIN', 'First Win', false, 'Win once', 'https://example.com/icon.png', 'https://example.com/icon-gray.png'),
+        new SteamAchievementDto('FIRST_WIN', 'First Win', false, 'Win once', 'https://shared.fastly.steamstatic.com/community_assets/images/apps/1868140/icon.jpg', 'https://shared.fastly.steamstatic.com/community_assets/images/apps/1868140/gray.jpg'),
         new SteamAchievementDto('SECRET', 'SECRET', true, null, 'https://example.com/secret.png', 'https://example.com/secret-gray.png'),
     ]);
     Http::assertSent(function (Request $request): bool {

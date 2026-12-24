@@ -154,8 +154,8 @@ class SteamClient
                     $this->stringOrNull($achievement['displayName'] ?? null) ?? $name,
                     ($achievement['hidden'] ?? null) === 1,
                     $this->stringOrNull($achievement['description'] ?? null),
-                    $this->stringOrNull($achievement['icon'] ?? null) ?? '',
-                    $this->stringOrNull($achievement['icongray'] ?? null) ?? '',
+                    $this->achievementIconUrl($achievement['icon'] ?? null),
+                    $this->achievementIconUrl($achievement['icongray'] ?? null),
                 );
             },
             $this->namedAchievements($achievements, 'name'),
@@ -209,6 +209,16 @@ class SteamClient
         }
 
         return array_values($named);
+    }
+
+    /** Steam's API still returns an old image host that is missing newer icons. */
+    private function achievementIconUrl(mixed $url): string
+    {
+        return str_replace(
+            'https://steamcdn-a.akamaihd.net/steamcommunity/public/images/apps/',
+            'https://shared.fastly.steamstatic.com/community_assets/images/apps/',
+            $this->stringOrNull($url) ?? '',
+        );
     }
 
     private function stringOrNull(mixed $value): ?string
