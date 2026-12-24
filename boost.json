@@ -1,5 +1,7 @@
 {
-    "agents": ["claude_code"],
+    "agents": [
+        "claude_code"
+    ],
     "cloud": false,
     "guidelines": true,
     "mcp": true,
@@ -15,6 +17,8 @@
         "socialite-development",
         "telescope-debugging",
         "livewire-development",
-        "tailwindcss-development"
+        "tailwindcss-development",
+        "echo-development",
+        "hallmark"
     ]
 }
