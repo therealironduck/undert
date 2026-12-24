@@ -1,63 +1,64 @@
 <x-signed-in-layout title="Settings">
-    <div class="mx-auto flex max-w-3xl flex-col gap-8">
-        <div class="flex flex-col gap-2">
-            <p class="text-xs uppercase tracking-widest text-neutral-400">Your account</p>
-            <h1 class="font-heading text-4xl tracking-tight text-white sm:text-6xl">Settings</h1>
-        </div>
+    <div class="flex flex-col gap-8">
+        <h1>Your account settings</h1>
 
         @if (session('status'))
-            <p role="status" class="rounded-lg border border-emerald-800 bg-emerald-950 px-4 py-3 text-sm text-emerald-200">{{ session('status') }}</p>
+            <p role="status" class="rounded-control bg-paper-2 px-4 py-3 text-success">{{ session('status') }}</p>
         @endif
 
         @if (session('error'))
-            <p role="alert" class="rounded-lg border border-red-800 bg-red-950 px-4 py-3 text-sm text-red-200">{{ session('error') }}</p>
+            <p role="alert" class="rounded-control bg-paper-2 px-4 py-3 text-error">{{ session('error') }}</p>
         @endif
 
-        <section aria-labelledby="steam-account-title" class="flex flex-col gap-6 rounded-2xl border border-neutral-800 bg-neutral-900 p-6 sm:p-8">
-            <div class="flex flex-col gap-1">
-                <h2 id="steam-account-title" class="font-heading text-xl text-white">Attached Steam account</h2>
-                <p class="text-sm text-neutral-400">Your Undert profile is linked to this Steam account.</p>
+        <section aria-labelledby="steam-account-title" class="grid gap-6 border-t border-rule pt-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12">
+            <div class="flex flex-col gap-2">
+                <h2 id="steam-account-title" class="text-xl">Attached Steam account</h2>
+                <p class="text-muted">Your Undert profile is linked to this Steam account.</p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-4">
-                @if (auth()->user()->avatar)
-                    <img src="{{ auth()->user()->avatar }}" alt="" class="size-14 rounded-full bg-neutral-800 object-cover">
-                @endif
-                <div class="min-w-0">
-                    <p class="truncate font-medium text-white">{{ auth()->user()->name }}</p>
-                    <p class="text-xs text-neutral-400">Steam ID: {{ auth()->user()->steam_id }}</p>
+            <div class="flex flex-col gap-6">
+                <div class="flex items-center gap-4">
+                    @if (auth()->user()->avatar)
+                        <img src="{{ auth()->user()->avatar }}" alt="" width="64" height="64" class="size-16 shrink-0 rounded-image bg-paper-3 object-cover">
+                    @endif
+                    <div class="min-w-0">
+                        <p class="truncate text-lg font-semibold">{{ auth()->user()->name }}</p>
+                        <p class="text-sm text-muted tabular-nums">Steam ID: {{ auth()->user()->steam_id }}</p>
+                    </div>
                 </div>
-                <a href="{{ auth()->user()->profile_url }}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-white underline underline-offset-4 hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">View on Steam</a>
-            </div>
 
-            <form method="POST" action="{{ route('profile.steam.redirect') }}">
-                @csrf
-                <button type="submit" class="rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-neutral-950 transition-colors hover:bg-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">Refetch Steam data</button>
-            </form>
+                <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <form method="POST" action="{{ route('profile.steam.redirect') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-primary">Refetch Steam data</button>
+                    </form>
+                    <a href="{{ auth()->user()->profile_url }}" target="_blank" rel="noopener noreferrer" class="flex min-h-10 pointer-coarse:min-h-11 items-center text-sm font-semibold underline hover:text-ink-2 active:text-muted">View on Steam</a>
+                </div>
+            </div>
         </section>
 
-        <section aria-labelledby="delete-account-title" class="flex flex-col gap-4 rounded-2xl border border-red-950 bg-neutral-900 p-6 sm:p-8" x-data>
-            <div class="flex flex-col gap-1">
-                <h2 id="delete-account-title" class="font-heading text-xl text-white">Delete account</h2>
-                <p class="text-sm text-neutral-400">This permanently removes your Undert account and its data.</p>
+        <section aria-labelledby="delete-account-title" class="grid gap-6 border-t border-rule pt-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12" x-data>
+            <div class="flex flex-col gap-2">
+                <h2 id="delete-account-title" class="text-xl">Delete account</h2>
+                <p class="text-muted">This permanently removes your Undert account and its data.</p>
             </div>
 
             <div>
-                <button type="button" @click="$refs.deleteDialog.showModal()" class="rounded-lg border border-red-700 px-4 py-2.5 text-sm font-semibold text-red-300 transition-colors hover:bg-red-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">Delete account</button>
+                <button type="button" @click="$refs.deleteDialog.showModal()" class="btn btn-danger">Delete account</button>
             </div>
 
-            <dialog x-ref="deleteDialog" aria-labelledby="confirm-delete-title" aria-describedby="confirm-delete-description" class="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-2xl border border-neutral-700 bg-neutral-900 p-6 text-neutral-100 shadow-2xl backdrop:bg-black/75 sm:p-8">
-                <div class="flex flex-col gap-5">
+            <dialog x-ref="deleteDialog" aria-labelledby="confirm-delete-title" aria-describedby="confirm-delete-description" class="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-card border border-edge bg-paper-2 p-6 text-ink backdrop:bg-paper/80 sm:p-8">
+                <div class="flex flex-col gap-6">
                     <div class="flex flex-col gap-2">
-                        <h3 id="confirm-delete-title" class="font-heading text-xl text-white">Delete your account?</h3>
-                        <p id="confirm-delete-description" class="text-sm leading-relaxed text-neutral-400">Your account and its data will be permanently deleted. This cannot be undone.</p>
+                        <h3 id="confirm-delete-title" class="text-2xl">Delete your account?</h3>
+                        <p id="confirm-delete-description" class="text-ink-2">Your account and its data will be permanently deleted. This cannot be undone.</p>
                     </div>
                     <div class="flex flex-wrap justify-end gap-3">
-                        <button type="button" @click="$refs.deleteDialog.close()" class="rounded-lg border border-neutral-700 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Cancel</button>
+                        <button type="button" @click="$refs.deleteDialog.close()" class="btn">Cancel</button>
                         <form method="POST" action="{{ route('profile.destroy') }}">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="rounded-lg bg-red-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Delete account</button>
+                            <button type="submit" class="btn btn-danger-fill">Delete account</button>
                         </form>
                     </div>
                 </div>

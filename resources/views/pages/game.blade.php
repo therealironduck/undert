@@ -38,19 +38,24 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
 };
 ?>
 
-<div class="flex flex-col gap-8">
+<div class="flex flex-col gap-4">
     <x-live-refresh :waiting="$this->game->pivot->focused_at !== null && $this->game->achievementProgressStatus() === AchievementProgressStatus::Pending" />
 
-    <a href="{{ route('library', ['filter' => $filter]) }}" class="w-fit text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Back to library</a>
+    <a href="{{ route('library', ['filter' => $filter]) }}" class="flex min-h-10 pointer-coarse:min-h-11 w-fit items-center text-sm text-ink-2 underline hover:text-ink active:text-muted">Back to library</a>
 
-    <section class="grid gap-8 md:grid-cols-[minmax(0,18rem)_1fr]">
-        <x-fallback-image :cover="[$this->game->coverUrl()]" :contain="[$this->game->image, asset('images/game-placeholder.svg')]" class="aspect-[3/4] w-full max-w-sm rounded-xl bg-neutral-900 grayscale" />
-        <div class="flex flex-col gap-6">
-            <h1 class="font-heading text-4xl tracking-tight text-white sm:text-6xl">{{ $this->game->name }}</h1>
+    <section class="relative isolate flex flex-col overflow-hidden rounded-card bg-paper-2 lg:min-h-112">
+        <x-fallback-image :cover="[$this->game->landscape_image, $this->game->coverUrl()]" :contain="[$this->game->image, asset('images/game-placeholder.svg')]" @class([
+            'game-art lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-full',
+            'art-fade aspect-video w-full lg:aspect-auto lg:w-[56%]' => $this->game->landscape_image,
+            'mx-5 mt-5 aspect-[2/3] w-44 rounded-image lg:m-0 lg:w-auto lg:rounded-none' => ! $this->game->landscape_image,
+        ]) />
 
-            <div class="max-w-md rounded-xl border border-neutral-800 bg-neutral-900 p-5">
-                <h2 class="text-sm text-neutral-400">Achievements</h2>
-                <p class="mt-2 text-2xl font-semibold text-white">
+        <div class="flex flex-1 flex-col justify-between gap-10 p-5 lg:w-1/2 lg:p-10">
+            <h1 class="text-3xl lg:text-display">{{ $this->game->name }}</h1>
+
+            <div class="flex flex-col gap-3">
+                <h2 class="font-body text-sm tracking-normal text-muted">Achievements</h2>
+                <p class="text-xl font-semibold tabular-nums">
                     @if ($this->game->pivot->focused_at === null)
                         Add to focus to see progress
                     @elseif ($this->game->achievementProgressStatus() === AchievementProgressStatus::Pending)
@@ -66,9 +71,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
                         } }}
                     @endif
                 </p>
+                <p class="text-ink-2">{{ $this->game->pivot->focused_at === null ? 'Not in focus' : 'In focus' }}</p>
             </div>
-
-            <p class="text-sm text-neutral-400">{{ $this->game->pivot->focused_at === null ? 'Not in focus' : 'In focus' }}</p>
         </div>
     </section>
 </div>

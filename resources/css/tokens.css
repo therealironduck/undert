@@ -1,0 +1,67 @@
+@theme static {
+    --color-paper: oklch(14.5% 0.008 60);
+    --color-paper-2: oklch(19% 0.009 60);
+    --color-paper-3: oklch(25% 0.01 60);
+    --color-rule: oklch(30% 0.01 60);
+    --color-edge: oklch(54% 0.012 60);
+    --color-muted: oklch(71% 0.012 60);
+    --color-ink-2: oklch(84% 0.01 60);
+    --color-ink: oklch(95.5% 0.008 60);
+    --color-accent: var(--color-ink);
+    --color-accent-ink: oklch(17% 0.01 60);
+    --color-accent-hover: oklch(86% 0.01 60);
+    --color-focus: oklch(95.5% 0.008 60);
+    --color-error: oklch(76% 0.13 25);
+    --color-error-fill: oklch(47% 0.17 27);
+    --color-error-fill-hover: oklch(52% 0.18 27);
+    --color-success: oklch(82% 0.12 155);
+
+    --font-display: "Trykker", Georgia, serif;
+    --font-body: "Overpass", system-ui, sans-serif;
+
+    --text-xs: 0.8125rem;
+    --text-sm: 0.875rem;
+    --text-md: 1rem;
+    --text-lg: 1.2rem;
+    --text-xl: 1.44rem;
+    --text-2xl: 1.728rem;
+    --text-3xl: 2.074rem;
+    --text-display: 3rem;
+    --text-poster: clamp(3.5rem, 9.5vw, 8.5rem);
+    --text-section: 1.2rem;
+    --text-title: 1rem;
+    --text-lead: 1.2rem;
+    --tracking-display: -0.02em;
+
+    --radius-card: 10px;
+    --radius-control: 6px;
+    --radius-image: 4px;
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+    --space-3xs: 2px;
+    --space-2xs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+    --space-3xl: 96px;
+    --container: 1280px;
+    --gutter: 32px;
+    --display-weight: 400;
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+    --z-dropdown: 100;
+}
+
+@media (max-width: 40rem) {
+    :root {
+        --gutter: 16px;
+    }
+}
