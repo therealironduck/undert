@@ -15,6 +15,8 @@
         "socialite-development",
         "telescope-debugging",
         "livewire-development",
-        "tailwindcss-development"
+        "tailwindcss-development",
+        "echo-development",
+        "hallmark"
     ]
 }

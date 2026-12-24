@@ -1,0 +1,22 @@
+[
+    {
+        "mode": "redesign",
+        "depth": "full",
+        "scope": "app",
+        "shape": "app screen",
+        "theme": "brand",
+        "axes": "dark/roman-serif/neutral",
+        "hero": "none",
+        "nav": "top bar, links beside the wordmark",
+        "footer": "none",
+        "imagery": "the user game art from Steam",
+        "photos": [],
+        "entry": "none",
+        "fingerprint": "lanes, cover wall, art header, split settings, type poster",
+        "sections": ["dashboard", "library", "game", "settings", "login"],
+        "signature": "focus lanes: the target achievement against its game art",
+        "waived": [],
+        "prompt": "redesign",
+        "date": "2026-12-24"
+    }
+]

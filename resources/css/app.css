@@ -1,6 +1,132 @@
+/* Hallmark · shape: app screen · genre: atmospheric · theme: brand · redesign: full
+ * paper: oklch(14.5% 0.008 60) · accent: oklch(95.5% 0.008 60) · display: Trykker · body: Overpass
+ * nav: top bar, links beside the wordmark · footer: none · signature: focus lanes, the target achievement against its game's art · states: loading, empty, failed, full
+ * axes: dark/roman-serif/neutral · posture: restrained · copy: verbatim · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the shell stays a top bar; the dashboard moved from three cards to three lanes */
+/* Hallmark · dismissed F4 · the danger fill lives only inside the delete confirmation dialog */
+/* Hallmark · reworded "Dashboard" to "Your games in focus" · 54 names the eyebrow above it; the nav keeps Dashboard */
+/* Hallmark · reworded "Settings" to "Your account settings" · 54 names the eyebrow above it */
+/* Hallmark · finish-review: subagent · 8 findings · 8 resolved · gap: none */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-@theme {
-    --font-sans: "Overpass", sans-serif;
-    --font-heading: "Trykker", serif;
+@layer components {
+    .container-page {
+        width: 100%;
+        max-width: calc(var(--container) + 2 * var(--gutter));
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+    }
+
+    .btn {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-xs);
+        padding-inline: var(--space-md);
+        border: 1px solid var(--color-edge);
+        border-radius: var(--radius-control);
+        color: var(--color-ink);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+        background: var(--color-paper-3);
+    }
+    .btn:active {
+        transform: translateY(1px);
+    }
+    .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        background: transparent;
+        transform: none;
+    }
+
+    .btn-primary {
+        border-color: var(--color-accent);
+        background: var(--color-accent);
+        color: var(--color-accent-ink);
+    }
+    .btn-primary:hover,
+    .btn-primary:disabled {
+        border-color: var(--color-accent-hover);
+        background: var(--color-accent-hover);
+    }
+
+    .btn-danger {
+        border-color: var(--color-error);
+        color: var(--color-error);
+    }
+    .btn-danger-fill {
+        border-color: var(--color-error-fill);
+        background: var(--color-error-fill);
+    }
+    .btn-danger-fill:hover {
+        border-color: var(--color-error-fill-hover);
+        background: var(--color-error-fill-hover);
+    }
+
+    /* A button that reads as text until it is pointed at; the negative margin keeps its label on the column edge. */
+    .btn-text {
+        margin-inline: calc(-1 * var(--space-xs));
+        padding-inline: var(--space-xs);
+        border-color: transparent;
+        color: var(--color-ink-2);
+    }
+
+    .field {
+        width: 100%;
+        min-height: 40px;
+        padding-inline: var(--space-md);
+        border: 1px solid var(--color-edge);
+        border-radius: var(--radius-control);
+        background: var(--color-paper);
+        color: var(--color-ink);
+        font-size: var(--text-md);
+    }
+    .field::placeholder {
+        color: var(--color-muted);
+        opacity: 1;
+    }
+
+    .art-fade {
+        mask-image: linear-gradient(to bottom, var(--color-ink) 65%, transparent);
+    }
+
+    @media (min-width: 64rem) {
+        .art-fade {
+            mask-image: linear-gradient(to right, transparent 6%, var(--color-ink) 48%);
+        }
+    }
+
+    @media (pointer: coarse) {
+        .btn,
+        .field {
+            min-height: 44px;
+        }
+    }
+}
+
+/* Games without artwork only have a small Steam icon. Unlayered, so it wins over the utilities that size real artwork. */
+.game-art.object-contain {
+    width: 96px;
+    height: 96px;
+    margin: var(--space-lg) var(--space-lg) 0;
+    aspect-ratio: 1;
+    border-radius: var(--radius-control);
+    mask-image: none;
+}
+
+@media (min-width: 64rem) {
+    .game-art.object-contain {
+        inset: calc(50% - 48px) var(--space-2xl) auto auto;
+        margin: 0;
+    }
 }

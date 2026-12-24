@@ -1,0 +1,62 @@
+html,
+body {
+    overflow-x: clip;
+}
+html {
+    color-scheme: dark;
+    scrollbar-color: var(--color-edge) var(--color-paper);
+}
+body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-accent);
+}
+::selection {
+    background: color-mix(in oklab, var(--color-accent) 24%, transparent);
+    color: var(--color-ink);
+}
+:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+h1,
+h2,
+h3 {
+    min-width: 0;
+    font-family: var(--font-display);
+    font-synthesis: none;
+    font-weight: var(--display-weight);
+    letter-spacing: var(--tracking-display);
+    line-height: 1.12;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+}
+h1 {
+    font-size: var(--text-3xl);
+}
+h2 {
+    font-size: var(--text-section);
+}
+h3 {
+    font-size: var(--text-title);
+}
+p {
+    text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

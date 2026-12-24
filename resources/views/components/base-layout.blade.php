@@ -5,7 +5,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#0a0a0a">
+        <meta name="theme-color" content="#0c0907">
 
         <link rel="icon" href="/favicon.ico" sizes="any">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
             @livewireStyles
         @endif
     </head>
-    <body {{ $attributes->class(['min-h-screen bg-neutral-950 font-sans text-neutral-100 antialiased']) }}>
+    <body {{ $attributes->class(['min-h-dvh']) }}>
         {{ $slot }}
         @if ($livewire)
             @livewireScripts
