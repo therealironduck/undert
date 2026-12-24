@@ -49,7 +49,7 @@ test('empty focus slots are shown when fewer than three games are focused', func
     expect(substr_count($response->getContent(), 'No game in focus'))->toBe(2);
 });
 
-test('focused games show the players unlock progress and a locked achievement', function (): void {
+test('focused games show the players unlock progress and the focused achievement', function (): void {
     $user = User::factory()->create();
     $otherUser = User::factory()->create();
     $game = SteamGame::factory()->create(['name' => 'Progress Game', 'landscape_image' => 'https://example.test/landscape.jpg']);
@@ -65,6 +65,7 @@ test('focused games show the players unlock progress and a locked achievement', 
     $user->achievements()->attach($unlocked, ['achieved' => true]);
     $user->achievements()->attach($locked, ['achieved' => false]);
     $user->achievements()->attach($otherAchievement, ['achieved' => false]);
+    $user->steamGames()->updateExistingPivot($game->id, ['focused_achievement_id' => $locked->id]);
     $otherUser->achievements()->attach($locked, ['achieved' => true]);
     actingAs($user);
 
@@ -81,11 +82,12 @@ test('focused games show the players unlock progress and a locked achievement', 
         ->assertDontSee('Different Game Goal');
 });
 
-test('a locked achievement without an icon uses the placeholder image', function (): void {
+test('a focused achievement without an icon uses the placeholder image', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
     $achievement = Achievement::factory()->for($game)->create(['icon_gray' => '']);
+    $user->steamGames()->updateExistingPivot($game->id, ['focused_achievement_id' => $achievement->id]);
     $user->achievements()->attach($achievement, ['achieved' => false]);
     actingAs($user);
 
@@ -116,25 +118,127 @@ test('focused games distinguish pending, unavailable, and completed achievements
         ->assertDontSee('No game in focus');
 });
 
-test('the achievement to reach stays the same until it is unlocked', function (): void {
+test('a game without a focused achievement offers a roll instead of picking one', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
-    $achievements = Achievement::factory()->for($game)->count(20)->sequence(fn ($sequence): array => ['name' => 'GOAL_'.$sequence->index])->create();
-    $user->achievements()->attach($achievements, ['achieved' => false]);
+    $achievement = Achievement::factory()->for($game)->create(['display_name' => 'Next Goal']);
+    $user->achievements()->attach($achievement, ['achieved' => false]);
+    actingAs($user);
 
-    $dashboard = Livewire::actingAs($user)->test('pages::dashboard');
-    $target = $dashboard->get('targetIds')[$game->id];
+    get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('Roll for achievement')
+        ->assertDontSee('Next Goal');
+    expect($user->steamGames()->first()->pivot->focused_achievement_id)->toBeNull();
+});
 
-    foreach (range(1, 5) as $poll) {
-        $dashboard->call('$refresh')->assertSet('targetIds', [$game->id => $target]);
+test('rolling persists a locked achievement of that game for that player', function (): void {
+    [$user, $otherUser] = User::factory()->count(2)->create();
+    [$game, $otherGame] = SteamGame::factory()->count(2)->create();
+    foreach ([$user, $otherUser] as $player) {
+        $player->steamGames()->attach([$game->id, $otherGame->id], ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    }
+    $locked = Achievement::factory()->for($game)->create(['name' => 'LOCKED', 'display_name' => 'Next Goal']);
+    $unlocked = Achievement::factory()->for($game)->count(5)->sequence(fn ($sequence): array => ['name' => 'DONE_'.$sequence->index])->create();
+    $otherGameAchievement = Achievement::factory()->for($otherGame)->create();
+    $user->achievements()->attach($unlocked, ['achieved' => true]);
+    $user->achievements()->attach([$locked->id, $otherGameAchievement->id], ['achieved' => false]);
+    $otherUser->achievements()->attach($unlocked, ['achieved' => false]);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('rollAchievement', $game->id)
+        ->assertSee('Next Goal');
+
+    expect($user->steamGames()->find($game->id)->pivot->focused_achievement_id)->toBe($locked->id);
+    expect($user->steamGames()->find($otherGame->id)->pivot->focused_achievement_id)->toBeNull();
+    expect($otherUser->steamGames()->find($game->id)->pivot->focused_achievement_id)->toBeNull();
+    get(route('dashboard'))->assertSee('Next Goal');
+});
+
+test('rerolling replaces the focused achievement with a different locked one', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    [$first, $second] = Achievement::factory()->for($game)->count(2)->sequence(
+        ['name' => 'FIRST', 'display_name' => 'First Goal'],
+        ['name' => 'SECOND', 'display_name' => 'Second Goal'],
+    )->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $first->id]);
+    $user->achievements()->attach([$first->id, $second->id], ['achieved' => false]);
+
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertSee('Reroll')
+        ->assertDontSee('Roll for achievement');
+
+    foreach (range(1, 5) as $attempt) {
+        $dashboard->call('rollAchievement', $game->id)->assertSee('Second Goal')->assertDontSee('First Goal')
+            ->call('rollAchievement', $game->id)->assertSee('First Goal')->assertDontSee('Second Goal');
+    }
+});
+
+test('the last locked achievement cannot be rerolled', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $last = Achievement::factory()->for($game)->create(['name' => 'LAST', 'display_name' => 'Last Goal']);
+    $unlocked = Achievement::factory()->for($game)->create(['name' => 'DONE']);
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $last->id]);
+    $user->achievements()->attach($last, ['achieved' => false]);
+    $user->achievements()->attach($unlocked, ['achieved' => true]);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertDontSee('Reroll')
+        ->call('rollAchievement', $game->id)
+        ->assertSee('Last Goal');
+});
+
+test('an unlocked focused achievement makes way for a new roll', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    [$current, $next] = Achievement::factory()->for($game)->count(2)->sequence(
+        ['name' => 'CURRENT', 'display_name' => 'Current Goal'],
+        ['name' => 'NEXT', 'display_name' => 'Following Goal'],
+    )->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $current->id]);
+    $user->achievements()->attach($current, ['achieved' => true]);
+    $user->achievements()->attach($next, ['achieved' => false]);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertDontSee('Current Goal')
+        ->assertSee('Roll for achievement')
+        ->call('rollAchievement', $game->id)
+        ->assertSee('Following Goal');
+});
+
+test('a focused achievement removed from the game can be rolled again', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $removed = Achievement::factory()->for($game)->create(['name' => 'REMOVED']);
+    $remaining = Achievement::factory()->for($game)->create(['name' => 'REMAINING']);
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now(), 'focused_achievement_id' => $removed->id]);
+    $user->achievements()->attach([$removed->id, $remaining->id], ['achieved' => false]);
+
+    $removed->delete();
+    actingAs($user);
+
+    get(route('dashboard'))->assertOk()->assertSee('Roll for achievement');
+});
+
+test('rolling for a game that is not in the players focus returns 404', function (bool $ownsGame): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    User::factory()->create()->steamGames()->attach($game, ['focused_at' => now()]);
+
+    if ($ownsGame) {
+        $user->steamGames()->attach($game);
     }
 
-    $user->achievements()->updateExistingPivot($target, ['achieved' => true]);
-    $dashboard->call('$refresh');
-
-    expect($dashboard->get('targetIds')[$game->id])->not->toBe($target);
-});
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('rollAchievement', $game->id)
+        ->assertNotFound();
+})->with([
+    'unfocused game'       => [true],
+    'another players game' => [false],
+]);
 
 test('missing player progress is not reported as a game without achievements', function (bool $fetchFailed, int $achievementCount): void {
     $user = User::factory()->create();
