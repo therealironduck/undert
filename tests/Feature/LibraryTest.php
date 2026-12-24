@@ -1,10 +1,12 @@
 <?php
 
+use App\Enums\UserFetchStatus;
+use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
+use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
-use App\Models\UserFetchStatus;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 
@@ -92,7 +94,7 @@ test('players can retry a failed library import', function (): void {
     Queue::assertPushed(FetchUserSteamGames::class, 1);
 });
 
-test('focusing a game queues its achievement check', function (): void {
+test('focusing a game queues its achievement and landscape image checks', function (): void {
     Queue::fake();
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
@@ -105,6 +107,7 @@ test('focusing a game queues its achievement check', function (): void {
 
     expect($user->steamGames()->findOrFail($game->id)->pivot->focused_at)->not->toBeNull();
     Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, fn (FetchSteamGameLandscapeImage $job): bool => $job->gameId === $game->id);
 });
 
 test('the library stops showing the loading indicator after the import finishes', function (): void {
@@ -125,14 +128,15 @@ test('the library hides achievement progress even for a focused game', function 
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, [
         'focused_at'              => now(),
-        'achievement_total'       => 10,
-        'achievement_unlocked'    => 4,
         'achievements_fetched_at' => now(),
     ]);
+    $achievements = Achievement::factory()->for($game)->count(2)->create();
+    $user->achievements()->attach($achievements[0], ['achieved' => true]);
+    $user->achievements()->attach($achievements[1], ['achieved' => false]);
 
     Livewire::actingAs($user)
         ->test('pages::library')
-        ->assertDontSee('4 / 10 achievements')
+        ->assertDontSee('1 of 2 unlocked')
         ->assertDontSee('hours played')
         ->assertDontSee('Most played')
         ->assertDontSee('Most complete');
@@ -184,8 +188,8 @@ test('players can search and filter only their own games', function (): void {
 
 test('returning from game details restores the selected library filter', function (): void {
     $user = User::factory()->create();
-    $game = SteamGame::factory()->create();
-    $availableGame = SteamGame::factory()->create();
+    $game = SteamGame::factory()->create(['name' => 'Focused Adventure']);
+    $availableGame = SteamGame::factory()->create(['name' => 'Available Adventure']);
     $user->steamGames()->attach($game, ['focused_at' => now()]);
     $user->steamGames()->attach($availableGame);
 
@@ -211,8 +215,8 @@ test('the library filter does not expose achievement progress', function (): voi
     $user = User::factory()->create();
     $complete = SteamGame::factory()->create(['name' => 'Complete Game']);
     $incomplete = SteamGame::factory()->create(['name' => 'Incomplete Game']);
-    $user->steamGames()->attach($complete, ['focused_at' => now(), 'achievement_total' => 10, 'achievement_unlocked' => 10]);
-    $user->steamGames()->attach($incomplete, ['focused_at' => now(), 'achievement_total' => 10, 'achievement_unlocked' => 9]);
+    $user->steamGames()->attach($complete, ['focused_at' => now()]);
+    $user->steamGames()->attach($incomplete, ['focused_at' => now()]);
 
     Livewire::actingAs($user)
         ->test('pages::library')
@@ -227,8 +231,6 @@ test('players can add and remove an owned game from focus', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, [
-        'achievement_total'       => 10,
-        'achievement_unlocked'    => 4,
         'achievements_fetched_at' => now(),
     ]);
 
@@ -237,11 +239,9 @@ test('players can add and remove an owned game from focus', function (): void {
         ->call('addToFocus', $game->id)
         ->assertSee('Remove from focus');
 
-    expect($user->steamGames()->findOrFail($game->id)->pivot->achievement_total)->toBeNull();
+    expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
 
     $user->steamGames()->updateExistingPivot($game->id, [
-        'achievement_total'       => 10,
-        'achievement_unlocked'    => 4,
         'achievements_fetched_at' => now(),
     ]);
 
@@ -249,8 +249,6 @@ test('players can add and remove an owned game from focus', function (): void {
 
     $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
     expect($pivot->focused_at)->toBeNull();
-    expect($pivot->achievement_total)->toBeNull();
-    expect($pivot->achievement_unlocked)->toBeNull();
     expect($pivot->achievements_fetched_at)->toBeNull();
 });
 
@@ -303,7 +301,7 @@ test('game details are only available to their owner', function (): void {
     get(route('game.show', $game))->assertNotFound();
 });
 
-test('game details distinguish pending progress from unavailable progress', function (): void {
+test('game details distinguish pending progress from no available progress', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now()]);
@@ -318,6 +316,26 @@ test('game details distinguish pending progress from unavailable progress', func
 
     get(route('game.show', $game))
         ->assertOk()
-        ->assertSee('Progress unavailable')
+        ->assertSee('No achievements available')
         ->assertDontSee('Progress pending');
+});
+
+test('game details calculate progress from this players achievements for this game', function (): void {
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $otherGame = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    $first = Achievement::factory()->for($game)->create();
+    $second = Achievement::factory()->for($game)->create();
+    $foreign = Achievement::factory()->for($otherGame)->create();
+    $user->achievements()->attach($first, ['achieved' => true]);
+    $user->achievements()->attach($second, ['achieved' => false]);
+    $user->achievements()->attach($foreign, ['achieved' => true]);
+    $otherUser->achievements()->attach($second, ['achieved' => true]);
+    actingAs($user);
+
+    get(route('game.show', $game))
+        ->assertOk()
+        ->assertSee('1 of 2 unlocked');
 });

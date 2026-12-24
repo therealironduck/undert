@@ -4,13 +4,12 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Enums\UserFetchStatus;
 use App\Models\SteamGame;
 use App\Models\User;
-use App\Models\UserFetchStatus;
 use App\Steam\Steam;
 use App\Steam\SteamGameDto;
 use Illuminate\Contracts\Queue\ShouldQueue;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Attributes\Backoff;
 use Illuminate\Queue\Attributes\FailOnTimeout;
@@ -40,7 +39,7 @@ class FetchUserSteamGames implements ShouldQueue
 
         try {
             $gameIds = $this->syncGames(Steam::getUserGames($this->user));
-            $this->dispatchAchievementRefreshes($gameIds);
+            $this->dispatchFocusedGameRefreshes($gameIds);
         } catch (Throwable $exception) {
             $status = $this->attempts() < self::MAX_TRIES
                 ? UserFetchStatus::Pending
@@ -149,26 +148,30 @@ class FetchUserSteamGames implements ShouldQueue
     }
 
     /** @param array<int, int> $gameIds */
-    private function dispatchAchievementRefreshes(array $gameIds): void
+    private function dispatchFocusedGameRefreshes(array $gameIds): void
     {
-        $gameIdsToRefresh = DB::table('steam_game_user')
+        $focusedGames = DB::table('steam_game_user')
             ->where('user_id', $this->user->id)
             ->whereNotNull('focused_at')
-            ->when(! $this->refreshFocusedAchievements, function (Builder $query) use ($gameIds): void {
-                $query->whereIn('steam_game_id', $gameIds)
-                    ->where(function (Builder $query): void {
-                        $query->whereNull('achievements_fetched_at')
-                            ->orWhere('achievements_fetched_at', '<', now()->subDay());
-                    });
-            })
-            ->pluck('steam_game_id');
+            ->get(['steam_game_id', 'achievements_fetched_at']);
 
-        foreach ($gameIdsToRefresh as $gameId) {
+        $staleBefore = now()->subDay()->toDateTimeString();
+
+        foreach ($focusedGames as $focusedGame) {
+            $gameId = $focusedGame->steam_game_id;
+            $fetchedAt = $focusedGame->achievements_fetched_at;
+
             if (! is_int($gameId)) {
                 throw new UnexpectedValueException('A Steam game ID could not be resolved.');
             }
 
-            FetchUserSteamGameAchievements::dispatch($this->user->id, $gameId);
+            FetchSteamGameLandscapeImage::dispatch($gameId);
+
+            $isStale = in_array($gameId, $gameIds, true) && ($fetchedAt === null || $fetchedAt < $staleBefore);
+
+            if ($this->refreshFocusedAchievements || $isStale) {
+                FetchUserSteamGameAchievements::dispatch($this->user->id, $gameId);
+            }
         }
     }
 }

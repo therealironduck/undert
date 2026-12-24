@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Enums\UserFetchStatus;
+use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\SteamGame;
 use App\Models\User;
-use App\Models\UserFetchStatus;
 use App\Steam\Steam;
 use App\Steam\SteamGameDto;
 use Illuminate\Database\Events\QueryExecuted;
@@ -19,7 +20,7 @@ it('creates missing games and attaches all fetched games to only its user', func
     $otherUser = User::factory()->create();
     $existingGame = SteamGame::factory()->create(['app_id' => 10, 'name' => 'Existing name']);
     $user->steamGames()->attach($existingGame, ['focused_at' => now()]);
-    Queue::fake([FetchUserSteamGameAchievements::class]);
+    Queue::fake([FetchUserSteamGameAchievements::class, FetchSteamGameLandscapeImage::class]);
 
     $steam = Steam::fake([
         new SteamGameDto(10, 'Updated name'),
@@ -39,6 +40,8 @@ it('creates missing games and attaches all fetched games to only its user', func
         ->toBe('https://media.steampowered.com/steamcommunity/public/images/apps/20/'.str_repeat('a', 40).'.jpg');
     Queue::assertPushed(FetchUserSteamGameAchievements::class, fn (FetchUserSteamGameAchievements $job): bool => $job->userId === $user->id && $job->gameId === $existingGame->id);
     Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, fn (FetchSteamGameLandscapeImage $job): bool => $job->gameId === $existingGame->id);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, 1);
 })->with([
     'pending' => UserFetchStatus::Pending,
     'done'    => UserFetchStatus::Done,
@@ -63,13 +66,14 @@ it('preserves existing art and skips recently fetched achievement progress', fun
         'image'  => 'https://example.com/existing-icon.jpg',
     ]);
     $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
-    Queue::fake([FetchUserSteamGameAchievements::class]);
+    Queue::fake([FetchUserSteamGameAchievements::class, FetchSteamGameLandscapeImage::class]);
     Steam::fake([new SteamGameDto(10, 'Game')]);
 
     (new FetchUserSteamGames($user))->handle();
 
     expect($game->fresh()->image)->toBe('https://example.com/existing-icon.jpg');
     Queue::assertNotPushed(FetchUserSteamGameAchievements::class);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, fn (FetchSteamGameLandscapeImage $job): bool => $job->gameId === $game->id);
 });
 
 it('reloads recent achievement progress for focused games when requested', function (): void {
@@ -80,7 +84,7 @@ it('reloads recent achievement progress for focused games when requested', funct
     $user->steamGames()->attach($focusedGame, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
     $user->steamGames()->attach($anotherFocusedGame, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
     $user->steamGames()->attach($otherGame);
-    Queue::fake([FetchUserSteamGameAchievements::class]);
+    Queue::fake([FetchUserSteamGameAchievements::class, FetchSteamGameLandscapeImage::class]);
     Steam::fake([new SteamGameDto(10, 'Focused game'), new SteamGameDto(20, 'Other game')]);
 
     (new FetchUserSteamGames($user, true))->handle();
@@ -88,17 +92,21 @@ it('reloads recent achievement progress for focused games when requested', funct
     Queue::assertPushed(FetchUserSteamGameAchievements::class, fn (FetchUserSteamGameAchievements $job): bool => $job->userId === $user->id && $job->gameId === $focusedGame->id);
     Queue::assertPushed(FetchUserSteamGameAchievements::class, fn (FetchUserSteamGameAchievements $job): bool => $job->userId === $user->id && $job->gameId === $anotherFocusedGame->id);
     Queue::assertPushed(FetchUserSteamGameAchievements::class, 2);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, fn (FetchSteamGameLandscapeImage $job): bool => $job->gameId === $focusedGame->id);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, fn (FetchSteamGameLandscapeImage $job): bool => $job->gameId === $anotherFocusedGame->id);
+    Queue::assertPushed(FetchSteamGameLandscapeImage::class, 2);
 });
 
-it('does not queue achievement checks for games outside focus', function (): void {
+it('does not queue focused game checks for games outside focus', function (): void {
     $user = User::factory()->create();
-    Queue::fake([FetchUserSteamGameAchievements::class]);
+    Queue::fake([FetchUserSteamGameAchievements::class, FetchSteamGameLandscapeImage::class]);
     Steam::fake([new SteamGameDto(10, 'Unfocused game')]);
 
     (new FetchUserSteamGames($user))->handle();
 
     expect($user->steamGames()->count())->toBe(1);
     Queue::assertNotPushed(FetchUserSteamGameAchievements::class);
+    Queue::assertNotPushed(FetchSteamGameLandscapeImage::class);
 });
 
 it('rolls back when an inserted game cannot be resolved', function (): void {
@@ -127,7 +135,7 @@ it('rejects a focused game ID returned as a string before dispatching an achieve
     $user = User::factory()->create();
     $game = SteamGame::factory()->create(['app_id' => 10]);
     $user->steamGames()->attach($game, ['focused_at' => now()]);
-    Queue::fake([FetchUserSteamGameAchievements::class]);
+    Queue::fake([FetchUserSteamGameAchievements::class, FetchSteamGameLandscapeImage::class]);
     Steam::fake([new SteamGameDto(10, 'Game')]);
     $pdo = DB::connection()->getPdo();
     $stringifyFetches = $pdo->getAttribute(PDO::ATTR_STRINGIFY_FETCHES);
@@ -149,6 +157,7 @@ it('rejects a focused game ID returned as a string before dispatching an achieve
 
     expect($user->fresh()->fetch_status)->toBe(UserFetchStatus::Pending);
     Queue::assertNotPushed(FetchUserSteamGameAchievements::class);
+    Queue::assertNotPushed(FetchSteamGameLandscapeImage::class);
 });
 
 it('returns a failed fetch to pending when another attempt remains', function (): void {

@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use App\Jobs\FetchUserSteamGameAchievements;
+use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
+use App\Steam\SteamAchievementDto;
+use App\Steam\SteamPlayerAchievementDto;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\RateLimiter;
@@ -37,33 +40,30 @@ it('applies the Steam achievement rate limit before checking progress', function
 it('skips an achievement check when its user has been deleted', function (): void {
     $user = User::factory()->create();
     $user->delete();
-    Steam::shouldReceive('getGameAchievementProgress')->never();
+    Steam::shouldReceive('getPlayerAchievements')->never();
 
     $result = (new FetchUserSteamGameAchievements($user->id, 1))->handle();
 
     expect($result)->toBeNull();
 });
 
-it('stores player-specific achievement counts for an owned game', function (): void {
+it('marks a successful achievement check as fetched', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now()]);
-    Steam::shouldReceive('getGameAchievementProgress')
-        ->once()
-        ->andReturn(['unlocked' => 4, 'total' => 10]);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
     $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
-    expect($pivot->achievement_unlocked)->toBe(4);
-    expect($pivot->achievement_total)->toBe(10);
     expect($pivot->achievements_fetched_at)->not->toBeNull();
 });
 
 it('leaves a game alone when it is not in the players library', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
-    Steam::shouldReceive('getGameAchievementProgress')->never();
+    Steam::shouldReceive('getPlayerAchievements')->never();
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
@@ -74,41 +74,165 @@ it('skips a queued achievement check after a game leaves focus', function (): vo
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game);
-    Steam::shouldReceive('getGameAchievementProgress')->never();
+    Steam::shouldReceive('getPlayerAchievements')->never();
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
-    expect($user->steamGames()->findOrFail($game->id)->pivot->achievement_total)->toBeNull();
+    expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
 });
 
 it('cannot restore achievement data if a game leaves focus during the Steam request', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now()]);
-    Steam::shouldReceive('getGameAchievementProgress')
+    Steam::shouldReceive('getPlayerAchievements')
         ->once()
         ->andReturnUsing(function () use ($user, $game): array {
             $user->steamGames()->updateExistingPivot($game->id, ['focused_at' => null]);
 
-            return ['unlocked' => 4, 'total' => 10];
+            return [new SteamPlayerAchievementDto('ONE', true, 1788704674)];
         });
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
-    expect($user->steamGames()->findOrFail($game->id)->pivot->achievement_total)->toBeNull();
+    expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
 });
 
-it('records unavailable progress without inventing a count', function (): void {
+it('marks an unavailable achievement check as fetched', function (): void {
     $user = User::factory()->create();
     $game = SteamGame::factory()->create();
     $user->steamGames()->attach($game, ['focused_at' => now()]);
-    Steam::shouldReceive('getGameAchievementProgress')->once()->andReturn(null);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
 
     $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
-    expect($pivot->achievement_total)->toBeNull();
     expect($pivot->achievements_fetched_at)->not->toBeNull();
+});
+
+it('adds, updates, and removes game achievements by name', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $otherGame = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    $existing = Achievement::factory()->for($game)->create(['name' => 'EXISTING', 'display_name' => 'Old label']);
+    Achievement::factory()->for($game)->create(['name' => 'REMOVED']);
+    $otherAchievement = Achievement::factory()->for($otherGame)->create(['name' => 'REMOVED']);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([
+        new SteamPlayerAchievementDto('EXISTING', true, 1788704674),
+        new SteamPlayerAchievementDto('ADDED', false, 0),
+    ]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn([
+        new SteamAchievementDto('EXISTING', 'New label', true, null, 'https://example.com/new.png', 'https://example.com/new-gray.png'),
+        new SteamAchievementDto('ADDED', 'New achievement', false, 'Win a game', 'https://example.com/added.png', 'https://example.com/added-gray.png'),
+    ]);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    $saved = $game->achievements()->orderBy('name')->get();
+    expect($saved->pluck('name')->all())->toBe(['ADDED', 'EXISTING']);
+    expect($saved->last()->id)->toBe($existing->id);
+    expect($saved->last()->display_name)->toBe('New label');
+    expect($saved->last()->hidden)->toBeTrue();
+    expect($saved->last()->description)->toBeNull();
+    expect($saved->last()->icon)->toBe('https://example.com/new.png');
+    expect($saved->last()->icon_gray)->toBe('https://example.com/new-gray.png');
+    expect($saved->first()->description)->toBe('Win a game');
+    $this->assertModelExists($otherAchievement);
+});
+
+it('keeps saved achievements when Steam has no schema', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    $achievement = Achievement::factory()->for($game)->create();
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    $this->assertModelExists($achievement);
+});
+
+it('removes saved achievements when Steam reports an empty list', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Achievement::factory()->for($game)->create();
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn([]);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    expect($game->achievements()->count())->toBe(0);
+});
+
+it('syncs achievements again when progress has not changed', function (): void {
+    $this->travelTo('2026-01-01 12:00:00');
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Steam::shouldReceive('getPlayerAchievements')->twice()->andReturn([
+        new SteamPlayerAchievementDto('FIRST', true, 1788704674),
+    ]);
+    Steam::shouldReceive('getGameAchievements')->twice()->andReturn(
+        [new SteamAchievementDto('FIRST', 'First', false, null, 'icon', 'gray')],
+        [new SteamAchievementDto('SECOND', 'Second', false, null, 'icon', 'gray')],
+    );
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    expect($game->achievements()->pluck('name')->all())->toBe(['SECOND']);
+});
+
+it('syncs player achievements without changing other users or games', function (): void {
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $otherGame = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    $first = Achievement::factory()->for($game)->create(['name' => 'FIRST']);
+    $second = Achievement::factory()->for($game)->create(['name' => 'SECOND']);
+    $stale = Achievement::factory()->for($game)->create(['name' => 'STALE']);
+    $otherAchievement = Achievement::factory()->for($otherGame)->create();
+    $user->achievements()->attach($first, ['achieved' => false, 'unlock_time' => 0]);
+    $user->achievements()->attach($stale, ['achieved' => true, 'unlock_time' => 100]);
+    $user->achievements()->attach($otherAchievement, ['achieved' => true, 'unlock_time' => 200]);
+    $otherUser->achievements()->attach($stale, ['achieved' => true, 'unlock_time' => 300]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([
+        new SteamPlayerAchievementDto('FIRST', true, 1788704674),
+        new SteamPlayerAchievementDto('SECOND', false, 0),
+    ]);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    $firstPivot = $user->achievements()->findOrFail($first->id)->pivot;
+    $secondPivot = $user->achievements()->findOrFail($second->id)->pivot;
+    expect((bool) $firstPivot->achieved)->toBeTrue();
+    expect($firstPivot->unlock_time)->toBe(1788704674);
+    expect((bool) $secondPivot->achieved)->toBeFalse();
+    expect($secondPivot->unlock_time)->toBe(0);
+    expect($user->achievements()->whereKey($stale->id)->exists())->toBeFalse();
+    expect($user->achievements()->whereKey($otherAchievement->id)->exists())->toBeTrue();
+    expect($otherUser->achievements()->whereKey($stale->id)->exists())->toBeTrue();
+});
+
+it('keeps player achievements when Steam cannot provide a player list', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    $achievement = Achievement::factory()->for($game)->create();
+    $user->achievements()->attach($achievement, ['achieved' => true, 'unlock_time' => 1788704674]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn(null);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    expect($user->achievements()->whereKey($achievement->id)->exists())->toBeTrue();
 });
 
 it('stops showing pending progress after a focused game exhausts retries', function (): void {
@@ -119,8 +243,8 @@ it('stops showing pending progress after a focused game exhausts retries', funct
     (new FetchUserSteamGameAchievements($user->id, $game->id))->failed(new RuntimeException('Steam unavailable'));
 
     $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
-    expect($pivot->achievement_total)->toBeNull();
     expect($pivot->achievements_fetched_at)->not->toBeNull();
+    expect((bool) $pivot->achievements_fetch_failed)->toBeTrue();
 });
 
 it('does not mark unfocused games as checked when their queued job fails', function (): void {
@@ -129,6 +253,51 @@ it('does not mark unfocused games as checked when their queued job fails', funct
     $user->steamGames()->attach($game);
 
     (new FetchUserSteamGameAchievements($user->id, $game->id))->failed(new RuntimeException('Steam unavailable'));
+
+    expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
+});
+
+it('saves player progress when Steam has no schema for the game', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn(null);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([
+        new SteamPlayerAchievementDto('FIRST', true, 1788704674),
+        new SteamPlayerAchievementDto('SECOND', false, 0),
+    ]);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    expect($game->achievements()->orderBy('name')->pluck('display_name')->all())->toBe(['FIRST', 'SECOND']);
+    expect($user->achievements()->wherePivot('achieved', true)->pluck('name')->all())->toBe(['FIRST']);
+});
+
+it('saves player progress before retrying a failed schema request', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetch_failed' => true]);
+    Steam::shouldReceive('getGameAchievements')->once()->andThrow(new RuntimeException('Schema unavailable'));
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([new SteamPlayerAchievementDto('FIRST', true, 1788704674)]);
+
+    expect(fn () => (new FetchUserSteamGameAchievements($user->id, $game->id))->handle())
+        ->toThrow(RuntimeException::class, 'Schema unavailable');
+
+    $pivot = $user->steamGames()->findOrFail($game->id)->pivot;
+    expect($user->achievements()->pluck('name')->all())->toBe(['FIRST']);
+    expect($pivot->achievements_fetched_at)->not->toBeNull();
+    expect((bool) $pivot->achievements_fetch_failed)->toBeFalse();
+});
+
+it('stays pending when neither the schema nor player progress can be fetched', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    Steam::shouldReceive('getGameAchievements')->once()->andThrow(new RuntimeException('Schema unavailable'));
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn(null);
+
+    expect(fn () => (new FetchUserSteamGameAchievements($user->id, $game->id))->handle())
+        ->toThrow(RuntimeException::class, 'Schema unavailable');
 
     expect($user->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
 });
