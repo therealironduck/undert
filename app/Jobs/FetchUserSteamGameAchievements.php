@@ -16,6 +16,7 @@ use Illuminate\Queue\Attributes\Timeout;
 use Illuminate\Queue\Attributes\UniqueFor;
 use Illuminate\Queue\Middleware\RateLimited;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 
 #[Timeout(45)]
 #[MaxExceptions(3)]
@@ -59,8 +60,20 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
             return;
         }
 
-        $achievements = Steam::getGameAchievements($game);
+        $achievements = null;
+        $schemaException = null;
+
+        try {
+            $achievements = Steam::getGameAchievements($game);
+        } catch (Throwable $exception) {
+            $schemaException = $exception;
+        }
+
         $playerAchievements = Steam::getPlayerAchievements($user, $game);
+
+        if ($schemaException !== null && $playerAchievements === null) {
+            throw $schemaException;
+        }
 
         DB::transaction(function () use ($user, $game, $achievements, $playerAchievements): void {
             $focusedGame = DB::table('steam_game_user')
@@ -79,14 +92,22 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
             }
 
             if ($playerAchievements !== null) {
+                if ($achievements === null) {
+                    $this->addMissingAchievements($game->id, $playerAchievements);
+                }
+
                 $this->syncPlayerAchievements($user->id, $game->id, $playerAchievements);
             }
 
             DB::table('steam_game_user')
                 ->where('user_id', $user->id)
                 ->where('steam_game_id', $game->id)
-                ->update(['achievements_fetched_at' => now()]);
+                ->update(['achievements_fetched_at' => now(), 'achievements_fetch_failed' => false]);
         });
+
+        if ($schemaException !== null) {
+            throw $schemaException;
+        }
     }
 
     /** @param array<SteamAchievementDto> $achievements */
@@ -123,6 +144,28 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
         }
 
         $staleAchievements->delete();
+    }
+
+    /**
+     * Without a schema, the API names are all that is known about the achievements.
+     *
+     * @param  array<SteamPlayerAchievementDto>  $playerAchievements
+     */
+    private function addMissingAchievements(int $gameId, array $playerAchievements): void
+    {
+        $rows = array_map(fn (SteamPlayerAchievementDto $achievement): array => [
+            'steam_game_id' => $gameId,
+            'name'          => $achievement->name,
+            'display_name'  => $achievement->name,
+            'icon'          => '',
+            'icon_gray'     => '',
+            'created_at'    => now(),
+            'updated_at'    => now(),
+        ], $playerAchievements);
+
+        foreach (array_chunk($rows, 500) as $chunk) {
+            Achievement::query()->insertOrIgnore($chunk);
+        }
     }
 
     /** @param array<SteamPlayerAchievementDto> $playerAchievements */
@@ -177,6 +220,6 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
             ->where('steam_game_id', $this->gameId)
             ->whereNotNull('focused_at')
             ->whereNull('achievements_fetched_at')
-            ->update(['achievements_fetched_at' => now()]);
+            ->update(['achievements_fetched_at' => now(), 'achievements_fetch_failed' => true]);
     }
 }

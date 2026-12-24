@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\UserFetchStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -16,6 +17,8 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
+    public const int MAX_FOCUSED_GAMES = 3;
+
     protected $attributes = [
         'fetch_status' => UserFetchStatus::Pending->value,
     ];
@@ -26,6 +29,7 @@ class User extends Authenticatable
         return $this->belongsToMany(SteamGame::class)->withPivot([
             'focused_at',
             'achievements_fetched_at',
+            'achievements_fetch_failed',
         ]);
     }
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
+use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\SteamGame;
 use App\Models\User;
-use App\Models\UserFetchStatus;
 use App\Steam\Steam;
 use App\Steam\SteamGameDto;
 use Illuminate\Database\Events\QueryExecuted;

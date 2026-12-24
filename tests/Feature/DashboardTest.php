@@ -3,6 +3,7 @@
 use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
+use Livewire\Livewire;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -90,8 +91,7 @@ test('a locked achievement without an icon uses the placeholder image', function
 
     get(route('dashboard'))
         ->assertOk()
-        ->assertSee('src="'.asset('images/achievement-placeholder.svg').'"', false)
-        ->assertSee('data-fallback="'.asset('images/achievement-placeholder.svg').'"', false);
+        ->assertSee('src="'.asset('images/achievement-placeholder.svg').'"', false);
 });
 
 test('focused games distinguish pending, unavailable, and completed achievements', function (): void {
@@ -114,4 +114,59 @@ test('focused games distinguish pending, unavailable, and completed achievements
         ->assertSee('1/1 · 100%')
         ->assertSee('All achievements unlocked.')
         ->assertDontSee('No game in focus');
+});
+
+test('the achievement to reach stays the same until it is unlocked', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    $achievements = Achievement::factory()->for($game)->count(20)->sequence(fn ($sequence): array => ['name' => 'GOAL_'.$sequence->index])->create();
+    $user->achievements()->attach($achievements, ['achieved' => false]);
+
+    $dashboard = Livewire::actingAs($user)->test('pages::dashboard');
+    $target = $dashboard->get('targetIds')[$game->id];
+
+    foreach (range(1, 5) as $poll) {
+        $dashboard->call('$refresh')->assertSet('targetIds', [$game->id => $target]);
+    }
+
+    $user->achievements()->updateExistingPivot($target, ['achieved' => true]);
+    $dashboard->call('$refresh');
+
+    expect($dashboard->get('targetIds')[$game->id])->not->toBe($target);
+});
+
+test('missing player progress is not reported as a game without achievements', function (bool $fetchFailed, int $achievementCount): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    Achievement::factory()->for($game)->count($achievementCount)->create();
+    $user->steamGames()->attach($game, [
+        'focused_at'                => now(),
+        'achievements_fetched_at'   => now(),
+        'achievements_fetch_failed' => $fetchFailed,
+    ]);
+    actingAs($user);
+
+    get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('Progress unavailable')
+        ->assertDontSee('No achievements available');
+    get(route('game.show', $game))
+        ->assertOk()
+        ->assertSee('Progress unavailable')
+        ->assertDontSee('No achievements available');
+})->with([
+    'private profile' => [false, 2],
+    'failed fetch'    => [true, 0],
+]);
+
+test('game images fall back in order and try each source once', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create(['landscape_image' => 'https://example.test/landscape.jpg', 'image' => 'https://example.test/icon.jpg']);
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    actingAs($user);
+
+    get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeInOrder(['src="https://example.test/landscape.jpg"', 'library_600x900.jpg', 'icon.jpg', 'game-placeholder.svg', 'fallbacks.shift()'], false);
 });

@@ -1,12 +1,12 @@
 <?php
 
+use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\Achievement;
 use App\Models\SteamGame;
 use App\Models\User;
-use App\Models\UserFetchStatus;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Livewire;
 
@@ -316,7 +316,7 @@ test('game details distinguish pending progress from no available progress', fun
 
     get(route('game.show', $game))
         ->assertOk()
-        ->assertSee('No achievement progress available')
+        ->assertSee('No achievements available')
         ->assertDontSee('Progress pending');
 });
 

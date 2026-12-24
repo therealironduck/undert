@@ -1,7 +1,7 @@
 <?php
 
+use App\Enums\AchievementProgressStatus;
 use App\Models\SteamGame;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
@@ -25,20 +25,9 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
     #[Computed]
     public function game(): SteamGame
     {
-        return auth()->user()->steamGames()->findOrFail($this->gameId);
-    }
+        $user = auth()->user();
 
-    /** @return array{total: int, unlocked: int} */
-    #[Computed]
-    public function achievementProgress(): array
-    {
-        $achievements = Auth::user()->achievements()
-            ->where('achievements.steam_game_id', $this->gameId);
-
-        return [
-            'total' => $achievements->count(),
-            'unlocked' => $achievements->wherePivot('achieved', true)->count(),
-        ];
+        return $user->steamGames()->withAchievementProgress($user)->findOrFail($this->gameId);
     }
 };
 ?>
@@ -47,7 +36,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
     <a href="{{ route('library', ['filter' => $filter]) }}" class="w-fit text-sm text-neutral-400 underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Back to library</a>
 
     <section class="grid gap-8 md:grid-cols-[minmax(0,18rem)_1fr]">
-        <img src="{{ $this->game->coverUrl() }}" data-fallback="{{ $this->game->image ?: asset('images/game-placeholder.svg') }}" x-on:error="if ($el.src !== $el.dataset.fallback) { $el.classList.replace('object-cover', 'object-contain'); $el.src = $el.dataset.fallback }" alt="" class="aspect-[3/4] w-full max-w-sm rounded-xl bg-neutral-900 object-cover grayscale">
+        <x-fallback-image :cover="[$this->game->coverUrl()]" :contain="[$this->game->image, asset('images/game-placeholder.svg')]" class="aspect-[3/4] w-full max-w-sm rounded-xl bg-neutral-900 grayscale" />
         <div class="flex flex-col gap-6">
             <h1 class="font-heading text-4xl tracking-tight text-white sm:text-6xl">{{ $this->game->name }}</h1>
 
@@ -56,12 +45,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
                 <p class="mt-2 text-2xl font-semibold text-white">
                     @if ($this->game->pivot->focused_at === null)
                         Add to focus to see progress
-                    @elseif ($this->game->pivot->achievements_fetched_at === null)
-                        Progress pending
-                    @elseif ($this->achievementProgress['total'] === 0)
-                        No achievement progress available
                     @else
-                        {{ $this->achievementProgress['unlocked'] }} of {{ $this->achievementProgress['total'] }} unlocked
+                        {{ match ($this->game->achievementProgressStatus()) {
+                            AchievementProgressStatus::Pending => 'Progress pending',
+                            AchievementProgressStatus::Unavailable => 'Progress unavailable',
+                            AchievementProgressStatus::Empty => 'No achievements available',
+                            AchievementProgressStatus::Available => $this->game->unlocked_achievements_count.' of '.$this->game->player_achievements_count.' unlocked',
+                        } }}
                     @endif
                 </p>
             </div>

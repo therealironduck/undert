@@ -1,11 +1,11 @@
 <?php
 
+use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\SteamGame;
 use App\Models\User;
-use App\Models\UserFetchStatus;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -112,8 +112,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
                 return null;
             }
 
-            if ($user->steamGames()->wherePivotNotNull('focused_at')->count() >= 3) {
-                $this->addError('focus', 'All three focus slots are filled. Remove a game first.');
+            if ($user->steamGames()->wherePivotNotNull('focused_at')->count() >= User::MAX_FOCUSED_GAMES) {
+                $this->addError('focus', 'All focus slots are filled. Remove a game first.');
 
                 return null;
             }
@@ -121,6 +121,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
             $user->steamGames()->updateExistingPivot($gameId, [
                 'focused_at' => now(),
                 'achievements_fetched_at' => null,
+                'achievements_fetch_failed' => false,
             ]);
 
             return $user->id;
@@ -159,7 +160,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
             <p class="mt-2 text-sm text-neutral-400">Find your next game to focus on from your Steam collection.</p>
         </div>
         <div class="flex flex-wrap items-center gap-3 sm:justify-end">
-            <p class="text-sm text-neutral-300">{{ $this->focusCount }} of 3 games in focus</p>
+            <p class="text-sm text-neutral-300">{{ $this->focusCount }} of {{ User::MAX_FOCUSED_GAMES }} games in focus</p>
             <button type="button" wire:click="reloadLibrary" wire:loading.attr="disabled" wire:target="reloadLibrary" @disabled(in_array($this->fetchStatus, [UserFetchStatus::Pending, UserFetchStatus::Fetching], true)) class="min-h-10 rounded-lg border border-neutral-600 px-4 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-neutral-800 disabled:text-neutral-500">Reload library</button>
         </div>
     </div>
@@ -213,7 +214,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
                     @foreach ($this->games as $game)
                         <li wire:key="game-{{ $game->id }}" class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900">
                             <a href="{{ route('game.show', ['game' => $game, 'filter' => $filter]) }}" class="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                                <img src="{{ $game->coverUrl() }}" data-fallback="{{ $game->image ?: asset('images/game-placeholder.svg') }}" x-on:error="if ($el.src !== $el.dataset.fallback) { $el.classList.replace('object-cover', 'object-contain'); $el.src = $el.dataset.fallback }" alt="" loading="lazy" class="aspect-[3/4] w-full bg-neutral-800 object-cover grayscale transition group-hover:grayscale-0 motion-reduce:transition-none">
+                                <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->image, asset('images/game-placeholder.svg')]" loading="lazy" class="aspect-[3/4] w-full bg-neutral-800 grayscale transition group-hover:grayscale-0 motion-reduce:transition-none" />
                                 <div class="px-4 pt-4">
                                     <h2 class="line-clamp-2 min-h-12 font-semibold leading-snug text-white group-hover:underline">{{ $game->name }}</h2>
                                 </div>
@@ -222,7 +223,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
                                 @if ($game->pivot->focused_at !== null)
                                     <button type="button" wire:click="removeFromFocus({{ $game->id }})" wire:loading.attr="disabled" class="min-h-10 rounded-lg border border-neutral-600 px-3 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Remove from focus</button>
                                 @else
-                                    <button type="button" wire:click="addToFocus({{ $game->id }})" wire:loading.attr="disabled" @disabled($this->focusCount >= 3) class="min-h-10 rounded-lg border border-neutral-600 px-3 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-neutral-800 disabled:text-neutral-500">{{ $this->focusCount >= 3 ? 'All places filled' : 'Add to focus' }}</button>
+                                    <button type="button" wire:click="addToFocus({{ $game->id }})" wire:loading.attr="disabled" @disabled($this->focusCount >= User::MAX_FOCUSED_GAMES) class="min-h-10 rounded-lg border border-neutral-600 px-3 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:border-neutral-800 disabled:text-neutral-500">{{ $this->focusCount >= User::MAX_FOCUSED_GAMES ? 'All places filled' : 'Add to focus' }}</button>
                                 @endif
                             </div>
                         </li>

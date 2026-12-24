@@ -80,16 +80,29 @@ it('resolves a hashed main capsule URL from Steam store assets', function (): vo
     });
 });
 
-it('returns no landscape image when Steam has no main capsule', function (): void {
+it('returns no landscape image when Steam has none for the game', function (array $response): void {
     $game = SteamGame::factory()->make(['app_id' => 10]);
     Http::preventStrayRequests();
     Http::fake([
-        'api.steampowered.com/IStoreBrowseService/GetItems/v1*' => Http::response([
-            'response' => ['store_items' => [['appid' => 10, 'assets' => ['asset_url_format' => 'steam/apps/10/${FILENAME}']]]],
-        ]),
+        'api.steampowered.com/IStoreBrowseService/GetItems/v1*' => Http::response(['response' => $response]),
     ]);
 
     expect(Steam::getGameLandscapeImage($game))->toBeNull();
+})->with([
+    'no store items'  => [[]],
+    'another game'    => [['store_items' => [['appid' => 20, 'assets' => ['asset_url_format' => 'steam/apps/20/${FILENAME}', 'main_capsule' => 'capsule_616x353.jpg']]]]],
+    'no main capsule' => [['store_items' => [['appid' => 10, 'assets' => ['asset_url_format' => 'steam/apps/10/${FILENAME}']]]]],
+]);
+
+it('rejects an invalid Steam store items list', function (): void {
+    $game = SteamGame::factory()->make(['app_id' => 10]);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/IStoreBrowseService/GetItems/v1*' => Http::response(['response' => ['store_items' => 'invalid']]),
+    ]);
+
+    expect(fn (): ?string => Steam::getGameLandscapeImage($game))
+        ->toThrow(UnexpectedValueException::class, 'Steam returned an invalid store items list.');
 });
 
 it('rejects a Steam store error returned with HTTP 200', function (): void {
@@ -153,7 +166,7 @@ it('returns player achievements with unlock times from Steam', function (): void
     });
 });
 
-it('rejects invalid player unlock times', function (): void {
+it('drops invalid player unlock times without losing the achievement', function (): void {
     $user = User::factory()->make();
     $game = SteamGame::factory()->make();
     Http::preventStrayRequests();
@@ -166,8 +179,7 @@ it('rejects invalid player unlock times', function (): void {
         ]),
     ]);
 
-    expect(fn (): ?array => Steam::getPlayerAchievements($user, $game))
-        ->toThrow(UnexpectedValueException::class, 'Steam returned invalid achievement data.');
+    expect(Steam::getPlayerAchievements($user, $game))->toEqual([new SteamPlayerAchievementDto('ONE', true, null)]);
 });
 
 it('returns game achievements from the Steam schema', function (): void {
@@ -232,7 +244,7 @@ it('returns an empty game achievement list when Steam explicitly reports one', f
     expect(Steam::getGameAchievements($game))->toBe([]);
 });
 
-it('rejects malformed game achievement schema entries', function (mixed $achievements): void {
+it('rejects a game achievement schema without usable entries', function (mixed $achievements): void {
     $game = SteamGame::factory()->make();
     Http::preventStrayRequests();
     Http::fake([
@@ -243,14 +255,30 @@ it('rejects malformed game achievement schema entries', function (mixed $achieve
 
     expect(fn (): ?array => Steam::getGameAchievements($game))->toThrow(UnexpectedValueException::class);
 })->with([
-    'invalid list'  => 'invalid',
-    'missing name'  => [['hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray']],
-    'missing icon'  => [['name' => 'A', 'hidden' => 0, 'icongray' => 'gray']],
-    'duplicate ids' => [
-        ['name' => 'A', 'hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray'],
-        ['name' => 'A', 'hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray'],
-    ],
+    'invalid list' => 'invalid',
+    'missing name' => [['hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray']],
 ]);
+
+it('keeps usable game achievements when other schema entries are incomplete', function (): void {
+    $game = SteamGame::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUserStats/GetSchemaForGame/v2*' => Http::response([
+            'game' => ['availableGameStats' => ['achievements' => [
+                'invalid',
+                ['hidden' => 0, 'icon' => 'icon', 'icongray' => 'gray'],
+                ['name' => 'NO_ICONS'],
+                ['name' => 'COMPLETE', 'displayName' => 'Complete', 'hidden' => 1, 'icon' => 'icon', 'icongray' => 'gray'],
+                ['name' => 'COMPLETE', 'displayName' => 'Repeated', 'hidden' => 1, 'icon' => 'icon', 'icongray' => 'gray'],
+            ]]],
+        ]),
+    ]);
+
+    expect(Steam::getGameAchievements($game))->toEqual([
+        new SteamAchievementDto('NO_ICONS', 'NO_ICONS', false, null, '', ''),
+        new SteamAchievementDto('COMPLETE', 'Complete', true, null, 'icon', 'gray'),
+    ]);
+});
 
 it('throws when the Steam schema request fails', function (): void {
     $game = SteamGame::factory()->make();
