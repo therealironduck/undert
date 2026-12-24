@@ -134,7 +134,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 
     @if (in_array($this->fetchStatus, [UserFetchStatus::Pending, UserFetchStatus::Fetching], true))
         <div wire:poll.5s role="status" class="flex items-center gap-3 text-sm text-neutral-300">
-            <svg class="size-4 shrink-0 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-30" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+            <x-spinner class="size-4" />
             <span>{{ $this->fetchStatus === UserFetchStatus::Pending ? 'Steam library import queued…' : 'Importing your Steam library…' }}</span>
         </div>
     @elseif ($this->fetchStatus === UserFetchStatus::Failed)

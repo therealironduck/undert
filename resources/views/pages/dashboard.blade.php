@@ -208,7 +208,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                             </div>
                             @if ($focus['status'] === AchievementProgressStatus::Pending)
                                 <div role="status" class="mt-3 flex min-h-10 items-center gap-3 text-sm text-neutral-300">
-                                    <svg class="size-4 shrink-0 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle class="opacity-30" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3"/><path d="M12 3a9 9 0 0 1 9 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                                    <x-spinner class="size-4" />
                                     <span>Loading achievements from Steam…</span>
                                 </div>
                             @elseif ($focus['target'] !== null)

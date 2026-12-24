@@ -309,7 +309,7 @@ test('game details distinguish pending progress from no available progress', fun
 
     get(route('game.show', $game))
         ->assertOk()
-        ->assertSee('Progress pending')
+        ->assertSee('Loading from Steam…')
         ->assertSee('wire:poll.10s.visible', false);
 
     $user->steamGames()->updateExistingPivot($game->id, ['achievements_fetched_at' => now()]);
@@ -317,7 +317,7 @@ test('game details distinguish pending progress from no available progress', fun
     get(route('game.show', $game))
         ->assertOk()
         ->assertSee('No achievements available')
-        ->assertDontSee('Progress pending');
+        ->assertDontSee('Loading from Steam…');
 });
 
 test('game details calculate progress from this players achievements for this game', function (): void {
@@ -338,4 +338,20 @@ test('game details calculate progress from this players achievements for this ga
     get(route('game.show', $game))
         ->assertOk()
         ->assertSee('1 of 2 unlocked');
+});
+
+test('game details replace the loading state when the fetched achievements event arrives', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game, ['focused_at' => now()]);
+    $achievement = Achievement::factory()->for($game)->create();
+    $details = Livewire::actingAs($user)->test('pages::game', ['game' => $game])
+        ->assertSee('Loading from Steam…');
+    $user->achievements()->attach($achievement, ['achieved' => true]);
+    $user->steamGames()->updateExistingPivot($game->id, ['achievements_fetched_at' => now()]);
+
+    $details->dispatch("echo-private:App.Models.User.{$user->id},UserAchievementsFetched");
+
+    $details->assertSee('1 of 1 unlocked')
+        ->assertDontSee('Loading from Steam…');
 });

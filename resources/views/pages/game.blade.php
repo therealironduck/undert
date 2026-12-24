@@ -16,6 +16,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
     #[Url]
     public string $filter = 'all';
 
+    /** @return array<string, string> */
+    protected function getListeners(): array
+    {
+        return ['echo-private:App.Models.User.'.auth()->id().',UserAchievementsFetched' => '$refresh'];
+    }
+
     public function mount(SteamGame $game): void
     {
         $this->gameId = $game->id;
@@ -45,9 +51,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
                 <p class="mt-2 text-2xl font-semibold text-white">
                     @if ($this->game->pivot->focused_at === null)
                         Add to focus to see progress
+                    @elseif ($this->game->achievementProgressStatus() === AchievementProgressStatus::Pending)
+                        <span role="status" class="flex items-center gap-3">
+                            <x-spinner class="size-5" />
+                            Loading from Steam…
+                        </span>
                     @else
                         {{ match ($this->game->achievementProgressStatus()) {
-                            AchievementProgressStatus::Pending => 'Progress pending',
                             AchievementProgressStatus::Unavailable => 'Progress unavailable',
                             AchievementProgressStatus::Empty => 'No achievements available',
                             AchievementProgressStatus::Available => $this->game->unlocked_achievements_count.' of '.$this->game->player_achievements_count.' unlocked',
