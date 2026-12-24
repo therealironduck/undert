@@ -14,6 +14,7 @@
         "laravel/framework": "^13.17",
         "laravel/horizon": "^5.51",
         "laravel/nightwatch": "^1.30",
+        "laravel/reverb": "^1.15",
         "laravel/socialite": "^5.29",
         "laravel/telescope": "^5.28",
         "laravel/tinker": "^3.0",
