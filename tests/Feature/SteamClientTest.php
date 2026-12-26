@@ -403,3 +403,55 @@ it('uses configured DTOs and records users when faked', function (): void {
     expect($fake->requestedUsers)->toBe([$user]);
     expect(Steam::isFake())->toBeTrue();
 });
+
+it('returns the Steam IDs of the players friends', function (): void {
+    config()->set('services.steam.client_secret', 'test-api-key');
+    $user = User::factory()->make(['steam_id' => '76561198000000001']);
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUser/GetFriendList/v1*' => Http::response(['friendslist' => ['friends' => [
+            ['steamid' => '76561198000000002', 'relationship' => 'friend', 'friend_since' => 1788704674],
+            ['steamid' => '76561198000000003', 'relationship' => 'friend', 'friend_since' => 0],
+        ]]]),
+    ]);
+
+    $friendSteamIds = Steam::getFriendSteamIds($user);
+
+    expect($friendSteamIds)->toBe([76561198000000002, 76561198000000003]);
+    Http::assertSent(function (Request $request): bool {
+        parse_str(parse_url($request->url(), PHP_URL_QUERY) ?: '', $query);
+
+        return parse_url($request->url(), PHP_URL_PATH) === '/ISteamUser/GetFriendList/v1'
+            && $query === ['key' => 'test-api-key', 'steamid' => '76561198000000001', 'relationship' => 'friend'];
+    });
+});
+
+it('returns no friends list when it is private', function (): void {
+    $user = User::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake(['api.steampowered.com/ISteamUser/GetFriendList/v1*' => Http::response([], 401)]);
+
+    expect(Steam::getFriendSteamIds($user))->toBeNull();
+});
+
+it('throws when the friends list request fails', function (): void {
+    $user = User::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake(['api.steampowered.com/ISteamUser/GetFriendList/v1*' => Http::response([], 500)]);
+
+    expect(fn (): ?array => Steam::getFriendSteamIds($user))->toThrow(RequestException::class);
+});
+
+it('rejects a malformed friends list', function (mixed $friends): void {
+    $user = User::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake([
+        'api.steampowered.com/ISteamUser/GetFriendList/v1*' => Http::response(['friendslist' => ['friends' => $friends]]),
+    ]);
+
+    expect(fn (): ?array => Steam::getFriendSteamIds($user))->toThrow(UnexpectedValueException::class);
+})->with([
+    'non-array list'   => 'invalid',
+    'non-array friend' => [['invalid']],
+    'missing Steam ID' => [[['relationship' => 'friend']]],
+]);

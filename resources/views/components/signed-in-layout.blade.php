@@ -7,7 +7,7 @@
 
             <nav aria-label="Main navigation" class="flex items-center sm:gap-1">
                 @foreach (['dashboard' => ['Dashboard', request()->routeIs('dashboard')], 'library' => ['Library', request()->routeIs('library', 'game.show')]] as $routeName => [$label, $isCurrent])
-                    <a href="{{ route($routeName) }}" @if (request()->routeIs($routeName)) aria-current="page" @elseif ($isCurrent) aria-current="true" @endif @class(['flex min-h-10 pointer-coarse:min-h-11 items-center rounded-control px-1.5 text-sm font-semibold whitespace-nowrap sm:px-3', 'bg-paper-3 text-ink' => $isCurrent, 'text-muted hover:text-ink active:text-ink-2' => ! $isCurrent])>{{ $label }}</a>
+                    <a href="{{ route($routeName) }}" @if (request()->routeIs($routeName)) aria-current="page" @elseif ($isCurrent) aria-current="true" @endif @class(['relative flex min-h-10 pointer-coarse:min-h-11 items-center rounded-control px-1.5 text-sm font-semibold whitespace-nowrap sm:px-3', 'bg-paper-3 text-ink' => $isCurrent, 'text-muted hover:text-ink active:text-ink-2' => ! $isCurrent])>{{ $label }}@if ($routeName === 'dashboard')<livewire:connection-request-count />@endif</a>
                 @endforeach
             </nav>
 

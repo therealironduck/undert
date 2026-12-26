@@ -4,6 +4,7 @@ use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\Achievement;
+use App\Models\GameConnection;
 use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
@@ -607,4 +608,174 @@ test('a fetched landscape image appears on the focused game', function (): void 
     $dashboard->dispatch("echo-private:App.Models.User.{$user->id},GameLandscapeImageFetched");
 
     $dashboard->assertSee('src="https://example.test/landscape.jpg"', false);
+});
+
+/**
+ * Two connected players with the game in focus, and achievements by API name with who unlocked them.
+ *
+ * @param  array<string, array{bool, bool}>  $unlocks
+ * @return array{User, User, SteamGame, GameConnection, array<string, Achievement>}
+ */
+function connectedPlayers(array $unlocks): array
+{
+    [$player, $partner] = User::factory()->count(2)->sequence(['name' => 'Player One'], ['name' => 'Player Two'])->create();
+    $game = SteamGame::factory()->create();
+    $game->users()->attach([$player->id, $partner->id], ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    $achievements = [];
+
+    foreach ($unlocks as $name => [$byPlayer, $byPartner]) {
+        $achievements[$name] = Achievement::factory()->for($game)->create(['name' => $name, 'display_name' => $name]);
+        $player->achievements()->attach($achievements[$name], ['achieved' => $byPlayer]);
+        $partner->achievements()->attach($achievements[$name], ['achieved' => $byPartner]);
+    }
+
+    $connection = GameConnection::factory()->for($game)->for($player, 'requester')->for($partner, 'recipient')->accepted()->create();
+
+    return [$player, $partner, $game, $connection, $achievements];
+}
+
+test('connected players share the rolled achievement and either can reroll it', function (): void {
+    [$player, $partner, $game, $connection, $achievements] = connectedPlayers(['Only Partner Has' => [false, true], 'Nobody Has' => [false, false], 'Both Have' => [true, true]]);
+
+    $playersDashboard = Livewire::actingAs($player)->test('pages::dashboard')
+        ->assertSee('Roll for achievement')
+        ->assertSeeInOrder(['Your progress', '1/3 · 33%', 'Player Two', '2/3 · 67%'])
+        ->call('rollAchievement', $game->id, null);
+    $rolled = $connection->refresh()->focusedAchievement;
+    $playersDashboard->assertSee($rolled->display_name)->assertSee('Reroll');
+
+    $partnersDashboard = Livewire::actingAs($partner)->test('pages::dashboard')
+        ->assertSee($rolled->display_name)
+        ->call('rollAchievement', $game->id, $rolled->id);
+    $rerolled = $connection->refresh()->focusedAchievement;
+
+    expect($rerolled->id)->not->toBe($rolled->id)->not->toBe($achievements['Both Have']->id);
+    $partnersDashboard->assertSee($rerolled->display_name)->assertDontSee($rolled->display_name);
+    Livewire::actingAs($player);
+    $playersDashboard->dispatch("echo-private:App.Models.User.{$player->id},GameConnectionChanged")
+        ->assertSee($rerolled->display_name);
+});
+
+test('a shared achievement names who still needs it and is unlocked only for both', function (array $unlocks, string $playerSees, string $partnerSees, string $missing): void {
+    [$player, $partner, , $connection, $achievements] = connectedPlayers(['Shared Goal' => $unlocks, 'Other Goal' => [false, false]]);
+    $connection->update(['focused_achievement_id' => $achievements['Shared Goal']->id]);
+
+    Livewire::actingAs($player)->test('pages::dashboard')->assertSee('Shared Goal')->assertSee($playerSees)->assertDontSee($missing);
+    Livewire::actingAs($partner)->test('pages::dashboard')->assertSee('Shared Goal')->assertSee($partnerSees)->assertDontSee($missing);
+})->with([
+    'both need it'     => [[false, false], 'You both still need this', 'You both still need this', 'Achievement unlocked'],
+    'partner has it'   => [[false, true], 'Only you still need this', 'Only Player One still needs this', 'Achievement unlocked'],
+    'player has it'    => [[true, false], 'Only Player Two still needs this', 'Only you still need this', 'Achievement unlocked'],
+    'both unlocked it' => [[true, true], 'Achievement unlocked', 'Achievement unlocked', 'still need'],
+]);
+
+test('a connected game is completed only when both players have everything', function (): void {
+    [$player, $partner, $game, , $achievements] = connectedPlayers(['Last Goal' => [true, false]]);
+    actingAs($player);
+
+    get(route('dashboard'))->assertOk()
+        ->assertSee('1/1 · 100%')
+        ->assertDontSee('All achievements unlocked')
+        ->assertSee('Roll for achievement');
+
+    $partner->achievements()->updateExistingPivot($achievements['Last Goal']->id, ['achieved' => true]);
+
+    get(route('dashboard'))->assertOk()
+        ->assertSee('All achievements unlocked')
+        ->assertSeeText('You and Player Two finished this game together')
+        ->assertDontSee('Roll for achievement');
+});
+
+test('a connected game waits until the partner has it in focus', function (): void {
+    [$player, $partner, $game, $connection, $achievements] = connectedPlayers(['Solo Goal' => [false, false], 'Other Goal' => [false, false]]);
+    $player->steamGames()->updateExistingPivot($game->id, ['focused_achievement_id' => $achievements['Solo Goal']->id]);
+    $partner->steamGames()->updateExistingPivot($game->id, ['focused_at' => null, 'achievements_fetched_at' => null]);
+
+    $dashboard = Livewire::actingAs($player)->test('pages::dashboard')
+        ->assertSee('Waiting for Player Two to put this game in focus.')
+        ->assertDontSee('Solo Goal')
+        ->assertDontSee('Roll for achievement')
+        ->assertDontSee('Reroll')
+        ->call('rollAchievement', $game->id, null);
+    expect($connection->refresh()->focused_achievement_id)->toBeNull();
+
+    $player->removeGameConnection($connection->id);
+
+    $dashboard->dispatch('game-connection-changed')
+        ->assertSee('Solo Goal')
+        ->assertSee('Reroll')
+        ->assertSee('Play together');
+});
+
+test('a connected game explains missing progress of either player', function (bool $playerHasProgress, bool $partnerIsFetched, bool $partnerHasProgress, string $message): void {
+    [$player, $partner, $game] = connectedPlayers(['Goal' => [false, false]]);
+    $partner->steamGames()->updateExistingPivot($game->id, ['achievements_fetched_at' => $partnerIsFetched ? now() : null]);
+
+    if (! $playerHasProgress) {
+        $player->achievements()->detach();
+    }
+
+    if (! $partnerHasProgress) {
+        $partner->achievements()->detach();
+    }
+
+    Livewire::actingAs($player)->test('pages::dashboard')
+        ->assertSee($message)
+        ->assertDontSee('Roll for achievement');
+})->with([
+    'partner is loading' => [true, false, true, 'Loading achievements from Steam…'],
+    'partner is private' => [true, true, false, 'Steam did not share the progress of Player Two'],
+    'player is private'  => [false, true, true, 'Steam did not share your progress, so you cannot roll together.'],
+]);
+
+test('a connected game without achievements offers no roll', function (): void {
+    [$player] = connectedPlayers([]);
+
+    Livewire::actingAs($player)->test('pages::dashboard')
+        ->assertSee('No achievements available yet.')
+        ->assertDontSee('Roll for achievement');
+});
+
+test('refetching a connected game also refetches the partners progress', function (): void {
+    Queue::fake();
+    [$player, $partner, $game] = connectedPlayers(['Goal' => [false, false]]);
+
+    Livewire::actingAs($player)->test('pages::dashboard')
+        ->call('refetchAchievements')
+        ->assertSee('Loading achievements from Steam…');
+
+    expect(Queue::pushed(FetchUserSteamGameAchievements::class)->pluck('userId')->all())->toEqualCanonicalizing([$player->id, $partner->id]);
+    expect($partner->steamGames()->findOrFail($game->id)->pivot->achievements_fetched_at)->toBeNull();
+});
+
+test('players answer requests on the dashboard', function (): void {
+    $player = User::factory()->create();
+    [$accepted, $declined] = GameConnection::factory()->count(2)->for($player, 'recipient')->create();
+    $player->steamGames()->attach([$accepted->steam_game_id, $declined->steam_game_id]);
+    GameConnection::factory()->create();
+
+    Livewire::actingAs($player)->test('pages::dashboard')
+        ->assertSeeText($accepted->requester->name.' wants to play '.$accepted->steamGame->name.' with you')
+        ->call('acceptRequest', $accepted->id)
+        ->assertHasNoErrors()
+        ->call('declineRequest', $declined->id)
+        ->assertDontSee('Requests to play together')
+        ->call('acceptRequest', $declined->id)
+        ->assertHasErrors('requests')
+        ->assertSee('This request is no longer open.');
+
+    expect($accepted->refresh()->accepted_at)->not->toBeNull();
+    expect($declined->fresh())->toBeNull();
+});
+
+test('a focused game with an open request offers to view it', function (): void {
+    $player = User::factory()->create();
+    $game = SteamGame::factory()->create(['name' => 'Requested Game']);
+    $player->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+    GameConnection::factory()->for($game)->for($player, 'requester')->create();
+    actingAs($player);
+
+    get(route('dashboard'))->assertOk()
+        ->assertSee('View request: Requested Game')
+        ->assertDontSee('Play together: Requested Game');
 });

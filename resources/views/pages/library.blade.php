@@ -2,10 +2,11 @@
 
 use App\Enums\UserFetchStatus;
 use App\Jobs\FetchUserSteamGames;
+use App\Models\GameConnection;
 use App\Models\SteamGame;
 use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
@@ -26,7 +27,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
     /** @return array<string, string> */
     protected function getListeners(): array
     {
-        return ['echo-private:App.Models.User.'.auth()->id().',UserLibraryStatusChanged' => '$refresh'];
+        $channel = 'echo-private:App.Models.User.'.auth()->id();
+
+        return [
+            $channel.',UserLibraryStatusChanged' => '$refresh',
+            $channel.',GameConnectionChanged' => '$refresh',
+            'game-connection-changed' => '$refresh',
+        ];
     }
 
     public function updatedSearch(): void
@@ -97,6 +104,24 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
         return $games->paginate(20);
     }
 
+    /**
+     * The players connected to the games on this page, keyed by game.
+     *
+     * @return Collection<int, User>
+     */
+    #[Computed]
+    public function partners(): Collection
+    {
+        return GameConnection::query()
+            ->with(['requester', 'recipient'])
+            ->involving(auth()->user())
+            ->accepted()
+            ->whereIn('steam_game_id', $this->games->pluck('id'))
+            ->get()
+            ->toBase()
+            ->mapWithKeys(fn (GameConnection $connection): array => [$connection->steam_game_id => $connection->partnerOf(auth()->user())]);
+    }
+
     public function addToFocus(int $gameId): void
     {
         $this->resetErrorBag('focus');
@@ -110,16 +135,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 
     public function removeFromFocus(int $gameId): void
     {
-        DB::transaction(function () use ($gameId): void {
-            $user = User::query()->lockForUpdate()->findOrFail(auth()->id());
-
-            abort_unless($user->steamGames()->whereKey($gameId)->exists(), 404);
-
-            $user->steamGames()->updateExistingPivot($gameId, [
-                'focused_at' => null,
-                'achievements_fetched_at' => null,
-            ]);
-        });
+        auth()->user()->unfocusGame($gameId);
 
         unset($this->games, $this->focusCount);
     }
@@ -128,6 +144,9 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 
 <div class="flex flex-col gap-6">
     <x-live-refresh :waiting="$this->fetchStatus->isInProgress()" />
+
+    {{-- Stays ahead of the content that comes and goes, because the browser closes an open dialog when an update moves it. --}}
+    <livewire:game-connection-dialog />
 
     <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-4">
@@ -188,18 +207,23 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
             @else
                 <ul class="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7" wire:loading.class="opacity-60" wire:target="search,setFilter">
                     @foreach ($this->games as $game)
-                        <li wire:key="game-{{ $game->id }}" class="flex min-w-0 flex-col gap-1">
-                            <a href="{{ route('game.show', ['game' => $game, 'filter' => $filter]) }}" class="group flex flex-col gap-2.5 rounded-image">
+                        <li wire:key="game-{{ $game->id }}" class="flex min-w-0 flex-col gap-2.5">
+                            {{-- The title below is the same link, so assistive technology and the keyboard skip this one. --}}
+                            <a href="{{ route('game.show', ['game' => $game, 'filter' => $filter]) }}" tabindex="-1" aria-hidden="true" class="peer block">
                                 <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->image, asset('images/game-placeholder.svg')]" loading="lazy" class="aspect-[2/3] w-full rounded-image bg-paper-3 [&.object-contain]:p-8" />
-                                <h2 class="line-clamp-3 font-body text-sm leading-snug font-semibold tracking-normal text-wrap group-hover:underline">{{ $game->name }}</h2>
                             </a>
-                            <div class="mt-auto">
-                                @if ($game->pivot->focused_at !== null)
-                                    <button type="button" wire:click="removeFromFocus({{ $game->id }})" wire:loading.attr="disabled" aria-label="Remove from focus: {{ $game->name }}" class="btn btn-text mx-0 px-0">Remove from focus</button>
-                                @else
-                                    <button type="button" wire:click="addToFocus({{ $game->id }})" wire:loading.attr="disabled" @disabled($this->focusCount >= User::MAX_FOCUSED_GAMES) aria-label="{{ $this->focusCount >= User::MAX_FOCUSED_GAMES ? 'All places filled' : 'Add to focus' }}: {{ $game->name }}" class="btn btn-text mx-0 px-0">{{ $this->focusCount >= User::MAX_FOCUSED_GAMES ? 'All places filled' : 'Add to focus' }}</button>
+                            <div class="flex items-start justify-between gap-1 peer-hover:[&_a]:underline">
+                                <h2 class="font-body text-sm leading-snug font-semibold tracking-normal text-wrap"><a href="{{ route('game.show', ['game' => $game, 'filter' => $filter]) }}" class="line-clamp-3 rounded-image hover:underline">{{ $game->name }}</a></h2>
+                                @if ($partner = $this->partners->get($game->id))
+                                    {{-- The negative margins keep the icon level with the title without its tap area adding height. --}}
+                                    <x-connection-button :game="$game" :partner="$partner" icon-only class="-my-2.5 -mr-2.5 shrink-0 pointer-coarse:-my-3 pointer-coarse:-mr-3" />
                                 @endif
                             </div>
+                            @if ($game->pivot->focused_at !== null)
+                                <button type="button" wire:click="removeFromFocus({{ $game->id }})" wire:loading.attr="disabled" aria-label="Remove from focus: {{ $game->name }}" class="btn mt-auto w-full px-1 leading-tight whitespace-normal">Remove from focus</button>
+                            @else
+                                <button type="button" wire:click="addToFocus({{ $game->id }})" wire:loading.attr="disabled" @disabled($this->focusCount >= User::MAX_FOCUSED_GAMES) aria-label="{{ $this->focusCount >= User::MAX_FOCUSED_GAMES ? 'All places filled' : 'Add to focus' }}: {{ $game->name }}" class="btn mt-auto w-full px-1 leading-tight whitespace-normal disabled:border-rule">{{ $this->focusCount >= User::MAX_FOCUSED_GAMES ? 'All places filled' : 'Add to focus' }}</button>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
