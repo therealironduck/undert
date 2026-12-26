@@ -138,6 +138,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
             <p class="text-muted">Find your next game to focus on from your Steam collection.</p>
             <p class="text-sm font-semibold">{{ $this->focusCount }} of {{ User::MAX_FOCUSED_GAMES }} games in focus</p>
         </div>
+        <p class="max-w-prose text-sm text-muted">Missing a game from your Steam family? Play it at least once, then reload your library.</p>
     </div>
 
     @if ($this->fetchStatus->isInProgress())
