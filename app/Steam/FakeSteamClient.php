@@ -19,6 +19,9 @@ final class FakeSteamClient extends SteamClient implements Fake
     /** @var array<int, string> */
     public array $landscapeImages = [];
 
+    /** @var array<int, int>|null */
+    public ?array $friendSteamIds = [];
+
     /** @param array<SteamGameDto> $games */
     public function __construct(private readonly array $games = []) {}
 
@@ -28,6 +31,12 @@ final class FakeSteamClient extends SteamClient implements Fake
         $this->requestedUsers[] = $user;
 
         return $this->games;
+    }
+
+    /** @return array<int, int>|null */
+    public function getFriendSteamIds(User $user): ?array
+    {
+        return $this->friendSteamIds;
     }
 
     public function getGameLandscapeImage(SteamGame $game): ?string

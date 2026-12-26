@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Events\UserAchievementsFetched;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\Achievement;
+use App\Models\GameConnection;
 use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
@@ -316,7 +317,7 @@ it('tells only the player that their achievements were fetched', function (): vo
 
     Event::assertDispatchedOnce(UserAchievementsFetched::class);
     Event::assertDispatched(fn (UserAchievementsFetched $event): bool => $event->gameId === $game->id
-        && $event->broadcastOn()->name === 'private-App.Models.User.'.$user->id);
+        && array_column($event->broadcastOn(), 'name') === ['private-App.Models.User.'.$user->id]);
 });
 
 it('tells the player when a focused game exhausts its retries', function (): void {
@@ -347,4 +348,19 @@ it('does not announce achievements when nothing was saved', function (): void {
     $job->failed();
 
     Event::assertNotDispatched(UserAchievementsFetched::class);
+});
+
+it('tells the connected partner too when achievements were fetched', function (): void {
+    [$user, $partner, $requester] = User::factory()->count(3)->create();
+    $game = SteamGame::factory()->create();
+    GameConnection::factory()->for($game)->for($partner, 'requester')->for($user, 'recipient')->accepted()->create();
+    GameConnection::factory()->for($game)->for($requester, 'requester')->for($user, 'recipient')->create();
+    GameConnection::factory()->for($requester, 'requester')->for($user, 'recipient')->accepted()->create();
+
+    $channels = (new UserAchievementsFetched($user->id, $game->id))->broadcastOn();
+
+    expect(array_column($channels, 'name'))->toEqualCanonicalizing([
+        'private-App.Models.User.'.$user->id,
+        'private-App.Models.User.'.$partner->id,
+    ]);
 });

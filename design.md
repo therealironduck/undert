@@ -26,6 +26,7 @@ Defined in `resources/css/app.css`.
 - Primary: `btn btn-primary`, ink fill, 40px
 - Secondary: `btn`, outlined, same height
 - Quiet: `btn btn-text`, reads as text until hovered
+- Icon: `btn btn-text btn-icon`, for occasional actions on a game, beside its title; always with an `aria-label` and a `title`. The frequent action keeps its words.
 - Destructive: `btn btn-danger`; the filled `btn-danger-fill` only inside a confirmation dialog
 - Field: `field`
 

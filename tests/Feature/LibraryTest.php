@@ -5,6 +5,7 @@ use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Jobs\FetchUserSteamGames;
 use App\Models\Achievement;
+use App\Models\GameConnection;
 use App\Models\SteamGame;
 use App\Models\User;
 use Illuminate\Support\Facades\Queue;
@@ -352,4 +353,45 @@ test('game details replace the loading state when the fetched achievements event
 
     $details->assertSee('1 of 1 unlocked')
         ->assertDontSee('Loading from Steam…');
+});
+
+test('the library marks only games that are played together', function (): void {
+    [$user, $partner] = User::factory()->count(2)->sequence(['name' => 'Player One'], ['name' => 'Player Two'])->create();
+    [$connected, $requested, $solo] = SteamGame::factory()->count(3)->sequence(['name' => 'Connected Game'], ['name' => 'Requested Game'], ['name' => 'Solo Game'])->create();
+    $user->steamGames()->attach([$connected->id, $requested->id, $solo->id]);
+    GameConnection::factory()->for($connected)->for($partner, 'requester')->for($user, 'recipient')->accepted()->create();
+    GameConnection::factory()->for($requested)->for($user, 'requester')->for($partner, 'recipient')->create();
+    GameConnection::factory()->for($solo)->accepted()->create();
+    actingAs($user);
+
+    get(route('library'))->assertOk()
+        ->assertSee('Playing Connected Game with Player Two')
+        ->assertDontSee('Playing Requested Game')
+        ->assertDontSee('Playing Solo Game');
+});
+
+test('game details show how far a connection is', function (string $role, bool $isAccepted, string $message): void {
+    [$user, $partner] = User::factory()->count(2)->sequence(['name' => 'Player One'], ['name' => 'Player Two'])->create();
+    $game = SteamGame::factory()->create(['name' => 'Shared Game']);
+    $user->steamGames()->attach($game);
+    GameConnection::factory()->for($game)
+        ->for($role === 'requester' ? $user : $partner, 'requester')
+        ->for($role === 'requester' ? $partner : $user, 'recipient')
+        ->create(['accepted_at' => $isAccepted ? now() : null]);
+    actingAs($user);
+
+    get(route('game.show', $game))->assertOk()->assertSee($message);
+})->with([
+    'sent request'     => ['requester', false, 'Waiting for Player Two to answer your request'],
+    'received request' => ['recipient', false, 'Player Two wants to play this with you'],
+    'connected'        => ['recipient', true, 'Playing Shared Game with Player Two'],
+]);
+
+test('game details offer to play an unconnected game together', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game);
+    actingAs($user);
+
+    get(route('game.show', $game))->assertOk()->assertSee('Play together: '.$game->name);
 });

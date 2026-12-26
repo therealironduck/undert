@@ -46,6 +46,42 @@ class SteamClient
         );
     }
 
+    /**
+     * Returns null when the player's friends list is not public.
+     *
+     * @return array<int, int>|null
+     */
+    public function getFriendSteamIds(User $user): ?array
+    {
+        $response = $this->get('/ISteamUser/GetFriendList/v1', [
+            'steamid'      => $user->steam_id,
+            'relationship' => 'friend',
+        ], 10);
+
+        if ($response->status() === 401) {
+            return null;
+        }
+
+        $friends = $response->throw()->json('friendslist.friends', []);
+
+        if (! is_array($friends)) {
+            throw new UnexpectedValueException('Steam returned an invalid friends list.');
+        }
+
+        return array_map(
+            function (mixed $friend): int {
+                $steamId = is_array($friend) ? ($friend['steamid'] ?? null) : null;
+
+                if (! is_string($steamId) || ! ctype_digit($steamId)) {
+                    throw new UnexpectedValueException('Steam returned an invalid friend.');
+                }
+
+                return (int) $steamId;
+            },
+            array_values($friends),
+        );
+    }
+
     public function getGameLandscapeImage(SteamGame $game): ?string
     {
         $response = $this->get('/IStoreBrowseService/GetItems/v1', [

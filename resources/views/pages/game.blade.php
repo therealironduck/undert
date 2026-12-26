@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\AchievementProgressStatus;
+use App\Models\GameConnection;
 use App\Models\SteamGame;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
@@ -19,7 +20,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
     /** @return array<string, string> */
     protected function getListeners(): array
     {
-        return ['echo-private:App.Models.User.'.auth()->id().',UserAchievementsFetched' => '$refresh'];
+        $channel = 'echo-private:App.Models.User.'.auth()->id();
+
+        return [
+            $channel.',UserAchievementsFetched' => '$refresh',
+            $channel.',GameConnectionChanged' => '$refresh',
+            'game-connection-changed' => '$refresh',
+        ];
     }
 
     public function mount(SteamGame $game): void
@@ -35,11 +42,27 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
 
         return $user->steamGames()->withAchievementProgress($user)->findOrFail($this->gameId);
     }
+
+    /** The accepted connection when there is one, or else an open request. */
+    #[Computed]
+    public function connection(): ?GameConnection
+    {
+        return GameConnection::query()
+            ->with(['requester', 'recipient'])
+            ->involving(auth()->user())
+            ->where('steam_game_id', $this->gameId)
+            ->orderByRaw('accepted_at is null')
+            ->oldest('id')
+            ->first();
+    }
 };
 ?>
 
 <div class="flex flex-col gap-4">
     <x-live-refresh :waiting="$this->game->pivot->focused_at !== null && $this->game->achievementProgressStatus() === AchievementProgressStatus::Pending" />
+
+    {{-- Stays ahead of the content that comes and goes, because the browser closes an open dialog when an update moves it. --}}
+    <livewire:game-connection-dialog />
 
     <a href="{{ route('library', ['filter' => $filter]) }}" class="flex min-h-10 pointer-coarse:min-h-11 w-fit items-center text-sm text-ink-2 underline hover:text-ink active:text-muted">Back to library</a>
 
@@ -72,6 +95,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
                     @endif
                 </p>
                 <p class="text-ink-2">{{ $this->game->pivot->focused_at === null ? 'Not in focus' : 'In focus' }}</p>
+                @if ($this->connection !== null && $this->connection->accepted_at === null)
+                    <p class="text-ink-2">{{ $this->connection->requester_id === auth()->id()
+                        ? 'Waiting for '.$this->connection->recipient->name.' to answer your request'
+                        : $this->connection->requester->name.' wants to play this with you' }}</p>
+                @endif
+                <x-connection-button :game="$this->game" :partner="$this->connection?->accepted_at === null ? null : $this->connection->partnerOf(auth()->user())" :label="$this->connection === null ? 'Play together' : 'View request'" class="self-start" />
             </div>
         </div>
     </section>

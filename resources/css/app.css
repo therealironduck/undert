@@ -7,6 +7,7 @@
 /* Hallmark · reworded "Dashboard" to "Your games in focus" · 54 names the eyebrow above it; the nav keeps Dashboard */
 /* Hallmark · reworded "Settings" to "Your account settings" · 54 names the eyebrow above it */
 /* Hallmark · finish-review: subagent · 8 findings · 8 resolved · gap: none */
+/* Hallmark · extended: multiplayer (requests, shared lanes, connection dialog) · finish-review: subagent · 7 findings · 7 resolved · gap: none */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -81,6 +82,13 @@
         color: var(--color-ink-2);
     }
 
+    /* A square control for an occasional action; it needs an aria-label and a title. */
+    .btn-icon {
+        width: 40px;
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
     .field {
         width: 100%;
         min-height: 40px;
@@ -110,6 +118,9 @@
         .btn,
         .field {
             min-height: 44px;
+        }
+        .btn-icon {
+            width: 44px;
         }
     }
 }
