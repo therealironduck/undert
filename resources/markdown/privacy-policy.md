@@ -116,10 +116,10 @@ You can object to this processing and exercise your other rights, see section 9.
 
 The app itself only uses technically necessary cookies:
 
-| Name | Purpose | Duration |
-|---|---|---|
-| undert-session | Links your requests to your session and keeps you signed in | A few hours after your last activity |
-| XSRF-TOKEN | Protects against forged requests made in your name (cross-site request forgery) | A few hours after your last activity |
+| Name           | Purpose                                                                         | Duration                             |
+| -------------- | ------------------------------------------------------------------------------- | ------------------------------------ |
+| undert-session | Links your requests to your session and keeps you signed in                     | A few hours after your last activity |
+| XSRF-TOKEN     | Protects against forged requests made in your name (cross-site request forgery) | A few hours after your last activity |
 
 When you are signed in, the app also saves an entry starting with "pusherTransport" in your browser's local storage. It contains the type and speed of the last connection for live updates, so that the app can reconnect quickly. It does not identify you and stays in your browser until you delete it.
 

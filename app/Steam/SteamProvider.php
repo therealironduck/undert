@@ -14,15 +14,11 @@ use SocialiteProviders\Steam\Provider;
 class SteamProvider extends Provider
 {
     /**
-     * @param  string|null  $token
+     * @param  string  $token
      * @return array<mixed>|null
      */
     protected function getUserByToken($token): ?array
     {
-        if ($token === null) {
-            return null;
-        }
-
         if (empty($this->clientSecret)) {
             throw new RuntimeException('The Steam API key has not been specified.');
         }
