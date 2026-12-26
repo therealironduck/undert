@@ -1,11 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/vue-starter-kit",
+    "name": "therealironduck/undert",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Keep up to three Steam games in focus and roll the achievement to unlock next.",
     "keywords": [
+        "steam",
+        "achievements",
         "laravel",
-        "framework"
+        "livewire"
     ],
     "license": "MIT",
     "require": {
