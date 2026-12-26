@@ -18,13 +18,20 @@ it('shows the legal pages to guests and signed-in users', function (string $rout
     ['privacy-policy', 'Privacy Policy'],
 ]);
 
-it('links to the legal pages from the footer', function (): void {
-    get(route('login'))->assertOk()->assertSee(route('legal-notice'))->assertSee(route('privacy-policy'));
+it('shows the legal links and the Steam disclaimer in the footer', function (): void {
+    $disclaimer = 'undert is not affiliated with or endorsed by Valve or Steam.';
+
+    get(route('login'))
+        ->assertOk()
+        ->assertSee(route('legal-notice'))
+        ->assertSee(route('privacy-policy'))
+        ->assertSeeText($disclaimer);
 
     actingAs(User::factory()->create())->get(route('dashboard'))
         ->assertOk()
         ->assertSee(route('legal-notice'))
-        ->assertSee(route('privacy-policy'));
+        ->assertSee(route('privacy-policy'))
+        ->assertSeeText($disclaimer);
 });
 
 it('keeps email addresses out of the page source', function (string $routeName): void {

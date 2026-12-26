@@ -40,6 +40,14 @@ When you access the app, the following data is processed automatically:
 
 **Retention:** Log files are deleted after 30 days at the latest. If they are needed to investigate an attack or abuse, they are kept until the matter is resolved.
 
+### Backups
+
+The hosting provider regularly creates backups of the app, including the data stored in it, and keeps them for 14 days. Data that has been deleted from the app can therefore remain in these backups for up to 14 more days before it is removed there as well. This also applies where this policy states a shorter period.
+
+**Purpose:** Restoring the app and its data after a technical failure, data loss or an attack.
+
+**Legal basis:** Art. 6(1)(f) GDPR. My legitimate interest is protecting the app and its data against loss.
+
 ## 4. Signing in through Steam and your account
 
 You sign in through Steam, a service of Valve Corporation, P.O. Box 1688, Bellevue, WA 98009, USA. When you choose to sign in with Steam, you are redirected to the Steam website. You sign in directly with Steam and then return to the app. **I receive neither your Steam password nor the Steam account name you use to sign in.**
@@ -82,7 +90,7 @@ This data is stored in Germany.
 
 **Legal basis:** Art. 6(1)(b) GDPR (agreement on the use of the app).
 
-**Retention:** Until you delete your account. You can do this at any time using the delete button in the app. Alternatively, you can request deletion by email.
+**Retention:** Until you delete your account. You can do this at any time using the delete button in the app. Alternatively, you can request deletion by email. Copies in backups are removed after 14 days at the latest, see section 3.
 
 Signing in is voluntary. Without it, however, you cannot use features that require an account.
 

@@ -37,7 +37,7 @@ Defined in `resources/css/app.css`.
 
 ## Footer and documents
 
-- One quiet row on every page, `text-sm` in `muted`, for the legal links and the copyright line only.
+- Quiet on every page, `text-sm` in `muted`: one row for the legal links and the copyright line, the Steam disclaimer below it, nothing else.
 - Long text from Markdown uses `document`: one column of 68ch in `ink-2`, headings in `ink`.
 
 ## Motion
