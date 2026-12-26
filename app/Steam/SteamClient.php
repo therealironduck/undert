@@ -19,6 +19,7 @@ class SteamClient
             'steamid'                   => $user->steam_id,
             'include_appinfo'           => true,
             'include_played_free_games' => true,
+            'include_family_licenses'   => true,
         ], 30)
             ->throw()
             ->json('response.games', []);

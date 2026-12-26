@@ -43,6 +43,7 @@ it('returns game DTOs from the owned games response', function (): void {
                 'steamid'                   => '76561198000000001',
                 'include_appinfo'           => '1',
                 'include_played_free_games' => '1',
+                'include_family_licenses'   => '1',
             ];
     });
 });
