@@ -3,6 +3,7 @@
 use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
 use Illuminate\Support\Facades\Queue;
+use Livewire\Livewire;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;
@@ -26,50 +27,72 @@ it('shows guests the Steam sign-in page', function (): void {
         ->assertSee(route('auth.redirect'));
 });
 
-it('shows local guests a link to sign in as the first user', function (): void {
+it('lets local guests choose which user to sign in as', function (): void {
     app()->instance('env', 'local');
+    $users = User::factory()->count(2)->create();
 
     get(route('login'))
         ->assertOk()
-        ->assertSee('Sign in as first user (local only)')
-        ->assertSee(route('auth.local'));
+        ->assertSee('Sign in as a user (local only)')
+        ->assertSee(route('auth.local', $users[0]))
+        ->assertSee(route('auth.local', $users[1]));
 });
 
-it('does not show the local sign-in link outside the local environment', function (): void {
+it('filters the local user picker by name', function (): void {
+    app()->instance('env', 'local');
+    User::factory()->create(['name' => 'Hacktier']);
+    User::factory()->create(['name' => 'Ironduck']);
+
+    Livewire::test('local-login')
+        ->set('search', 'hack')
+        ->assertSee('Hacktier')
+        ->assertDontSee('Ironduck')
+        ->set('search', 'nobody')
+        ->assertSee('No matching users. Try a different search.');
+});
+
+it('does not serve the local user picker outside the local environment', function (): void {
     app()->instance('env', 'production');
 
-    get(route('login'))
-        ->assertOk()
-        ->assertDontSee('Sign in as first user (local only)')
-        ->assertDontSee(route('auth.local'));
+    Livewire::test('local-login')->assertNotFound();
 });
 
-it('signs in as the first user in the local environment', function (): void {
+it('does not show the local user picker outside the local environment', function (): void {
+    app()->instance('env', 'production');
+    $user = User::factory()->create();
+
+    get(route('login'))
+        ->assertOk()
+        ->assertDontSee('Sign in as a user (local only)')
+        ->assertDontSee(route('auth.local', $user));
+});
+
+it('signs in as the selected user in the local environment', function (): void {
     app()->instance('env', 'local');
-    $firstUser = User::factory()->create();
     User::factory()->create();
+    $selectedUser = User::factory()->create();
 
     Queue::fake([FetchUserSteamGames::class]);
 
-    get(route('auth.local'))->assertRedirect(route('dashboard'));
+    get(route('auth.local', $selectedUser))->assertRedirect(route('dashboard'));
 
-    assertAuthenticatedAs($firstUser);
-    Queue::assertPushed(FetchUserSteamGames::class);
+    assertAuthenticatedAs($selectedUser);
+    Queue::assertPushed(FetchUserSteamGames::class, 1);
 });
 
-it('returns not found for local sign-in when no user exists', function (): void {
+it('returns not found for local sign-in when the user does not exist', function (): void {
     app()->instance('env', 'local');
 
-    get(route('auth.local'))->assertNotFound();
+    get(route('auth.local', 1))->assertNotFound();
 
     assertGuest();
 });
 
 it('does not allow local sign-in outside the local environment', function (): void {
     app()->instance('env', 'production');
-    User::factory()->create();
+    $user = User::factory()->create();
 
-    get(route('auth.local'))->assertNotFound();
+    get(route('auth.local', $user))->assertNotFound();
 
     assertGuest();
 });

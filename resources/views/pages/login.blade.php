@@ -14,7 +14,7 @@
                         Sign in with Steam
                     </a>
                     @env('local')
-                        <a href="{{ route('auth.local') }}" class="flex min-h-10 items-center justify-center text-sm text-ink-2 underline hover:text-ink active:text-muted">Sign in as first user (local only)</a>
+                        <livewire:local-login />
                     @endenv
                 </div>
             </div>
