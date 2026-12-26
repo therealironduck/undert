@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
+use App\Models\Concerns\HasFocusSlots;
 use App\Steam\Steam;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -24,6 +25,8 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory;
+
+    use HasFocusSlots;
 
     public const int MAX_FOCUSED_GAMES = 3;
 
