@@ -5286,16 +5286,14 @@ function check58Static(ctx) {
             const t = doc.tags[i];
             if (t.close || t.selfClosing || t.pos < hiddenEnd) continue;
             const cls = getAttr(t.attrs, "class") || "";
-            if (
-                !(
-                    /(^|\s)(sr-only|visually-hidden|screen-reader-text|skip|skip-link)(\s|$)/i.test(
-                        cls,
-                    ) ||
-                    /aria-hidden\s*=\s*["']?true/i.test(t.attrs) ||
-                    /(^|\s)hidden(\s|=|$)/i.test(t.attrs) ||
-                    /(^|\s)data-credits(\s|=|$)/i.test(t.attrs)
-                )
-            )
+            if (!(
+                /(^|\s)(sr-only|visually-hidden|screen-reader-text|skip|skip-link)(\s|$)/i.test(
+                    cls,
+                ) ||
+                /aria-hidden\s*=\s*["']?true/i.test(t.attrs) ||
+                /(^|\s)hidden(\s|=|$)/i.test(t.attrs) ||
+                /(^|\s)data-credits(\s|=|$)/i.test(t.attrs)
+            ))
                 continue;
             const inner = innerOf(doc, i);
             if (!inner) continue;
