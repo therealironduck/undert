@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AchievementProgressStatus;
+use App\Models\Concerns\HasSteamImages;
 use Database\Factories\SteamGameFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -23,7 +24,24 @@ class SteamGame extends Model
     /** @use HasFactory<SteamGameFactory> */
     use HasFactory;
 
-    public function coverUrl(): string
+    use HasSteamImages;
+
+    public function coverUrl(): ?string
+    {
+        return $this->steamImageUrl('images.games.cover', $this->steamCoverUrl());
+    }
+
+    public function landscapeUrl(): ?string
+    {
+        return $this->steamImageUrl('images.games.landscape', $this->landscape_image);
+    }
+
+    public function iconUrl(): ?string
+    {
+        return $this->steamImageUrl('images.games.icon', $this->image);
+    }
+
+    public function steamCoverUrl(): string
     {
         return 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'.$this->app_id.'/library_600x900.jpg';
     }

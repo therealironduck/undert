@@ -14,7 +14,7 @@
             <div x-data="{ profileOpen: false }" @keydown.escape.window="if (profileOpen) { profileOpen = false; $refs.profileButton.focus() }" @click.outside="profileOpen = false" class="relative ml-auto">
                 <button x-ref="profileButton" type="button" @click="profileOpen = !profileOpen; if (profileOpen) $nextTick(() => $refs.profileFirstLink.focus())" :aria-expanded="profileOpen.toString()" aria-controls="profile-menu" class="flex min-h-11 cursor-pointer items-center gap-1 rounded-control text-sm font-semibold sm:gap-2 sm:px-1.5 hover:bg-paper-3 active:bg-paper-2 sm:max-w-56">
                     @if (auth()->user()->avatar)
-                        <img src="{{ auth()->user()->avatar }}" alt="" width="32" height="32" class="size-8 shrink-0 rounded-image bg-paper-3 object-cover">
+                        <img src="{{ auth()->user()->avatarUrl() }}" alt="" width="32" height="32" class="size-8 shrink-0 rounded-image bg-paper-3 object-cover">
                     @else
                         <span class="flex size-8 shrink-0 items-center justify-center rounded-image bg-paper-3" aria-hidden="true">{{ mb_substr(auth()->user()->name, 0, 1) }}</span>
                     @endif

@@ -137,7 +137,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
     <a href="{{ route('library', ['filter' => $filter]) }}" class="flex min-h-10 pointer-coarse:min-h-11 w-fit items-center text-sm text-ink-2 underline hover:text-ink active:text-muted">Back to library</a>
 
     <section class="relative isolate flex flex-col overflow-hidden rounded-card bg-paper-2 lg:min-h-112">
-        <x-fallback-image :cover="[$this->game->landscape_image, $this->game->coverUrl()]" :contain="[$this->game->image, asset('images/game-placeholder.svg')]" @class([
+        <x-fallback-image :cover="[$this->game->landscapeUrl(), $this->game->coverUrl()]" :contain="[$this->game->iconUrl(), asset('images/game-placeholder.svg')]" @class([
             'game-art lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-full',
             'art-fade aspect-video w-full lg:aspect-auto lg:w-[56%]' => $this->game->landscape_image,
             'mx-5 mt-5 aspect-[2/3] w-44 rounded-image lg:m-0 lg:w-auto lg:rounded-none' => ! $this->game->landscape_image,

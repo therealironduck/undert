@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSteamImages;
 use Database\Factories\AchievementFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,6 +17,15 @@ class Achievement extends Model
 {
     /** @use HasFactory<AchievementFactory> */
     use HasFactory;
+
+    use HasSteamImages;
+
+    public function iconUrl(bool $isUnlocked): ?string
+    {
+        return $isUnlocked
+            ? $this->steamImageUrl('images.achievements.unlocked', $this->icon)
+            : $this->steamImageUrl('images.achievements.locked', $this->icon_gray);
+    }
 
     /** @return BelongsTo<SteamGame, $this> */
     public function steamGame(): BelongsTo

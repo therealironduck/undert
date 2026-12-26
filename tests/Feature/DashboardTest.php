@@ -79,12 +79,12 @@ test('focused games show the players unlock progress and the focused achievement
     get(route('dashboard'))
         ->assertOk()
         ->assertSee('Progress Game')
-        ->assertSee('src="https://example.test/landscape.jpg"', false)
+        ->assertSee('src="'.e($game->landscapeUrl()).'"', false)
         ->assertSee('1/2 · 50%')
         ->assertSee('aria-valuenow="50"', false)
         ->assertSee('Next Goal')
         ->assertSee('Collect 100 coins to finish the level.')
-        ->assertSee('https://example.test/locked.png')
+        ->assertSee($locked->iconUrl(false))
         ->assertDontSee('Already Done')
         ->assertDontSee('Different Game Goal');
 });
@@ -211,7 +211,7 @@ test('an unlocked focused achievement is celebrated until the next roll', functi
 
     Livewire::actingAs($user)->test('pages::dashboard')
         ->assertSee('Current Goal')
-        ->assertSee('https://example.test/unlocked.png')
+        ->assertSee($current->iconUrl(true))
         ->assertSee('Achievement unlocked')
         ->assertSee('Roll next achievement')
         ->assertDontSee('Achievement to reach')
@@ -253,7 +253,7 @@ test('a completed game shows its latest unlocks and what finished it', function 
     get(route('dashboard'))
         ->assertOk()
         ->assertSeeTextInOrder(['All achievements unlocked', 'Finished with Final Goal on 15 February 2021'])
-        ->assertSeeInOrder(['https://example.test/final.png', 'https://example.test/early.png']);
+        ->assertSeeInOrder([$final->iconUrl(true), $early->iconUrl(true)]);
 });
 
 test('a completed game without unlock times does not claim what finished it', function (): void {
@@ -402,7 +402,9 @@ test('game images fall back in order and try each source once', function (): voi
 
     get(route('dashboard'))
         ->assertOk()
-        ->assertSeeInOrder(['src="https://example.test/landscape.jpg"', 'library_600x900.jpg', 'icon.jpg', 'game-placeholder.svg', 'fallbacks.shift()'], false);
+        ->assertSeeInOrder(['src="'.e($game->landscapeUrl()).'"', e($game->coverUrl()), e($game->iconUrl()), 'game-placeholder.svg', 'fallbacks.shift()'], false)
+        ->assertDontSee('example.test')
+        ->assertDontSee('steamstatic.com');
 });
 
 test('the game picker lists and searches only the players unfocused games', function (): void {
@@ -607,7 +609,7 @@ test('a fetched landscape image appears on the focused game', function (): void 
 
     $dashboard->dispatch("echo-private:App.Models.User.{$user->id},GameLandscapeImageFetched");
 
-    $dashboard->assertSee('src="https://example.test/landscape.jpg"', false);
+    $dashboard->assertSee('src="'.e($game->landscapeUrl()).'"', false);
 });
 
 /**
