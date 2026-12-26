@@ -5,7 +5,7 @@
     <ul class="grid gap-x-10 border-t border-rule lg:grid-cols-2">
         @foreach ($achievements as $achievement)
             <li wire:key="achievement-{{ $achievement->id }}" class="flex items-start gap-4 border-b border-rule py-4">
-                <x-fallback-image :cover="[$achievement->pivot->achieved ? $achievement->icon : $achievement->icon_gray, asset('images/achievement-placeholder.svg')]" loading="lazy" class="size-12 shrink-0 rounded-image bg-paper-3" />
+                <x-fallback-image :cover="[$achievement->iconUrl((bool) $achievement->pivot->achieved), asset('images/achievement-placeholder.svg')]" loading="lazy" class="size-12 shrink-0 rounded-image bg-paper-3" />
                 <div class="flex min-w-0 flex-1 flex-col gap-0.5">
                     <p class="font-semibold break-words">{{ $achievement->display_name }}</p>
                     @if ($achievement->description)

@@ -32,7 +32,7 @@
             <div class="flex h-10 flex-wrap gap-2 overflow-hidden" aria-hidden="true">
                 @foreach ($focus['latestUnlocks'] as $achievement)
                     <div wire:key="unlock-{{ $achievement->id }}" title="{{ $achievement->display_name }}" class="size-10 shrink-0">
-                        <x-fallback-image :cover="[$achievement->icon, asset('images/achievement-placeholder.svg')]" class="size-full rounded-image bg-paper-3" />
+                        <x-fallback-image :cover="[$achievement->iconUrl(true), asset('images/achievement-placeholder.svg')]" class="size-full rounded-image bg-paper-3" />
                     </div>
                 @endforeach
             </div>
@@ -44,7 +44,7 @@
         : 'Steam did not share the progress of '.$focus['partner']->name.', so you cannot roll together. Their game details have to be public.' }}</p>
 @elseif ($focus['target'] !== null)
     <div class="flex items-start gap-4 lg:gap-5">
-        <x-fallback-image :cover="[$focus['isTargetAchieved'] ? $focus['target']->icon : $focus['target']->icon_gray, asset('images/achievement-placeholder.svg')]" class="size-16 shrink-0 rounded-image bg-paper-3 lg:size-18" />
+        <x-fallback-image :cover="[$focus['target']->iconUrl($focus['isTargetAchieved']), asset('images/achievement-placeholder.svg')]" class="size-16 shrink-0 rounded-image bg-paper-3 lg:size-18" />
         <div class="flex min-w-0 flex-col gap-1.5">
             @if ($focus['isTargetAchieved'])
                 <h3 class="order-last flex items-center gap-2 font-body text-md font-semibold tracking-normal text-success">

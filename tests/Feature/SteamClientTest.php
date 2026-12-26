@@ -38,8 +38,8 @@ it('returns game DTOs from the owned games response', function (): void {
 
         return $request->method() === 'GET'
             && parse_url($request->url(), PHP_URL_PATH) === '/IPlayerService/GetOwnedGames/v1'
+            && $request->hasHeader('x-webapi-key', 'test-api-key')
             && $query === [
-                'key'                       => 'test-api-key',
                 'steamid'                   => '76561198000000001',
                 'include_appinfo'           => '1',
                 'include_played_free_games' => '1',
@@ -72,7 +72,8 @@ it('resolves a hashed main capsule URL from Steam store assets', function (): vo
 
         return $request->method() === 'GET'
             && parse_url($request->url(), PHP_URL_PATH) === '/IStoreBrowseService/GetItems/v1'
-            && $query['key'] === 'test-api-key'
+            && $request->hasHeader('x-webapi-key', 'test-api-key')
+            && ! array_key_exists('key', $query)
             && json_decode($query['input_json'], true) === [
                 'ids'          => [['appid' => 10]],
                 'context'      => ['language' => 'english', 'country_code' => 'US', 'steam_realm' => 1],
@@ -163,7 +164,8 @@ it('returns player achievements with unlock times from Steam', function (): void
 
         return $request->method() === 'GET'
             && parse_url($request->url(), PHP_URL_PATH) === '/ISteamUserStats/GetPlayerAchievements/v1'
-            && $query === ['key' => 'test-api-key', 'steamid' => '76561198063384779', 'appid' => '1868140'];
+            && $request->hasHeader('x-webapi-key', 'test-api-key')
+            && $query === ['steamid' => '76561198063384779', 'appid' => '1868140'];
     });
 });
 
@@ -219,7 +221,8 @@ it('returns game achievements from the Steam schema', function (): void {
 
         return $request->method() === 'GET'
             && parse_url($request->url(), PHP_URL_PATH) === '/ISteamUserStats/GetSchemaForGame/v2'
-            && $query === ['key' => 'test-api-key', 'appid' => '1868140'];
+            && $request->hasHeader('x-webapi-key', 'test-api-key')
+            && $query === ['appid' => '1868140'];
     });
 });
 
@@ -422,7 +425,8 @@ it('returns the Steam IDs of the players friends', function (): void {
         parse_str(parse_url($request->url(), PHP_URL_QUERY) ?: '', $query);
 
         return parse_url($request->url(), PHP_URL_PATH) === '/ISteamUser/GetFriendList/v1'
-            && $query === ['key' => 'test-api-key', 'steamid' => '76561198000000001', 'relationship' => 'friend'];
+            && $request->hasHeader('x-webapi-key', 'test-api-key')
+            && $query === ['steamid' => '76561198000000001', 'relationship' => 'friend'];
     });
 });
 

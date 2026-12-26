@@ -50,7 +50,7 @@ new class extends Component
                         <li wire:key="selectable-user-{{ $user->id }}">
                             <a href="{{ route('auth.local', $user) }}" class="flex w-full items-center gap-4 rounded-control p-2 text-left font-semibold hover:bg-paper-3 focus-visible:-outline-offset-2 active:bg-rule">
                                 @if ($user->avatar)
-                                    <img src="{{ $user->avatar }}" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 rounded-image bg-paper-3 object-cover">
+                                    <img src="{{ $user->avatarUrl() }}" alt="" width="48" height="48" loading="lazy" class="size-12 shrink-0 rounded-image bg-paper-3 object-cover">
                                 @else
                                     <span class="size-12 shrink-0 rounded-image bg-paper-3" aria-hidden="true"></span>
                                 @endif

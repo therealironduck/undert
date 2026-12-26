@@ -261,7 +261,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                 <article wire:key="focus-slot-{{ $slot }}" class="relative isolate flex min-w-0 flex-col overflow-hidden rounded-card bg-paper-2 lg:min-h-58">
                     {{-- The title below is the same link, so assistive technology and the keyboard skip this one. --}}
                     <a href="{{ route('game.show', $focus['game']) }}" tabindex="-1" aria-hidden="true" class="peer block">
-                        <x-fallback-image :cover="[$focus['game']->landscape_image, $focus['game']->coverUrl()]" :contain="[$focus['game']->image, asset('images/game-placeholder.svg')]" class="game-art art-fade aspect-video w-full lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:aspect-auto lg:h-full lg:w-[54%] object-[50%_20%]" />
+                        <x-fallback-image :cover="[$focus['game']->landscapeUrl(), $focus['game']->coverUrl()]" :contain="[$focus['game']->iconUrl(), asset('images/game-placeholder.svg')]" class="game-art art-fade aspect-video w-full lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:aspect-auto lg:h-full lg:w-[54%] object-[50%_20%]" />
                     </a>
                     <div class="mx-5 mt-2 flex items-start justify-between gap-3 peer-hover:[&_a]:underline lg:mt-3 lg:mr-0 lg:ml-8 lg:w-[calc(49%-2rem)]">
                         <h2 class="py-2 font-body text-lg font-semibold tracking-normal text-ink-2"><a href="{{ route('game.show', $focus['game']) }}" class="hover:underline">{{ $focus['game']->name }}</a></h2>
@@ -328,7 +328,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                     @foreach ($this->selectableGames->take($pickerLimit) as $game)
                         <li wire:key="selectable-game-{{ $game->id }}">
                             <button type="button" wire:click="selectGame({{ $game->id }})" wire:loading.attr="disabled" wire:target="selectGame" class="flex w-full cursor-pointer items-center gap-4 rounded-control p-2 text-left font-semibold hover:bg-paper-3 focus-visible:-outline-offset-2 active:bg-rule disabled:cursor-not-allowed disabled:opacity-55">
-                                <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->image, asset('images/game-placeholder.svg')]" loading="lazy" class="aspect-[2/3] w-12 shrink-0 rounded-image bg-paper-3" />
+                                <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->iconUrl(), asset('images/game-placeholder.svg')]" loading="lazy" class="aspect-[2/3] w-12 shrink-0 rounded-image bg-paper-3" />
                                 <span class="min-w-0 break-words">{{ $game->name }}</span>
                             </button>
                         </li>

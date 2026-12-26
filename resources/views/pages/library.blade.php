@@ -212,7 +212,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
                         <li wire:key="game-{{ $game->id }}" class="flex min-w-0 flex-col gap-2.5">
                             {{-- The title below is the same link, so assistive technology and the keyboard skip this one. --}}
                             <a href="{{ route('game.show', ['game' => $game, 'filter' => $filter]) }}" tabindex="-1" aria-hidden="true" class="peer block">
-                                <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->image, asset('images/game-placeholder.svg')]" loading="lazy" class="aspect-[2/3] w-full rounded-image bg-paper-3 [&.object-contain]:p-8" />
+                                <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->iconUrl(), asset('images/game-placeholder.svg')]" loading="lazy" class="aspect-[2/3] w-full rounded-image bg-paper-3 [&.object-contain]:p-8" />
                             </a>
                             <div class="flex items-start justify-between gap-1 peer-hover:[&_a]:underline">
                                 <h2 class="font-body text-sm leading-snug font-semibold tracking-normal text-wrap"><a href="{{ route('game.show', ['game' => $game, 'filter' => $filter]) }}" class="line-clamp-3 rounded-image hover:underline">{{ $game->name }}</a></h2>

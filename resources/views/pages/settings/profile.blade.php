@@ -19,7 +19,7 @@
             <div class="flex flex-col gap-6">
                 <div class="flex items-center gap-4">
                     @if (auth()->user()->avatar)
-                        <img src="{{ auth()->user()->avatar }}" alt="" width="64" height="64" class="size-16 shrink-0 rounded-image bg-paper-3 object-cover">
+                        <img src="{{ auth()->user()->avatarUrl() }}" alt="" width="64" height="64" class="size-16 shrink-0 rounded-image bg-paper-3 object-cover">
                     @endif
                     <div class="min-w-0">
                         <p class="truncate text-lg font-semibold">{{ auth()->user()->name }}</p>

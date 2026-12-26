@@ -1,5 +1,5 @@
 <x-base-layout title="Sign in · Undert">
-    <main class="container-page flex min-h-dvh flex-col justify-between gap-16 py-8 lg:py-12" aria-labelledby="login-title">
+    <main class="container-page flex flex-1 flex-col justify-between gap-16 py-8 lg:py-12" aria-labelledby="login-title">
         <p class="font-display text-2xl tracking-display">Undert.</p>
 
         <div class="flex flex-col gap-8 lg:gap-10">

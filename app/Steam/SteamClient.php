@@ -204,10 +204,8 @@ class SteamClient
     {
         return Http::connectTimeout(3)
             ->timeout($timeout)
-            ->get('https://api.steampowered.com'.$path, [
-                'key' => config('services.steam.client_secret'),
-                ...$query,
-            ]);
+            ->withHeader('x-webapi-key', config()->string('services.steam.client_secret'))
+            ->get('https://api.steampowered.com'.$path, $query);
     }
 
     /**

@@ -20,8 +20,9 @@
             @livewireStyles
         @endif
     </head>
-    <body {{ $attributes->class(['min-h-dvh']) }}>
+    <body {{ $attributes->class(['flex min-h-dvh flex-col']) }}>
         {{ $slot }}
+        <x-footer />
         @if ($livewire)
             @livewireScripts
         @endif

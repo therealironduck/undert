@@ -85,7 +85,7 @@ new class extends Component
                     @foreach ($this->focusedGames as $game)
                         <li wire:key="focused-game-{{ $game->id }}">
                             <button type="button" wire:click="swapWith({{ $game->id }})" wire:loading.attr="disabled" wire:target="swapWith" aria-label="Swap out {{ $game->name }}" class="flex w-full cursor-pointer items-center gap-4 rounded-control p-2 text-left font-semibold hover:bg-paper-3 focus-visible:-outline-offset-2 active:bg-rule disabled:cursor-not-allowed disabled:opacity-55">
-                                <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->image, asset('images/game-placeholder.svg')]" class="aspect-[2/3] w-12 shrink-0 rounded-image bg-paper-3" />
+                                <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->iconUrl(), asset('images/game-placeholder.svg')]" class="aspect-[2/3] w-12 shrink-0 rounded-image bg-paper-3" />
                                 <span class="min-w-0 flex-1 break-words">{{ $game->name }}</span>
                                 <x-swap class="mr-2 size-5 text-muted" />
                             </button>

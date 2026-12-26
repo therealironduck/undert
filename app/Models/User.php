@@ -8,6 +8,7 @@ use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\Concerns\HasFocusSlots;
+use App\Models\Concerns\HasSteamImages;
 use App\Steam\Steam;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -27,12 +28,18 @@ class User extends Authenticatable
     use HasFactory;
 
     use HasFocusSlots;
+    use HasSteamImages;
 
     public const int MAX_FOCUSED_GAMES = 3;
 
     protected $attributes = [
         'fetch_status' => UserFetchStatus::Pending->value,
     ];
+
+    public function avatarUrl(): ?string
+    {
+        return $this->steamImageUrl('images.user', $this->avatar);
+    }
 
     /** @return BelongsToMany<SteamGame, $this> */
     public function steamGames(): BelongsToMany

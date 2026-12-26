@@ -68,8 +68,8 @@ test('a focused game lists its locked and unlocked achievements', function (): v
     get(route('game.show', $game))->assertOk()
         ->assertSee('2 of 3 unlocked')
         ->assertSeeInOrder([
-            'Still to unlock', 'https://example.test/gray.png', 'Locked Goal', 'Steam keeps the details of this one hidden.',
-            'Unlocked', 'https://example.test/color.png', 'Newer Unlock', 'Unlocked on 14 November 2023', 'Older Unlock', 'Unlocked on 13 September 2020',
+            'Still to unlock', $locked->iconUrl(false), 'Locked Goal', 'Steam keeps the details of this one hidden.',
+            'Unlocked', $newer->iconUrl(true), 'Newer Unlock', 'Unlocked on 14 November 2023', 'Older Unlock', 'Unlocked on 13 September 2020',
         ])
         ->assertDontSee('Other Game Goal');
 });

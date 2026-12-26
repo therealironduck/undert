@@ -127,7 +127,7 @@ test('a connected game shows the partner and disconnects after a confirmation', 
         ->call('open', $game->id)
         ->assertSee('Player <b>Two</b>')
         ->assertDontSee('Player <b>Two</b>', false)
-        ->assertSee('https://example.test/two.jpg')
+        ->assertSee($partner->avatarUrl())
         ->assertSee('Connected since 24 December 2026')
         ->assertSeeInOrder(['You', 'In focus', 'Not in focus', 'once you both have this game in focus'])
         ->assertSee('https://steamcommunity.example/two')
