@@ -1,6 +1,6 @@
 <x-base-layout title="Sign in · Undert">
     <main class="container-page flex flex-1 flex-col justify-between gap-16 py-8 lg:py-12" aria-labelledby="login-title">
-        <p class="font-display text-2xl tracking-display">Undert.</p>
+        <p class="flex items-center gap-2 font-display text-2xl tracking-display"><x-logo class="size-7" />Undert.</p>
 
         <div class="flex flex-col gap-8 lg:gap-10">
             <h1 id="login-title" class="max-w-[10ch] text-poster leading-none">Find your next win.</h1>

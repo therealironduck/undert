@@ -3,7 +3,7 @@
 <x-base-layout :title="$title.' · Undert'" livewire>
     <header class="border-b border-rule">
         <div class="container-page flex min-h-16 items-center gap-2 sm:gap-8">
-            <a href="{{ route('dashboard') }}" class="font-display text-xl sm:text-2xl tracking-display" aria-label="Undert Dashboard">Undert</a>
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-display text-xl sm:text-2xl tracking-display" aria-label="Undert Dashboard"><x-logo class="size-6 sm:size-7" /><span class="max-[23rem]:sr-only">Undert</span></a>
 
             <nav aria-label="Main navigation" class="flex items-center sm:gap-1">
                 @foreach (['dashboard' => ['Dashboard', request()->routeIs('dashboard')], 'library' => ['Library', request()->routeIs('library', 'game.show')]] as $routeName => [$label, $isCurrent])
