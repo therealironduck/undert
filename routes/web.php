@@ -19,6 +19,10 @@ Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::livewire('dashboard', 'pages::dashboard')->name('dashboard');
     Route::livewire('library', 'pages::library')->name('library');
     Route::livewire('library/{game}', 'pages::game')->name('game.show');
+    Route::livewire('games/isaac', 'pages::isaac')->name('games.isaac');
+
+    // Answers only in the local environment, because it writes to the repository.
+    Route::livewire('local/games/{game}/achievements', 'pages::curate-achievements')->name('local.achievements');
 });
 
 require __DIR__.'/settings.php';

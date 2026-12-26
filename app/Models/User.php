@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
+use App\Models\Concerns\HasAchievementGoals;
 use App\Models\Concerns\HasFocusSlots;
 use App\Models\Concerns\HasSteamImages;
 use App\Steam\Steam;
@@ -24,6 +25,8 @@ use Illuminate\Support\Facades\DB;
 #[Hidden(['remember_token'])]
 class User extends Authenticatable
 {
+    use HasAchievementGoals;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
@@ -125,6 +128,26 @@ class User extends Authenticatable
         $this->announceFocusChange($gameId);
     }
 
+    /** Queues a new achievement fetch for a game in focus or with its own page, unless it is already waiting for one. */
+    public function refetchAchievements(int $gameId): void
+    {
+        $game = $this->steamGames()
+            ->whereKey($gameId)
+            ->wherePivotNotNull('achievements_fetched_at')
+            ->first();
+
+        if ($game === null || ! $game->syncsAchievements()) {
+            return;
+        }
+
+        $this->steamGames()->updateExistingPivot($gameId, [
+            'achievements_fetched_at'   => null,
+            'achievements_fetch_failed' => false,
+        ]);
+
+        FetchUserSteamGameAchievements::dispatch($this->id, $gameId);
+    }
+
     /** A connected partner can only roll while the game is in focus for both players. */
     private function announceFocusChange(?int ...$gameIds): void
     {
@@ -165,10 +188,13 @@ class User extends Authenticatable
     /**
      * Asks a Steam friend to play an owned game together, or accepts the request that friend has already sent.
      * Returns false when one of them is connected by now, or when this player is still waiting for another answer.
+     * Games with their own page are played alone.
      */
     public function requestGameConnection(int $gameId, int $friendId): bool
     {
-        abort_unless($this->steamGames()->whereKey($gameId)->exists(), 404);
+        $game = $this->steamGames()->find($gameId);
+
+        abort_if($game === null || $game->dedicatedGame() !== null, 404);
         abort_unless($this->steamFriendsWithGame($gameId)?->contains($friendId) === true, 404);
 
         return DB::transaction(function () use ($gameId, $friendId): bool {

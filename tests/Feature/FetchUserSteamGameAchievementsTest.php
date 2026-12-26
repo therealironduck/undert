@@ -364,3 +364,24 @@ it('tells the connected partner too when achievements were fetched', function ()
         'private-App.Models.User.'.$partner->id,
     ]);
 });
+
+it('fetches the achievements of a game with its own page without focus', function (): void {
+    $user = User::factory()->create();
+    $game = ownIsaac($user, pivot: []);
+    Steam::shouldReceive('getPlayerAchievements')->once()->andReturn([new SteamPlayerAchievementDto('1', true, 1788704674)]);
+    Steam::shouldReceive('getGameAchievements')->once()->andReturn([new SteamAchievementDto('1', 'Magdalene', false, null, 'icon', 'gray')]);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->handle();
+
+    expect($user->steamGames()->sole()->pivot->achievements_fetched_at)->not->toBeNull();
+    expect($user->achievements()->sole()->pivot->achieved)->toBeTruthy();
+});
+
+it('gives up on a game with its own page without focus', function (): void {
+    $user = User::factory()->create();
+    $game = ownIsaac($user, pivot: []);
+
+    (new FetchUserSteamGameAchievements($user->id, $game->id))->failed();
+
+    expect($user->steamGames()->sole()->pivot->achievements_fetch_failed)->toBeTruthy();
+});

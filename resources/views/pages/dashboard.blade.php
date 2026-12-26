@@ -2,7 +2,6 @@
 
 use App\Enums\AchievementProgressStatus;
 use App\Enums\UserFetchStatus;
-use App\Jobs\FetchUserSteamGameAchievements;
 use App\Models\GameConnection;
 use App\Models\SteamGame;
 use App\Models\User;
@@ -169,34 +168,19 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     public function refetchAchievements(): void
     {
         foreach ($this->focusSlots as $focus) {
-            $this->refetch(auth()->user(), $focus['game']->id);
+            auth()->user()->refetchAchievements($focus['game']->id);
 
-            if ($focus['partner'] !== null) {
-                $this->refetch($focus['partner'], $focus['game']->id);
-            }
+            $focus['partner']?->refetchAchievements($focus['game']->id);
         }
 
         unset($this->focusSlots, $this->isWaitingForSteam, $this->hasOutdatedProgress);
     }
 
-    private function refetch(User $player, int $gameId): void
+    public function removeFromFocus(int $gameId): void
     {
-        $isRefetchable = $player->steamGames()
-            ->whereKey($gameId)
-            ->wherePivotNotNull('focused_at')
-            ->wherePivotNotNull('achievements_fetched_at')
-            ->exists();
+        auth()->user()->unfocusGame($gameId);
 
-        if (! $isRefetchable) {
-            return;
-        }
-
-        $player->steamGames()->updateExistingPivot($gameId, [
-            'achievements_fetched_at' => null,
-            'achievements_fetch_failed' => false,
-        ]);
-
-        FetchUserSteamGameAchievements::dispatch($player->id, $gameId);
+        unset($this->focusSlots, $this->isWaitingForSteam, $this->hasOutdatedProgress);
     }
 
     public function rollAchievement(int $gameId, ?int $seenAchievementId = null): void
@@ -251,6 +235,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     <section class="flex flex-col gap-4" aria-label="Focused games">
         @for ($slot = 0; $slot < User::MAX_FOCUSED_GAMES; $slot++)
             @php($focus = $this->focusSlots[$slot] ?? null)
+            @php($dedicatedGame = $focus === null ? null : $focus['game']->dedicatedGame())
 
             @if ($focus === null)
                 <div wire:key="focus-slot-{{ $slot }}" class="flex min-h-40 flex-col items-start justify-center gap-4 rounded-card border border-rule p-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
@@ -265,33 +250,43 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                     </a>
                     <div class="mx-5 mt-2 flex items-start justify-between gap-3 peer-hover:[&_a]:underline lg:mt-3 lg:mr-0 lg:ml-8 lg:w-[calc(49%-2rem)]">
                         <h2 class="py-2 font-body text-lg font-semibold tracking-normal text-ink-2"><a href="{{ route('game.show', $focus['game']) }}" class="hover:underline">{{ $focus['game']->name }}</a></h2>
-                        <div class="-mr-2.5 flex shrink-0 pointer-coarse:-mr-3">
-                            @if ($focus['hasOpenRequest'])
-                                <x-connection-button :game="$focus['game']" label="View request" class="btn-text mx-0" />
-                            @else
-                                <x-connection-button :game="$focus['game']" :partner="$focus['partner']" icon-only />
-                            @endif
-                            @unless ($focus['isCompleted'])
-                                <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker({{ $focus['game']->id }})" aria-haspopup="dialog" aria-label="Swap {{ $focus['game']->name }}" title="Swap game" class="btn btn-text btn-icon"><x-swap class="size-5" /></button>
-                            @endunless
-                        </div>
+                        @if ($dedicatedGame === null)
+                            <div class="-mr-2.5 flex shrink-0 pointer-coarse:-mr-3">
+                                @if ($focus['hasOpenRequest'])
+                                    <x-connection-button :game="$focus['game']" label="View request" class="btn-text mx-0" />
+                                @else
+                                    <x-connection-button :game="$focus['game']" :partner="$focus['partner']" icon-only />
+                                @endif
+                                @unless ($focus['isCompleted'])
+                                    <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker({{ $focus['game']->id }})" aria-haspopup="dialog" aria-label="Swap {{ $focus['game']->name }}" title="Swap game" class="btn btn-text btn-icon"><x-swap class="size-5" /></button>
+                                @endunless
+                            </div>
+                        @endif
                     </div>
 
                     <div class="flex flex-1 flex-col justify-between gap-5 px-5 pt-2 pb-5 lg:gap-4 lg:pt-1 lg:w-[49%] lg:pr-0 lg:pb-5 lg:pl-8">
-                        <div>
-                            <x-focus-goal :focus="$focus" show-latest-unlocks />
-                        </div>
-
-                        <div class="flex flex-wrap items-end gap-x-8 gap-y-4">
-                            <x-focus-progress :focus="$focus" />
-
-                            <div class="flex min-w-0 flex-wrap items-center gap-2">
-                                <x-reroll-button :focus="$focus" />
-                                @if ($focus['isCompleted'])
-                                    <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker({{ $focus['game']->id }})" aria-haspopup="dialog" aria-label="Swap {{ $focus['game']->name }}" class="btn btn-primary">Swap</button>
-                                @endif
+                        @if ($dedicatedGame !== null)
+                            <x-dedicated-game-notice :game="$focus['game']" />
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="{{ route($dedicatedGame->routeName()) }}" class="btn btn-primary">Open {{ $dedicatedGame->label() }} page</a>
+                                <x-focus-button :game="$focus['game']" :is-full="false" />
                             </div>
-                        </div>
+                        @else
+                            <div>
+                                <x-focus-goal :focus="$focus" show-latest-unlocks />
+                            </div>
+
+                            <div class="flex flex-wrap items-end gap-x-8 gap-y-4">
+                                <x-focus-progress :focus="$focus" />
+
+                                <div class="flex min-w-0 flex-wrap items-center gap-2">
+                                    <x-reroll-button :focus="$focus" />
+                                    @if ($focus['isCompleted'])
+                                        <button type="button" x-on:click="$refs.gamePicker.showModal()" wire:click="openGamePicker({{ $focus['game']->id }})" aria-haspopup="dialog" aria-label="Swap {{ $focus['game']->name }}" class="btn btn-primary">Swap</button>
+                                    @endif
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </article>
             @endif

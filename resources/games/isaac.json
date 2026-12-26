@@ -1,0 +1,6516 @@
+[
+    {
+        "name": "1",
+        "display_name": "Magdalene",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": 6,
+        "requires": [],
+        "hint": "Have 7 or more Red Heart Containers at one time",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Magdalene"
+    },
+    {
+        "name": "2",
+        "display_name": "Cain",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": 6,
+        "requires": [],
+        "hint": "Hold 55 Coins at one time",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cain"
+    },
+    {
+        "name": "3",
+        "display_name": "Judas",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": 6,
+        "requires": [
+            "34"
+        ],
+        "hint": "Defeat Satan",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Judas"
+    },
+    {
+        "name": "4",
+        "display_name": "The Womb",
+        "description": "Chapter 4 - The Womb unlocked.",
+        "hidden": false,
+        "weight": 6,
+        "requires": [],
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Womb"
+    },
+    {
+        "name": "5",
+        "display_name": "The Harbingers",
+        "description": "The horsemen are loose.",
+        "hidden": false,
+        "weight": 1,
+        "requires": [],
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Harbingers"
+    },
+    {
+        "name": "6",
+        "display_name": "A Cube of Meat",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [],
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cube_of_Meat"
+    },
+    {
+        "name": "7",
+        "display_name": "The Book of Revelations",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [
+            "5"
+        ],
+        "hint": "Defeat a Harbinger",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Book_of_Revelations"
+    },
+    {
+        "name": "8",
+        "display_name": "A Noose",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "150"
+        ],
+        "hint": "Defeat Mom's Heart 3 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Transcendence"
+    },
+    {
+        "name": "9",
+        "display_name": "The Nail",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "79"
+        ],
+        "hint": "Complete the Boss Rush as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Nail"
+    },
+    {
+        "name": "10",
+        "display_name": "A Quarter",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [
+            "141"
+        ],
+        "hint": "Defeat Mom's Heart 8 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/A_Quarter"
+    },
+    {
+        "name": "11",
+        "display_name": "A Fetus in a Jar",
+        "description": null,
+        "hidden": true,
+        "weight": 5,
+        "requires": [
+            "10"
+        ],
+        "hint": "Defeat Mom's Heart 9 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Dr._Fetus"
+    },
+    {
+        "name": "12",
+        "display_name": "A Small Rock",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [
+            "28"
+        ],
+        "hint": "Destroy 100 Tinted Rocks",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Small_Rock"
+    },
+    {
+        "name": "13",
+        "display_name": "Monstro's Tooth",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [],
+        "hint": "Beat Chapter 1",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Monstro%27s_Tooth"
+    },
+    {
+        "name": "14",
+        "display_name": "Lil' Chubby",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "13"
+        ],
+        "hint": "Beat Chapter 2",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Chubby"
+    },
+    {
+        "name": "15",
+        "display_name": "Loki's Horns",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "4"
+        ],
+        "hint": "Defeat Lokii",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Loki%27s_Horns"
+    },
+    {
+        "name": "16",
+        "display_name": "Something From The Future",
+        "description": "New boss in the basement!",
+        "hidden": false,
+        "weight": 1,
+        "requires": [],
+        "hint": "Beat Basement 40 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Steven"
+    },
+    {
+        "name": "17",
+        "display_name": "Something Cute",
+        "description": "New boss in the caves!",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "14"
+        ],
+        "hint": "Beat Chapter 2 30 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/C.H.A.D."
+    },
+    {
+        "name": "18",
+        "display_name": "Something Sticky",
+        "description": "New boss in the depths!",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "14"
+        ],
+        "hint": "Beat Chapter 3 20 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Gish"
+    },
+    {
+        "name": "19",
+        "display_name": "A Bandage",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "6"
+        ],
+        "hint": "Make a Super Bandage Girl by picking up 4 copies of Ball of Bandages in one run; see Unlocking Super Meat Boy & Super Bandage Girl",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Super_Bandage"
+    },
+    {
+        "name": "20",
+        "display_name": "A Cross",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [
+            "1",
+            "34"
+        ],
+        "hint": "Defeat Isaac as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Relic"
+    },
+    {
+        "name": "21",
+        "display_name": "A Bag of Pennies",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "2",
+            "34"
+        ],
+        "hint": "Defeat Isaac as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Sack_of_Pennies"
+    },
+    {
+        "name": "22",
+        "display_name": "The Book of Sin",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [],
+        "hint": "Defeat all 7 Deadly Sins",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Book_of_Sin"
+    },
+    {
+        "name": "23",
+        "display_name": "Little Gish",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "18"
+        ],
+        "hint": "Defeat Gish",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Gish"
+    },
+    {
+        "name": "24",
+        "display_name": "Little Steven",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "16"
+        ],
+        "hint": "Defeat Steven",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Steven"
+    },
+    {
+        "name": "25",
+        "display_name": "Little C.H.A.D.",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "17"
+        ],
+        "hint": "Defeat C.H.A.D.",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_C.H.A.D."
+    },
+    {
+        "name": "26",
+        "display_name": "A Gamekid",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [],
+        "hint": "Visit 10 Arcades",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Gamekid"
+    },
+    {
+        "name": "27",
+        "display_name": "A Halo",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [],
+        "hint": "Defeat Mom, Mom's Heart, or It Lives! using The Bible",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Halo"
+    },
+    {
+        "name": "28",
+        "display_name": "Mr. Mega",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [],
+        "hint": "Destroy 10 Tinted Rocks",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mr._Mega"
+    },
+    {
+        "name": "29",
+        "display_name": "The D6",
+        "description": "Isaac now holds the D6!",
+        "hidden": false,
+        "weight": 6,
+        "requires": [
+            "34",
+            "32"
+        ],
+        "hint": "Defeat Isaac as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_D6"
+    },
+    {
+        "name": "30",
+        "display_name": "The Scissors",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [],
+        "hint": "Die 100 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Scissors"
+    },
+    {
+        "name": "31",
+        "display_name": "The Parasite",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [],
+        "hint": "Pick up any 2 of the following items in a single run: Bob's Rotten Head, Dead Cat, Cricket's Head, and Tammy's Head. Any 2 items that have the 'dead' item tag)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Parasite"
+    },
+    {
+        "name": "32",
+        "display_name": "???",
+        "description": null,
+        "hidden": true,
+        "weight": 6,
+        "requires": [
+            "162"
+        ],
+        "hint": "Defeat Mom's Heart 10 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/%3F%3F%3F_(Character)"
+    },
+    {
+        "name": "33",
+        "display_name": "Everything is Terrible!!!",
+        "description": "The game just got harder!",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "139"
+        ],
+        "hint": "Defeat Mom's Heart 5 times",
+        "wiki_url": null
+    },
+    {
+        "name": "34",
+        "display_name": "It Lives!",
+        "description": "Your future's past waits.",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "32"
+        ],
+        "hint": "Defeat Mom's Heart 11 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/It_Lives"
+    },
+    {
+        "name": "35",
+        "display_name": "Mom's Contact",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [
+            "43"
+        ],
+        "hint": "Obtain three Yes Mother? items in one run",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mom%27s_Contacts"
+    },
+    {
+        "name": "36",
+        "display_name": "The Necronomicon",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [],
+        "hint": "Use XIII - Death 4 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Necronomicon"
+    },
+    {
+        "name": "37",
+        "display_name": "Basement Boy",
+        "description": "Beat basement without taking damage.",
+        "hidden": false,
+        "weight": 1,
+        "requires": [],
+        "hint": "Beat Chapter 1 without taking damage",
+        "wiki_url": null
+    },
+    {
+        "name": "38",
+        "display_name": "Spelunker Boy",
+        "description": "Beat caves without taking damage.",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "37"
+        ],
+        "hint": "Beat Chapter 2 without taking damage",
+        "wiki_url": null
+    },
+    {
+        "name": "39",
+        "display_name": "Dark Boy",
+        "description": "Beat depths without taking damage.",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "38"
+        ],
+        "hint": "Beat Chapter 3 without taking damage",
+        "wiki_url": null
+    },
+    {
+        "name": "40",
+        "display_name": "Mama's Boy",
+        "description": "Beat womb without taking damage.",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "39"
+        ],
+        "hint": "Beat Chapter 4 without taking damage",
+        "wiki_url": null
+    },
+    {
+        "name": "41",
+        "display_name": "Golden God!",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [
+            "57",
+            "78"
+        ],
+        "hint": "Defeat ??? and The Lamb",
+        "wiki_url": null
+    },
+    {
+        "name": "42",
+        "display_name": "Eve",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": 6,
+        "requires": [],
+        "hint": "Don't pick up any Hearts for 2 floors in a row",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Eve"
+    },
+    {
+        "name": "43",
+        "display_name": "Mom's Knife",
+        "description": null,
+        "hidden": true,
+        "weight": 5,
+        "requires": [
+            "34"
+        ],
+        "hint": "Defeat Satan as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mom%27s_Knife"
+    },
+    {
+        "name": "44",
+        "display_name": "The Razor",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [
+            "34",
+            "42"
+        ],
+        "hint": "Defeat Satan as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Razor_Blade"
+    },
+    {
+        "name": "45",
+        "display_name": "Guardian Angel",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "34",
+            "1"
+        ],
+        "hint": "Defeat Satan as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Guardian_Angel"
+    },
+    {
+        "name": "46",
+        "display_name": "A Bag of Bombs",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "34",
+            "2"
+        ],
+        "hint": "Defeat Satan as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bomb_Bag"
+    },
+    {
+        "name": "47",
+        "display_name": "Demon Baby",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "79",
+            "78"
+        ],
+        "hint": "Defeat The Lamb as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Demon_Baby"
+    },
+    {
+        "name": "48",
+        "display_name": "Forget Me Now",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [
+            "34",
+            "32"
+        ],
+        "hint": "Defeat Satan as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Forget_Me_Now"
+    },
+    {
+        "name": "49",
+        "display_name": "The D20",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "57"
+        ],
+        "hint": "Defeat ??? as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/D20"
+    },
+    {
+        "name": "50",
+        "display_name": "Celtic Cross",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [
+            "1",
+            "57"
+        ],
+        "hint": "Defeat ??? as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Celtic_Cross"
+    },
+    {
+        "name": "51",
+        "display_name": "Abel",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [
+            "78",
+            "2"
+        ],
+        "hint": "Defeat The Lamb as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Abel"
+    },
+    {
+        "name": "52",
+        "display_name": "Curved Horn",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "78",
+            "3"
+        ],
+        "hint": "Defeat The Lamb as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Curved_Horn"
+    },
+    {
+        "name": "53",
+        "display_name": "Sacrificial Dagger",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "57",
+            "42"
+        ],
+        "hint": "Defeat ??? as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Sacrificial_Dagger"
+    },
+    {
+        "name": "54",
+        "display_name": "Bloody Lust",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "34",
+            "67"
+        ],
+        "hint": "Defeat Isaac as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bloody_Lust"
+    },
+    {
+        "name": "55",
+        "display_name": "Blood Penny",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [
+            "67",
+            "57"
+        ],
+        "hint": "Defeat ??? as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bloody_Penny"
+    },
+    {
+        "name": "56",
+        "display_name": "Blood Rights",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [
+            "67",
+            "34"
+        ],
+        "hint": "Defeat Satan as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blood_Rights"
+    },
+    {
+        "name": "57",
+        "display_name": "The Polaroid",
+        "description": null,
+        "hidden": true,
+        "weight": 6,
+        "requires": [
+            "34"
+        ],
+        "hint": "Defeat Isaac 5 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Polaroid"
+    },
+    {
+        "name": "58",
+        "display_name": "Dad's Key",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [],
+        "hint": "Pick up both Key Pieces from the Angels in one run",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Dad%27s_Key"
+    },
+    {
+        "name": "59",
+        "display_name": "Blue Candle",
+        "description": null,
+        "hidden": true,
+        "weight": 3,
+        "requires": [
+            "154"
+        ],
+        "hint": "Donate 900 coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Candle"
+    },
+    {
+        "name": "60",
+        "display_name": "Burnt Penny",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [],
+        "hint": "Complete Beans! (challenge #13)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Burnt_Penny"
+    },
+    {
+        "name": "61",
+        "display_name": "Lucky Toe",
+        "description": null,
+        "hidden": true,
+        "weight": 1,
+        "requires": [],
+        "hint": "Blow up 20 Shopkeepers",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lucky_Toe"
+    },
+    {
+        "name": "62",
+        "display_name": "Epic Fetus",
+        "description": null,
+        "hidden": true,
+        "weight": 5,
+        "requires": [
+            "165"
+        ],
+        "hint": "Complete The Family Man (challenge #19)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Epic_Fetus"
+    },
+    {
+        "name": "63",
+        "display_name": "SMB Super Fan",
+        "description": null,
+        "hidden": true,
+        "weight": 4,
+        "requires": [],
+        "hint": "Complete It's in the Cards (challenge #14)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/SMB_Super_Fan"
+    },
+    {
+        "name": "64",
+        "display_name": "Counterfeit Coin",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [],
+        "hint": "Play either Shell Game or Hell Game 100 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Counterfeit_Penny"
+    },
+    {
+        "name": "65",
+        "display_name": "Guppy's Hairball",
+        "description": null,
+        "hidden": true,
+        "weight": 2,
+        "requires": [],
+        "hint": "Become Guppy",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Guppy%27s_Hairball"
+    },
+    {
+        "name": "66",
+        "display_name": "A Forgotten Horseman",
+        "description": "Unlocked a new boss!",
+        "hidden": false,
+        "weight": 1,
+        "requires": [],
+        "hint": "Take 10 Angel Room items",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Conquest"
+    },
+    {
+        "name": "67",
+        "display_name": "Samson",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": 6,
+        "requires": [],
+        "hint": "Complete 2 floors in a row without taking damage",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Samson"
+    },
+    {
+        "name": "68",
+        "display_name": "Something Icky",
+        "description": "New boss in the womb!",
+        "hidden": false,
+        "weight": 1,
+        "requires": [
+            "281"
+        ],
+        "hint": "Defeat Isaac 10 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Triachnid"
+    },
+    {
+        "name": "69",
+        "display_name": "!Platinum God!",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "70",
+        "display_name": "Isaac's Head",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "71",
+        "display_name": "Maggy's Faith",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "72",
+        "display_name": "Judas' Tongue",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "73",
+        "display_name": "???'s Soul",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "74",
+        "display_name": "Samson's Lock",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "75",
+        "display_name": "Cain's Eye",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "76",
+        "display_name": "Eve's Bird Foot",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "77",
+        "display_name": "The Left Hand",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "78",
+        "display_name": "The Negative",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "79",
+        "display_name": "Azazel",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "80",
+        "display_name": "Lazarus",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "81",
+        "display_name": "Eden",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "82",
+        "display_name": "The Lost",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "83",
+        "display_name": "Dead Boy",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "84",
+        "display_name": "The Real Platinum God",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "85",
+        "display_name": "Lucky Rock",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "86",
+        "display_name": "The Cellar",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "87",
+        "display_name": "The Catacombs",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "88",
+        "display_name": "The Necropolis",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "89",
+        "display_name": "Rune of Hagalaz",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "90",
+        "display_name": "Rune of Jera",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "91",
+        "display_name": "Rune of Ehwaz",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "92",
+        "display_name": "Rune of Dagaz",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "93",
+        "display_name": "Rune of Ansuz",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "94",
+        "display_name": "Rune of Perthro",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "95",
+        "display_name": "Rune of Berkano",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "96",
+        "display_name": "Rune of Algiz",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "97",
+        "display_name": "Chaos Card",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "98",
+        "display_name": "Credit Card",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "99",
+        "display_name": "Rules Card",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "100",
+        "display_name": "Card Against Humanity",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "101",
+        "display_name": "Swallowed Penny",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "102",
+        "display_name": "Robo-Baby 2.0",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "103",
+        "display_name": "Death's Touch",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "104",
+        "display_name": "Technology .5",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "105",
+        "display_name": "Missing No.",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "106",
+        "display_name": "Isaac's Tears",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "107",
+        "display_name": "Guillotine",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "108",
+        "display_name": "Judas' Shadow",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "109",
+        "display_name": "Maggy's Bow",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "110",
+        "display_name": "Cain's Other Eye",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "111",
+        "display_name": "Black Lipstick",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "112",
+        "display_name": "Eve's Mascara",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "113",
+        "display_name": "Fate",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "114",
+        "display_name": "???'s Only Friend",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "115",
+        "display_name": "Samson's Chains",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "116",
+        "display_name": "Lazarus' Rags",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "117",
+        "display_name": "Broken Ankh",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "118",
+        "display_name": "Store Credit",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "119",
+        "display_name": "Pandora's Box",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "120",
+        "display_name": "Suicide King",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "121",
+        "display_name": "Blank Card",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "122",
+        "display_name": "Book of Secrets",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "123",
+        "display_name": "Mysterious Paper",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "124",
+        "display_name": "Mystery Sack",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "125",
+        "display_name": "Undefined",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "126",
+        "display_name": "Satanic Bible",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "127",
+        "display_name": "Daemon's Tail",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "128",
+        "display_name": "Abaddon",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "129",
+        "display_name": "Isaac's Heart",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "130",
+        "display_name": "The Mind",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "131",
+        "display_name": "The Body",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "132",
+        "display_name": "The Soul",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "134",
+        "display_name": "Blue Map",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "135",
+        "display_name": "There's Options",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "136",
+        "display_name": "Black Candle",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "138",
+        "display_name": "Stop Watch",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "139",
+        "display_name": "Wire Coat Hanger",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "140",
+        "display_name": "Ipecac",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "141",
+        "display_name": "Experimental Treatment",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "142",
+        "display_name": "Krampus",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "143",
+        "display_name": "Head of Krampus",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "144",
+        "display_name": "Super Meat Boy",
+        "description": "Built him out of meat cubes.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "145",
+        "display_name": "Butter Bean",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "146",
+        "display_name": "Little Baggy",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "147",
+        "display_name": "Blood Bag",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "148",
+        "display_name": "The D4",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "149",
+        "display_name": "Missing Poster",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "150",
+        "display_name": "Rubber Cement",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "151",
+        "display_name": "Store Upgrade lv.1",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "152",
+        "display_name": "Store Upgrade lv.2",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "153",
+        "display_name": "Store Upgrade lv.3",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "154",
+        "display_name": "Store Upgrade lv.4",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "155",
+        "display_name": "Angels",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "156",
+        "display_name": "Godhead",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "157",
+        "display_name": "Darkness Falls",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "158",
+        "display_name": "The Tank",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "159",
+        "display_name": "Solar System",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "160",
+        "display_name": "Suicide King",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "161",
+        "display_name": "Cat Got Your Tongue",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "162",
+        "display_name": "Demo Man",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "163",
+        "display_name": "Cursed!",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "164",
+        "display_name": "Glass Cannon",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "165",
+        "display_name": "The Family Man",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "166",
+        "display_name": "Purist",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "133",
+        "display_name": "The D100",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "137",
+        "display_name": "Red Candle",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "167",
+        "display_name": "Lost Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "168",
+        "display_name": "Cute Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "169",
+        "display_name": "Crow Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "170",
+        "display_name": "Shadow Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "171",
+        "display_name": "Glass Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "172",
+        "display_name": "Wrapped Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "173",
+        "display_name": "Begotten Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "174",
+        "display_name": "Dead Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "175",
+        "display_name": "-0- Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "176",
+        "display_name": "Glitch Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "177",
+        "display_name": "Fighting Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "178",
+        "display_name": "Lord of the Flies",
+        "description": "You became Lord of the Flies.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "179",
+        "display_name": "Fart Baby",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "180",
+        "display_name": "Purity",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "181",
+        "display_name": "D12",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "182",
+        "display_name": "Betrayal",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "183",
+        "display_name": "Fate's Reward",
+        "description": "Unlocked a new item",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "184",
+        "display_name": "Athame",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "185",
+        "display_name": "Blind Rage",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "186",
+        "display_name": "Maw of the Void",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "187",
+        "display_name": "Empty Vessel",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "188",
+        "display_name": "Eden's Blessing",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "189",
+        "display_name": "Sworn Protector",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "190",
+        "display_name": "Incubus",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "192",
+        "display_name": "Lil' Chest",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "193",
+        "display_name": "Censer",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "194",
+        "display_name": "Evil Eye",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "195",
+        "display_name": "My Shadow",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "196",
+        "display_name": "Cracked Dice",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "197",
+        "display_name": "Black Feather",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "198",
+        "display_name": "Lusty Blood",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "199",
+        "display_name": "Lilith",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "200",
+        "display_name": "Key Bum",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "201",
+        "display_name": "GB Bug",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "202",
+        "display_name": "Zodiac",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "203",
+        "display_name": "Box of Friends",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "218",
+        "display_name": "Rune Bag",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "219",
+        "display_name": "Cambion Conception",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "220",
+        "display_name": "Serpent's Kiss",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "221",
+        "display_name": "Succubus",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "222",
+        "display_name": "Immaculate Conception",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "224",
+        "display_name": "Gold Heart",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "225",
+        "display_name": "Get out of Jail Free Card",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "226",
+        "display_name": "Gold Bomb",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "227",
+        "display_name": "2 new pills",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "228",
+        "display_name": "2 new pills",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "229",
+        "display_name": "Poker Chip",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "230",
+        "display_name": "Stud Finder",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "231",
+        "display_name": "D8",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "232",
+        "display_name": "Kidney Stone",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "233",
+        "display_name": "Blank Rune",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "234",
+        "display_name": "Blue Womb",
+        "description": "Unlocked a hidden chapter.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "242",
+        "display_name": "Lucky Pennies",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "244",
+        "display_name": "Wooden Nickel",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "245",
+        "display_name": "Cain holds Paperclip",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "265",
+        "display_name": "XXXXXXXXL",
+        "description": "Unlocked Challenge #21.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "266",
+        "display_name": "SPEED!",
+        "description": "Unlocked Challenge #22.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "267",
+        "display_name": "Blue Bomber",
+        "description": "Unlocked Challenge #23.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "268",
+        "display_name": "PAY TO PLAY",
+        "description": "Unlocked Challenge #24.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "269",
+        "display_name": "Have a heart",
+        "description": "Unlocked Challenge #25.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "270",
+        "display_name": "I RULE!",
+        "description": "Unlocked Challenge #26.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "271",
+        "display_name": "BRAINS!",
+        "description": "Unlocked Challenge #27.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "272",
+        "display_name": "PRIDE DAY!",
+        "description": "Unlocked Challenge #28.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "273",
+        "display_name": "Onan's Streak",
+        "description": "Unlocked Challenge #29.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "274",
+        "display_name": "The Guardian",
+        "description": "Unlocked Challenge #30.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "205",
+        "display_name": "Cry Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "206",
+        "display_name": "Red Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "207",
+        "display_name": "Green Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "208",
+        "display_name": "Brown Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "209",
+        "display_name": "Blue Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "210",
+        "display_name": "Lil' Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "211",
+        "display_name": "Rage Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "212",
+        "display_name": "Black Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "213",
+        "display_name": "Long Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "214",
+        "display_name": "Yellow Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "215",
+        "display_name": "White Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "216",
+        "display_name": "Big Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "223",
+        "display_name": "Goat Head Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "252",
+        "display_name": "Hive Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "253",
+        "display_name": "Buddy Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "254",
+        "display_name": "Colorful Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "255",
+        "display_name": "Whore Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "256",
+        "display_name": "Cracked Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "257",
+        "display_name": "Dripping Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "258",
+        "display_name": "Blinding Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "259",
+        "display_name": "Sucky Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "260",
+        "display_name": "Dark Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "261",
+        "display_name": "Picky Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "262",
+        "display_name": "Revenge Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "263",
+        "display_name": "Belial Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "243",
+        "display_name": "Special Hanging Shopkeepers",
+        "description": "Unlocked a secret.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "275",
+        "display_name": "Generosity",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "246",
+        "display_name": "Everything is Terrible 2!!!",
+        "description": "Greed just got harder!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "247",
+        "display_name": "Special Shopkeepers",
+        "description": "Unlocked a secret.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "248",
+        "display_name": "Eve now holds Razor Blade",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "249",
+        "display_name": "Store Key",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "250",
+        "display_name": "Lost holds Holy Mantle",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "276",
+        "display_name": "Mega",
+        "description": "Unlocked...",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "191",
+        "display_name": "Keeper now holds... A Penny!",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "204",
+        "display_name": "Rib of Greed",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "217",
+        "display_name": "Noose Baby",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "235",
+        "display_name": "1001%",
+        "description": "Nerd x 1000000",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "236",
+        "display_name": "Keeper holds Wooden Nickel",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "237",
+        "display_name": "Keeper holds Store Key",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "238",
+        "display_name": "Deep Pockets",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "239",
+        "display_name": "Karma",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "240",
+        "display_name": "Sticky Nickels",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "241",
+        "display_name": "Super Greed Baby",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "251",
+        "display_name": "Keeper",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "264",
+        "display_name": "Sale Baby",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "277",
+        "display_name": "Backasswards",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "278",
+        "display_name": "Aprils fool",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "279",
+        "display_name": "Pokey Mans",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "280",
+        "display_name": "Ultra Hard",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "281",
+        "display_name": "PONG",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "282",
+        "display_name": "D Infinity",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "283",
+        "display_name": "Eucharist",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "284",
+        "display_name": "Silver Dollar",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "285",
+        "display_name": "Shade",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "286",
+        "display_name": "King Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "287",
+        "display_name": "Bloody Crown",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "288",
+        "display_name": "Dull Razor",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "289",
+        "display_name": "Eden's Soul",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "290",
+        "display_name": "Dark Prince's Crown",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "291",
+        "display_name": "Compound Fracture",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "292",
+        "display_name": "Euthanasia",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "293",
+        "display_name": "Holy Card",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "294",
+        "display_name": "Crooked Penny",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "295",
+        "display_name": "Void",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "296",
+        "display_name": "D1",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "297",
+        "display_name": "Glyph of Balance",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "298",
+        "display_name": "Sack of Sacks",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "299",
+        "display_name": "Eye of Belial",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "300",
+        "display_name": "Meconium",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "301",
+        "display_name": "Stem Cell",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "302",
+        "display_name": "Crow Heart",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "303",
+        "display_name": "Metronome",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "304",
+        "display_name": "Bat Wing",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "305",
+        "display_name": "Plan C",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "306",
+        "display_name": "Duality",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "307",
+        "display_name": "Dad's Lost Coin",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "308",
+        "display_name": "Eye of Greed",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "309",
+        "display_name": "Black Rune",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "310",
+        "display_name": "Locust of Wrath",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "311",
+        "display_name": "Locust of Pestilence",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "312",
+        "display_name": "Locust of Famine",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "313",
+        "display_name": "Locust of Death",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "314",
+        "display_name": "Locust of Conquest",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "315",
+        "display_name": "Hushy",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "316",
+        "display_name": "Brown Nugget",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "317",
+        "display_name": "Mort Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "318",
+        "display_name": "Smelter",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "319",
+        "display_name": "Apollyon Baby",
+        "description": "Unlocked a new co-player baby.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "320",
+        "display_name": "New Area",
+        "description": "Unlocked a new area.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "321",
+        "display_name": "Once More with Feeling!",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "322",
+        "display_name": "Hat trick!",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "323",
+        "display_name": "5 Nights at Mom's",
+        "description": "Unlocked super special rocks.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "324",
+        "display_name": "Sin collector",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "325",
+        "display_name": "Dedication",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "326",
+        "display_name": "ZIP!",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "327",
+        "display_name": "It's the Key",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "328",
+        "display_name": "Mr. Resetter!",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "329",
+        "display_name": "Living on the edge",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "330",
+        "display_name": "U Broke It!",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "331",
+        "display_name": "Laz Bleeds More!",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "332",
+        "display_name": "Maggy Now Holds a Pill!",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "333",
+        "display_name": "Charged Key",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "334",
+        "display_name": "Samson Feels Healthy!",
+        "description": "Unlocked a new starting item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "335",
+        "display_name": "Greed's Gullet",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "336",
+        "display_name": "The Marathon",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "337",
+        "display_name": "RERUN",
+        "description": "Unlocked the power of RERUN.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "338",
+        "display_name": "Delirious",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "339",
+        "display_name": "1000000%",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "340",
+        "display_name": "Apollyon",
+        "description": "Unlocked a new character.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "341",
+        "display_name": "Greedier!",
+        "description": "New mode unlocked!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "342",
+        "display_name": "Burning Basement",
+        "description": "Alt stage to the basement.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "343",
+        "display_name": "Flooded Caves",
+        "description": "Alt stage to the caves.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "344",
+        "display_name": "Dank Depths",
+        "description": "Alt stage to the depths.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "345",
+        "display_name": "Scarred Womb",
+        "description": "Alt stage to the womb.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "346",
+        "display_name": "Something wicked this way comes!",
+        "description": "Unlocked new bosses!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "347",
+        "display_name": "Something wicked this way comes+!",
+        "description": "Unlocked even more bosses!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "348",
+        "display_name": "The gate is open!",
+        "description": "Unlocked new enemies!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "349",
+        "display_name": "Black Hole",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "350",
+        "display_name": "Mystery Gift",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "351",
+        "display_name": "Sprinkler",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "352",
+        "display_name": "Angry Fly",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "353",
+        "display_name": "Bozo",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "354",
+        "display_name": "Broken Modem",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "355",
+        "display_name": "Buddy in a Box",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "356",
+        "display_name": "Fast Bombs",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "357",
+        "display_name": "Lil Delirium",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "358",
+        "display_name": "Hairpin",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "359",
+        "display_name": "Wooden Cross",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "360",
+        "display_name": "Butter",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "361",
+        "display_name": "Huge Growth",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "362",
+        "display_name": "Ancient Recall",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "363",
+        "display_name": "Era Walk",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "364",
+        "display_name": "Coupon",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "365",
+        "display_name": "Telekinesis",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "366",
+        "display_name": "Moving Box",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "367",
+        "display_name": "Jumper Cables",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "368",
+        "display_name": "Leprosy",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "369",
+        "display_name": "Technology Zero",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "370",
+        "display_name": "Filigree Feather",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "371",
+        "display_name": "Mr. Me",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "372",
+        "display_name": "7 Seals",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "373",
+        "display_name": "Angelic Prism",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "374",
+        "display_name": "Pop!",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "375",
+        "display_name": "Door Stop",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "376",
+        "display_name": "Death's List",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "377",
+        "display_name": "Haemolacria",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "378",
+        "display_name": "Lachryphagy",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "379",
+        "display_name": "Schoolbag",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "380",
+        "display_name": "Trisagion",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "381",
+        "display_name": "Extension Cord",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "383",
+        "display_name": "Sacrificial Altar",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "384",
+        "display_name": "Lil Spewer",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "385",
+        "display_name": "Blanket",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "386",
+        "display_name": "Marbles",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "388",
+        "display_name": "Rotten Penny",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "389",
+        "display_name": "Baby-Bender",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "390",
+        "display_name": "The Forgotten",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "391",
+        "display_name": "Bone Heart",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "392",
+        "display_name": "Marrow",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "393",
+        "display_name": "Slipped Rib",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "394",
+        "display_name": "Pointy Rib",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "395",
+        "display_name": "Jaw Bone",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "396",
+        "display_name": "Brittle Bones",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "397",
+        "display_name": "Divorce Papers",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "398",
+        "display_name": "Hallowed Ground",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "399",
+        "display_name": "Finger Bone",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "400",
+        "display_name": "Dad's Ring",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "401",
+        "display_name": "Book of the Dead",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "402",
+        "display_name": "Bone Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "403",
+        "display_name": "Bound Baby",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "382",
+        "display_name": "Flat Stone",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "387",
+        "display_name": "Mystery Egg",
+        "description": "Unlocked a new item.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "404",
+        "display_name": "Bethany",
+        "description": "Beat Hard mode as Lazarus without losing a life",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "405",
+        "display_name": "Jacob and Esau",
+        "description": "You are just like your father...",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "406",
+        "display_name": "The Planetarium",
+        "description": "Kids shouldn't believe in fortunes...",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "407",
+        "display_name": "A Secret Exit",
+        "description": "Complete ??? 3 times.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "408",
+        "display_name": "Forgotten Lullaby",
+        "description": "Get that song out of her head.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "409",
+        "display_name": "Fruity Plum",
+        "description": "Defeat Baby Plum 10 times.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "410",
+        "display_name": "Plum Flute",
+        "description": "Make a new friend!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "411",
+        "display_name": "Rotten Heart",
+        "description": "Enter the Corpse...",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "412",
+        "display_name": "Dross",
+        "description": "Defeat all bosses in Downpour.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "413",
+        "display_name": "Ashpit",
+        "description": "Defeat all bosses in the Mines.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "414",
+        "display_name": "Gehenna",
+        "description": "Defeat all bosses in the Mausoleum.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "415",
+        "display_name": "Red Key",
+        "description": "The other side is calling...",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "416",
+        "display_name": "Wisp Baby",
+        "description": "Beat the game in Hard mode with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "417",
+        "display_name": "Book of Virtues",
+        "description": "Complete the Cathedral with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "418",
+        "display_name": "Urn of Souls",
+        "description": "Complete Sheol with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "419",
+        "display_name": "Blessed Penny",
+        "description": "Complete the Chest with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "420",
+        "display_name": "Alabaster Box",
+        "description": "Complete the Dark Room with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "421",
+        "display_name": "Beth's Faith",
+        "description": "Complete Boss Rush with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "422",
+        "display_name": "Soul Locket",
+        "description": "Beat Greed mode with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "423",
+        "display_name": "Divine Intervention",
+        "description": "Complete ??? with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "424",
+        "display_name": "Vade Retro",
+        "description": "Beat Greedier mode with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "425",
+        "display_name": "Star of Bethlehem",
+        "description": "Beat the Void with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "426",
+        "display_name": "Hope Baby",
+        "description": "Beat everything in Hard mode with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "427",
+        "display_name": "Glowing Baby",
+        "description": "Defeat Mega Satan with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "428",
+        "display_name": "Double Baby",
+        "description": "Beat the game in Hard mode with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "429",
+        "display_name": "The Stairway",
+        "description": "Complete the Cathedral with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "430",
+        "display_name": "Red Stew",
+        "description": "Complete Sheol with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "431",
+        "display_name": "Birthright",
+        "description": "Complete the Chest with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "432",
+        "display_name": "Damocles",
+        "description": "Complete the Dark Room with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "433",
+        "display_name": "Rock Bottom",
+        "description": "Complete Boss Rush with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "434",
+        "display_name": "Inner Child",
+        "description": "Beat Greed mode with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "435",
+        "display_name": "Vanishing Twin",
+        "description": "Complete ??? with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "436",
+        "display_name": "Genesis",
+        "description": "Beat Greedier mode with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "437",
+        "display_name": "Suplex!",
+        "description": "Complete the Void with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "438",
+        "display_name": "Solomon's Baby",
+        "description": "Beat everything in Hard mode with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "439",
+        "display_name": "Illusion Baby",
+        "description": "Defeat Mega Satan with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "440",
+        "display_name": "Meat Cleaver",
+        "description": "Complete the Corpse with Isaac.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "441",
+        "display_name": "Options?",
+        "description": "Complete the final chapter with Isaac.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "442",
+        "display_name": "Yuck Heart",
+        "description": "Complete the Corpse with Magdalene.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "443",
+        "display_name": "Candy Heart",
+        "description": "Complete the final chapter with Magdalene.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "444",
+        "display_name": "Guppy's Eye",
+        "description": "Complete the Corpse with Cain.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "445",
+        "display_name": "A Pound of Flesh",
+        "description": "Complete the final chapter with Cain.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "446",
+        "display_name": "Akeldama",
+        "description": "Complete the Corpse with Judas.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "447",
+        "display_name": "Redemption",
+        "description": "Complete the final chapter with Judas.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "448",
+        "display_name": "Eternal D6",
+        "description": "Complete the Corpse with ???.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "449",
+        "display_name": "Montezuma's Revenge",
+        "description": "Complete the final chapter with ???.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "450",
+        "display_name": "Bird Cage",
+        "description": "Complete the Corpse with Eve.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "451",
+        "display_name": "Cracked Orb",
+        "description": "Complete the final chapter with Eve.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "452",
+        "display_name": "Bloody Gust",
+        "description": "Complete the Corpse with Samson.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "453",
+        "display_name": "Empty Heart",
+        "description": "Complete the final chapter with Samson.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "454",
+        "display_name": "Devil's Crown",
+        "description": "Complete the Corpse with Azazel.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "455",
+        "display_name": "Lil Abaddon",
+        "description": "Complete the final chapter with Azazel.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "456",
+        "display_name": "Tinytoma",
+        "description": "Complete the Corpse with Lazarus.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "457",
+        "display_name": "Astral Projection",
+        "description": "Complete the final chapter with Lazarus.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "458",
+        "display_name": " 'M",
+        "description": "Complete the Corpse with Eden.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "459",
+        "display_name": "Everything Jar",
+        "description": "Complete the final chapter with Eden.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "460",
+        "display_name": "Lost Soul",
+        "description": "Complete the Corpse with the Lost.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "461",
+        "display_name": "Hungry Soul",
+        "description": "Complete the final chapter with the Lost.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "462",
+        "display_name": "Blood Puppy",
+        "description": "Complete the Corpse with Lilith.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "463",
+        "display_name": "C Section",
+        "description": "Complete the final chapter with Lilith.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "464",
+        "display_name": "Keeper's Sack",
+        "description": "Complete the Corpse with Keeper.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "465",
+        "display_name": "Keeper's Box",
+        "description": "Complete the final chapter with Keeper.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "466",
+        "display_name": "Lil Portal",
+        "description": "Complete the Corpse with Apollyon.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "467",
+        "display_name": "Worm Friend",
+        "description": "Complete the final chapter with Apollyon.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "468",
+        "display_name": "Bone Spurs",
+        "description": "Complete the Corpse with the Forgotten.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "469",
+        "display_name": "Spirit Shackles",
+        "description": "Complete the final chapter with the Forgotten.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "470",
+        "display_name": "Revelation",
+        "description": "Complete the Corpse with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "471",
+        "display_name": "Jar of Wisps",
+        "description": "Complete the final chapter with Bethany.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "472",
+        "display_name": "Magic Skin",
+        "description": "Complete the Corpse with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "473",
+        "display_name": "Friend Finder",
+        "description": "Complete the final chapter with Jacob and Esau.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "474",
+        "display_name": "The Broken",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "475",
+        "display_name": "The Dauntless",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "476",
+        "display_name": "The Hoarder",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "477",
+        "display_name": "The Deceiver",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "478",
+        "display_name": "The Soiled",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "479",
+        "display_name": "The Curdled",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "480",
+        "display_name": "The Savage",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "481",
+        "display_name": "The Benighted",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "482",
+        "display_name": "The Enigma",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "483",
+        "display_name": "The Capricious",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "484",
+        "display_name": "The Baleful",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "485",
+        "display_name": "The Harlot",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "486",
+        "display_name": "The Miser",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "487",
+        "display_name": "The Empty",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "488",
+        "display_name": "The Fettered",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "489",
+        "display_name": "The Zealot",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "490",
+        "display_name": "The Deserter",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "491",
+        "display_name": "Glitched Crown",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "492",
+        "display_name": "Belly Jelly",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "493",
+        "display_name": "Blue Key",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "494",
+        "display_name": "Sanguine Bond",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "495",
+        "display_name": "The Swarm",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "496",
+        "display_name": "Heartbreak",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "497",
+        "display_name": "Larynx",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "498",
+        "display_name": "Azazel's Rage",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "499",
+        "display_name": "Salvation",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "500",
+        "display_name": "TMTRAINER",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "501",
+        "display_name": "Sacred Orb",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "502",
+        "display_name": "Twisted Pair",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "503",
+        "display_name": "Strawman",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "504",
+        "display_name": "Echo Chamber",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "505",
+        "display_name": "Isaac's Tomb",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "506",
+        "display_name": "Vengeful Spirit",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "507",
+        "display_name": "Esau Jr.",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "508",
+        "display_name": "Bloody Mary",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "509",
+        "display_name": "Baptism by Fire",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "510",
+        "display_name": "Isaac's Awakening",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "511",
+        "display_name": "Seeing Double",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "512",
+        "display_name": "Pica Run",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "513",
+        "display_name": "Hot Potato",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "514",
+        "display_name": "Cantripped!",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "515",
+        "display_name": "Red Redemption",
+        "description": "Unlocked a new challenge.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "516",
+        "display_name": "DELETE THIS",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "517",
+        "display_name": "Dirty Mind",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "518",
+        "display_name": "Sigil of Baphomet",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "519",
+        "display_name": "Purgatory",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "520",
+        "display_name": "Spirit Sword",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "521",
+        "display_name": "Broken Glasses",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "522",
+        "display_name": "Ice Cube",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "523",
+        "display_name": "Charged Penny",
+        "description": "They will charge you up... for a small fee.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "524",
+        "display_name": "The Fool",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "525",
+        "display_name": "The Magician",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "526",
+        "display_name": "The High Priestess",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "527",
+        "display_name": "The Empress",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "528",
+        "display_name": "The Emperor",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "529",
+        "display_name": "The Hierophant",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "530",
+        "display_name": "The Lovers",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "531",
+        "display_name": "The Chariot",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "532",
+        "display_name": "Justice",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "533",
+        "display_name": "The Hermit",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "534",
+        "display_name": "Wheel of Fortune",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "535",
+        "display_name": "Strength",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "536",
+        "display_name": "The Hanged Man",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "537",
+        "display_name": "Death",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "538",
+        "display_name": "Temperance",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "539",
+        "display_name": "The Devil",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "540",
+        "display_name": "The Tower",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "541",
+        "display_name": "The Stars",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "542",
+        "display_name": "The Sun and the Moon",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "543",
+        "display_name": "Judgement",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "544",
+        "display_name": "The World",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "545",
+        "display_name": "Old Capacitor",
+        "description": "Kill 10 Battery Bums.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "546",
+        "display_name": "Brimstone Bombs",
+        "description": "Kill Hornfel before he escapes!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "547",
+        "display_name": "Mega Mush",
+        "description": "Beat everything in Hard Mode as every character.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "548",
+        "display_name": "Mom's Lock",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "549",
+        "display_name": "Dice Bag",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "550",
+        "display_name": "Holy Crown",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "551",
+        "display_name": "Mother's Kiss",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "552",
+        "display_name": "Gilded Key",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "553",
+        "display_name": "Lucky Sack",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "554",
+        "display_name": "Your Soul",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "555",
+        "display_name": "Number Magnet",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "556",
+        "display_name": "Dingle Berry",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "557",
+        "display_name": "Ring Cap",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "558",
+        "display_name": "Strange Key",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "559",
+        "display_name": "Lil Clot",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "560",
+        "display_name": "Temporary Tattoo",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "561",
+        "display_name": "Swallowed M80",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "562",
+        "display_name": "Wicked Crown",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "563",
+        "display_name": "Azazel's Stump",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "564",
+        "display_name": "Torn Pocket",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "565",
+        "display_name": "Torn Card",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "566",
+        "display_name": "Nuh Uh!",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "567",
+        "display_name": "Modeling Clay",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "568",
+        "display_name": "Kid's Drawing",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "569",
+        "display_name": "Crystal Key",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "570",
+        "display_name": "The Twins",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "571",
+        "display_name": "Adoption Papers",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "572",
+        "display_name": "Keeper's Bargain",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "573",
+        "display_name": "Cursed Penny",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "574",
+        "display_name": "Cricket Leg",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "575",
+        "display_name": "Apollyon's Best Friend",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "576",
+        "display_name": "Polished Bone",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "577",
+        "display_name": "Hollow Heart",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "578",
+        "display_name": "Expansion Pack",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "579",
+        "display_name": "Beth's Essence",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "580",
+        "display_name": "RC Remote",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "581",
+        "display_name": "Found Soul",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "582",
+        "display_name": "Member Card",
+        "description": "Spend 40+ pennies in a single shop.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "583",
+        "display_name": "Golden Razor",
+        "description": "Obtain 99 pennies. Then spend every single one of them.",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "584",
+        "display_name": "Spindown Dice",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "585",
+        "display_name": "Hypercoagulation",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "586",
+        "display_name": "Bag of Crafting",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "587",
+        "display_name": "Dark Arts",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "588",
+        "display_name": "IBS",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "589",
+        "display_name": "Sumptorium",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "590",
+        "display_name": "Berserk!",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "591",
+        "display_name": "Hemoptysis",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "592",
+        "display_name": "Flip",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "593",
+        "display_name": "Corrupted Data",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "594",
+        "display_name": "Ghost Bombs",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "595",
+        "display_name": "Gello",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "596",
+        "display_name": "Keeper's Kin",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "597",
+        "display_name": "Abyss",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "598",
+        "display_name": "Decap Attack",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "599",
+        "display_name": "Lemegeton",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "600",
+        "display_name": "Anima Sola",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "601",
+        "display_name": "Mega Chest",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "602",
+        "display_name": "Queen of Hearts",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "603",
+        "display_name": "Gold Pill",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "604",
+        "display_name": "Black Sack",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "605",
+        "display_name": "Charming Poop",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "606",
+        "display_name": "Horse Pill",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "607",
+        "display_name": "Crane Game",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "608",
+        "display_name": "Hell Game",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "609",
+        "display_name": "Wooden Chest",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "610",
+        "display_name": "Wild Card",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "611",
+        "display_name": "Haunted Chest",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "612",
+        "display_name": "Fool's Gold",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "613",
+        "display_name": "Golden Penny",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "614",
+        "display_name": "Rotten Beggar",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "615",
+        "display_name": "Golden Battery",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "616",
+        "display_name": "Confessional",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "617",
+        "display_name": "Golden Trinket",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "618",
+        "display_name": "Soul of Isaac",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "619",
+        "display_name": "Soul of Magdalene",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "620",
+        "display_name": "Soul of Cain",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "621",
+        "display_name": "Soul of Judas",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "622",
+        "display_name": "Soul of ???",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "623",
+        "display_name": "Soul of Eve",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "624",
+        "display_name": "Soul of Samson",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "625",
+        "display_name": "Soul of Azazel",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "626",
+        "display_name": "Soul of Lazarus",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "627",
+        "display_name": "Soul of Eden",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "628",
+        "display_name": "Soul of the Lost",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "629",
+        "display_name": "Soul of Lilith",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "630",
+        "display_name": "Soul of the Keeper",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "631",
+        "display_name": "Soul of Apollyon",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "632",
+        "display_name": "Soul of the Forgotten",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "633",
+        "display_name": "Soul of Bethany",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "634",
+        "display_name": "Soul of Jacob and Esau",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "635",
+        "display_name": "A Strange Door",
+        "description": "Where could it lead to?",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "636",
+        "display_name": "Death Certificate",
+        "description": null,
+        "hidden": true,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "637",
+        "display_name": "Dead God",
+        "description": "",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "638",
+        "display_name": "Play Online",
+        "description": "Play an online match",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "639",
+        "display_name": "Win Online",
+        "description": "Win an online match",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "640",
+        "display_name": "Win Online Daily",
+        "description": "Win an online Daily Run",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    },
+    {
+        "name": "641",
+        "display_name": "Item Descriptions",
+        "description": "Read Up!",
+        "hidden": false,
+        "weight": null,
+        "requires": [],
+        "hint": null,
+        "wiki_url": null
+    }
+]

@@ -1,12 +1,19 @@
 @props(['title'])
 
+@php
+    $dedicatedGameLinks = collect(App\Enums\DedicatedGame::cases())
+        ->filter(fn (App\Enums\DedicatedGame $game): bool => auth()->user()->ownsDedicatedGame($game))
+        ->mapWithKeys(fn (App\Enums\DedicatedGame $game): array => [$game->routeName() => [$game->label(), request()->routeIs($game->routeName())]])
+        ->all();
+@endphp
+
 <x-base-layout :title="$title.' · Undert'" livewire>
     <header class="border-b border-rule">
         <div class="container-page flex min-h-16 items-center gap-2 sm:gap-8">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-display text-xl sm:text-2xl tracking-display" aria-label="Undert Dashboard"><x-logo class="size-6 sm:size-7" /><span class="max-[23rem]:sr-only">Undert</span></a>
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-2 font-display text-xl sm:text-2xl tracking-display" aria-label="Undert Dashboard"><x-logo class="size-6 sm:size-7" /><span @class(['max-[23rem]:sr-only' => $dedicatedGameLinks === [], 'max-[27rem]:sr-only' => $dedicatedGameLinks !== []])>Undert</span></a>
 
             <nav aria-label="Main navigation" class="flex items-center sm:gap-1">
-                @foreach (['dashboard' => ['Dashboard', request()->routeIs('dashboard')], 'library' => ['Library', request()->routeIs('library', 'game.show')]] as $routeName => [$label, $isCurrent])
+                @foreach (['dashboard' => ['Dashboard', request()->routeIs('dashboard')], 'library' => ['Library', request()->routeIs('library', 'game.show')], ...$dedicatedGameLinks] as $routeName => [$label, $isCurrent])
                     <a href="{{ route($routeName) }}" @if (request()->routeIs($routeName)) aria-current="page" @elseif ($isCurrent) aria-current="true" @endif @class(['relative flex min-h-10 pointer-coarse:min-h-11 items-center rounded-control px-1.5 text-sm font-semibold whitespace-nowrap sm:px-3', 'bg-paper-3 text-ink' => $isCurrent, 'text-muted hover:text-ink active:text-ink-2' => ! $isCurrent])>{{ $label }}@if ($routeName === 'dashboard')<livewire:connection-request-count />@endif</a>
                 @endforeach
             </nav>
