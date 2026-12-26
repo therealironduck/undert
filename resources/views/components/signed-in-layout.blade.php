@@ -33,7 +33,7 @@
         </div>
     </header>
 
-    <main class="container-page py-8">
+    <main class="container-page flex-1 py-8">
         {{ $slot }}
     </main>
 </x-base-layout>

@@ -35,6 +35,11 @@ Defined in `resources/css/app.css`.
 - Always in full colour, never covered by a control.
 - In a lane or a game header it sits on the right and fades into the surface (`art-fade`); on a phone it sits on top.
 
+## Footer and documents
+
+- One quiet row on every page, `text-sm` in `muted`, for the legal links and the copyright line only.
+- Long text from Markdown uses `document`: one column of 68ch in `ink-2`, headings in `ink`.
+
 ## Motion
 
 - Still. State changes only; nothing moves on load.

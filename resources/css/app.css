@@ -1,6 +1,6 @@
 /* Hallmark · shape: app screen · genre: atmospheric · theme: brand · redesign: full
  * paper: oklch(14.5% 0.008 60) · accent: oklch(95.5% 0.008 60) · display: Trykker · body: Overpass
- * nav: top bar, links beside the wordmark · footer: none · signature: focus lanes, the target achievement against its game's art · states: loading, empty, failed, full
+ * nav: top bar, links beside the wordmark · footer: one quiet row, the legal links and copyright · signature: focus lanes, the target achievement against its game's art · states: loading, empty, failed, full
  * axes: dark/roman-serif/neutral · posture: restrained · copy: verbatim · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the shell stays a top bar; the dashboard moved from three cards to three lanes */
 /* Hallmark · dismissed F4 · the danger fill lives only inside the delete confirmation dialog */
@@ -103,6 +103,58 @@
     .field::placeholder {
         color: var(--color-muted);
         opacity: 1;
+    }
+
+    /* Long text rendered from a Markdown file, which cannot carry utility classes. */
+    .document {
+        max-width: 68ch;
+        color: var(--color-ink-2);
+        overflow-wrap: break-word;
+    }
+    .document :is(h1, h2, h3, strong) {
+        color: var(--color-ink);
+    }
+    .document h2 {
+        margin-top: var(--space-xl);
+        font-size: var(--text-xl);
+    }
+    .document h3 {
+        margin-top: var(--space-lg);
+        font-size: var(--text-lg);
+    }
+    .document :is(p, ul, table) {
+        margin-top: var(--space-md);
+    }
+    .document ul {
+        padding-left: var(--space-lg);
+        list-style: disc;
+    }
+    .document li + li {
+        margin-top: var(--space-2xs);
+    }
+    .document a {
+        color: var(--color-ink);
+        text-decoration: underline;
+    }
+    .document a:hover {
+        color: var(--color-ink-2);
+    }
+    .document table {
+        width: 100%;
+        font-size: var(--text-sm);
+        text-align: left;
+    }
+    .document :is(th, td) {
+        padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+        border-bottom: 1px solid var(--color-rule);
+        vertical-align: top;
+    }
+    .document td:first-child {
+        white-space: nowrap;
+    }
+    .document th {
+        color: var(--color-muted);
+        font-weight: 600;
     }
 
     .art-fade {

@@ -12,6 +12,9 @@ Route::get('/', function () {
     return redirect()->route(Auth::check() ? 'dashboard' : 'login');
 })->name('home');
 
+Route::view('legal-notice', 'pages.document', ['name' => 'legal-notice', 'title' => 'Legal Notice'])->name('legal-notice');
+Route::view('privacy-policy', 'pages.document', ['name' => 'privacy-policy', 'title' => 'Privacy Policy'])->name('privacy-policy');
+
 Route::middleware(['auth', 'verified'])->group(function (): void {
     Route::livewire('dashboard', 'pages::dashboard')->name('dashboard');
     Route::livewire('library', 'pages::library')->name('library');
