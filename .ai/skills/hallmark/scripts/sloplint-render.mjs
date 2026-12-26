@@ -496,14 +496,12 @@ export async function renderCheck(htmlFiles, metaIn) {
                             const gone = (window.__hmSeen || []).filter((el) => {
                                 const cs = getComputedStyle(el);
                                 const r = el.getBoundingClientRect();
-                                if (
-                                    !(
-                                        cs.display === "none" ||
-                                        cs.visibility === "hidden" ||
-                                        r.width < 1 ||
-                                        r.height < 1
-                                    )
-                                )
+                                if (!(
+                                    cs.display === "none" ||
+                                    cs.visibility === "hidden" ||
+                                    r.width < 1 ||
+                                    r.height < 1
+                                ))
                                     return false;
                                 const t = flat(el.textContent);
                                 return t.length > 12 && !shown.includes(t);
