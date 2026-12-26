@@ -33,6 +33,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
             $channel.',UserLibraryStatusChanged' => '$refresh',
             $channel.',GameConnectionChanged' => '$refresh',
             'game-connection-changed' => '$refresh',
+            'focus-swapped' => '$refresh',
         ];
     }
 
@@ -147,6 +148,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
 
     {{-- Stays ahead of the content that comes and goes, because the browser closes an open dialog when an update moves it. --}}
     <livewire:game-connection-dialog />
+    <livewire:focus-swap-dialog />
 
     <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-4">
@@ -219,11 +221,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
                                     <x-connection-button :game="$game" :partner="$partner" icon-only class="-my-2.5 -mr-2.5 shrink-0 pointer-coarse:-my-3 pointer-coarse:-mr-3" />
                                 @endif
                             </div>
-                            @if ($game->pivot->focused_at !== null)
-                                <button type="button" wire:click="removeFromFocus({{ $game->id }})" wire:loading.attr="disabled" aria-label="Remove from focus: {{ $game->name }}" class="btn mt-auto w-full px-1 leading-tight whitespace-normal">Remove from focus</button>
-                            @else
-                                <button type="button" wire:click="addToFocus({{ $game->id }})" wire:loading.attr="disabled" @disabled($this->focusCount >= User::MAX_FOCUSED_GAMES) aria-label="{{ $this->focusCount >= User::MAX_FOCUSED_GAMES ? 'All places filled' : 'Add to focus' }}: {{ $game->name }}" class="btn mt-auto w-full px-1 leading-tight whitespace-normal disabled:border-rule">{{ $this->focusCount >= User::MAX_FOCUSED_GAMES ? 'All places filled' : 'Add to focus' }}</button>
-                            @endif
+                            <x-focus-button :game="$game" :is-full="$this->focusCount >= User::MAX_FOCUSED_GAMES" class="mt-auto w-full px-1 leading-tight whitespace-normal" />
                         </li>
                     @endforeach
                 </ul>
