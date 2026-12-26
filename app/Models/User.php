@@ -9,6 +9,8 @@ use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -89,6 +91,17 @@ class User extends Authenticatable
         }
 
         return $isFocused;
+    }
+
+    /** @param Builder<User> $query */
+    #[Scope]
+    protected function searchName(Builder $query, string $search): void
+    {
+        $search = mb_substr(trim($search), 0, 100);
+
+        if ($search !== '') {
+            $query->where('users.name', 'like', '%'.addcslashes($search, '\\%_').'%');
+        }
     }
 
     /** @return array<string, class-string<UserFetchStatus>> */
