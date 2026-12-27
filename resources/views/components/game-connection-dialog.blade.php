@@ -248,7 +248,9 @@ new class extends Component
                                     <span class="min-w-0 flex-1 basis-32 font-semibold break-words">{{ $request->requester->name }}</span>
                                     <span class="flex gap-2">
                                         <button type="button" wire:click="remove({{ $request->id }})" wire:loading.attr="disabled" aria-label="Decline {{ $request->requester->name }}" class="btn">Decline</button>
-                                        <button type="button" wire:click="accept({{ $request->id }})" wire:loading.attr="disabled" aria-label="Accept {{ $request->requester->name }}" class="btn btn-primary">Accept</button>
+                                        @if ($this->game->dedicatedGame() === null)
+                                            <button type="button" wire:click="accept({{ $request->id }})" wire:loading.attr="disabled" aria-label="Accept {{ $request->requester->name }}" class="btn btn-primary">Accept</button>
+                                        @endif
                                     </span>
                                 </li>
                             @endforeach

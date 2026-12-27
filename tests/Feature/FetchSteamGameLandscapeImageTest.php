@@ -70,6 +70,14 @@ it('tells only the players focusing the game about its new image', function (): 
     Event::assertDispatched(fn (GameLandscapeImageFetched $event): bool => array_column($event->broadcastOn(), 'name') === ['private-App.Models.User.'.$focusing->id]);
 });
 
+it('tells every owner about the new image of a game with its own page', function (): void {
+    $user = User::factory()->create();
+    $game = ownIsaac($user);
+    User::factory()->create();
+
+    expect(array_column(new GameLandscapeImageFetched($game->id)->broadcastOn(), 'name'))->toBe(['private-App.Models.User.'.$user->id]);
+});
+
 it('does not announce a game without landscape art', function (): void {
     $game = SteamGame::factory()->create();
     Event::fake([GameLandscapeImageFetched::class]);

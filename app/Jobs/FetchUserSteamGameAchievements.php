@@ -78,9 +78,15 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
         }
 
         $wasSaved = DB::transaction(function () use ($user, $game, $achievements, $playerAchievements): bool {
-            $ownedGame = $user->steamGames()->whereKey($game->id)->lockForUpdate()->first();
+            // Locks only the player's own row, because everyone who owns the game shares the game's row.
+            $isStillSynced = DB::table('steam_game_user')
+                ->where('user_id', $user->id)
+                ->where('steam_game_id', $game->id)
+                ->when($game->dedicatedGame() === null, fn (Builder $games): Builder => $games->whereNotNull('focused_at'))
+                ->lockForUpdate()
+                ->first(['steam_game_id']) !== null;
 
-            if (! $ownedGame?->syncsAchievements()) {
+            if (! $isStillSynced) {
                 return false;
             }
 

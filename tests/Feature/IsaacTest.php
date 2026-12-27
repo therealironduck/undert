@@ -155,6 +155,21 @@ test('the first visit fetches the achievements although the game is not in focus
     Queue::assertPushed(FetchSteamGameLandscapeImage::class, 1);
 });
 
+test('a visit refreshes progress from over a day ago and keeps it on screen meanwhile', function (string $fetchedAt, int $fetches): void {
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1));
+    Queue::fake([FetchUserSteamGameAchievements::class, FetchSteamGameLandscapeImage::class]);
+    $this->travelTo('2026-01-02 12:00:00');
+    $user = User::factory()->create();
+    ownIsaac($user, ['1' => false], ['achievements_fetched_at' => $fetchedAt]);
+
+    Livewire::actingAs($user)->test('pages::isaac')->assertSee(['0/1', 'Roll achievements']);
+
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, $fetches);
+})->with([
+    'over a day ago' => ['2026-01-01 11:59:59', 1],
+    'a day ago'      => ['2026-01-01 12:00:00', 0],
+]);
+
 test('a refresh fetches once and blocks rolling until Steam has answered', function (): void {
     fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1));
     Queue::fake([FetchUserSteamGameAchievements::class]);
@@ -237,7 +252,9 @@ test('a focused Isaac only points to its page and can leave focus without losing
         ->call('removeFromFocus', $game->id)
         ->assertDontSee('You can safely remove it from focus.');
 
-    expect($user->steamGames()->sole()->pivot->focused_at)->toBeNull();
+    expect($user->steamGames()->sole()->pivot)
+        ->focused_at->toBeNull()
+        ->achievements_fetched_at->not->toBeNull();
     expect(isaacGoals($user))->toBe([1 => '1']);
 })->with(['pages::dashboard', 'pages::game']);
 
@@ -258,6 +275,27 @@ test('the normal roll and new connections are refused for Isaac', function (): v
     expect(fn () => $user->rollAchievement($game->id))->toThrow(NotFoundHttpException::class);
     expect(fn () => $user->requestGameConnection($game->id, $friend->id))->toThrow(NotFoundHttpException::class);
     expect($user->steamGames()->sole()->pivot->focused_achievement_id)->toBeNull();
+});
+
+test('an old request to play Isaac together can only be declined', function (): void {
+    fakeIsaacCatalog();
+    [$user, $friend] = User::factory()->count(2)->create();
+    $game = ownIsaac($user);
+    $friend->steamGames()->attach($game);
+    $request = GameConnection::factory()->for($game)->for($friend, 'requester')->for($user, 'recipient')->create();
+
+    Livewire::actingAs($user)->test('game-connection-dialog')
+        ->call('open', $game->id)
+        ->assertSeeHtml('aria-label="Decline ')
+        ->assertDontSeeHtml('aria-label="Accept ');
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertDontSeeHtml('aria-label="Accept ')
+        ->call('acceptRequest', $request->id)
+        ->assertSee('This request is no longer open.');
+    expect($request->fresh()->accepted_at)->toBeNull();
+
+    Livewire::actingAs($user)->test('pages::dashboard')->call('declineRequest', $request->id);
+    expect($request->fresh())->toBeNull();
 });
 
 test('players who are already connected in Isaac can still disconnect', function (): void {

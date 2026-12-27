@@ -212,7 +212,9 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                         <p class="min-w-0 flex-1 basis-48 break-words text-ink-2"><span class="font-semibold text-ink">{{ $request->requester->name }}</span> wants to play <span class="font-semibold text-ink">{{ $request->steamGame->name }}</span> with you</p>
                         <div class="flex gap-2">
                             <button type="button" wire:click="declineRequest({{ $request->id }})" wire:loading.attr="disabled" wire:target="declineRequest({{ $request->id }}), acceptRequest({{ $request->id }})" aria-label="Decline {{ $request->requester->name }} for {{ $request->steamGame->name }}" class="btn">Decline</button>
-                            <button type="button" wire:click="acceptRequest({{ $request->id }})" wire:loading.attr="disabled" wire:target="declineRequest({{ $request->id }}), acceptRequest({{ $request->id }})" aria-label="Accept {{ $request->requester->name }} for {{ $request->steamGame->name }}" class="btn btn-primary">Accept</button>
+                            @if ($request->steamGame->dedicatedGame() === null)
+                                <button type="button" wire:click="acceptRequest({{ $request->id }})" wire:loading.attr="disabled" wire:target="declineRequest({{ $request->id }}), acceptRequest({{ $request->id }})" aria-label="Accept {{ $request->requester->name }} for {{ $request->steamGame->name }}" class="btn btn-primary">Accept</button>
+                            @endif
                         </div>
                     </li>
                 @endforeach

@@ -23,10 +23,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
         ];
     }
 
-    /** The game may never have been in focus, and leaving focus forgets that its achievements were fetched. */
+    /** Nothing else keeps the progress up to date while the game is not in focus. An outdated one stays on screen until Steam has answered. */
     public function mount(): void
     {
-        if ($this->game->pivot->achievements_fetched_at === null) {
+        $fetchedAt = $this->game->pivot->achievements_fetched_at;
+
+        if ($fetchedAt === null || $fetchedAt < now()->subDay()->toDateTimeString()) {
             FetchUserSteamGameAchievements::dispatch(auth()->id(), $this->game->id);
             FetchSteamGameLandscapeImage::dispatch($this->game->id);
             unset($this->game);

@@ -62,12 +62,12 @@ function fakeIsaacCatalog(CuratedAchievement ...$achievements): void
  * Gives a player Isaac with one achievement per entry.
  *
  * @param  array<int|string, bool>  $achievements  Whether the player has unlocked it, by API name.
- * @param  array<string, mixed>  $pivot
+ * @param  array<string, mixed>|null  $pivot  Without one, the achievements have just been fetched.
  */
-function ownIsaac(User $user, array $achievements = [], array $pivot = ['achievements_fetched_at' => '2026-01-01 12:00:00']): SteamGame
+function ownIsaac(User $user, array $achievements = [], ?array $pivot = null): SteamGame
 {
     $game = SteamGame::factory()->create(['app_id' => 250900, 'name' => 'The Binding of Isaac: Rebirth']);
-    $user->steamGames()->attach($game, $pivot);
+    $user->steamGames()->attach($game, $pivot ?? ['achievements_fetched_at' => now()]);
 
     foreach ($achievements as $name => $isUnlocked) {
         $achievement = Achievement::factory()->for($game)->create(['name' => (string) $name, 'display_name' => 'Goal '.$name]);
