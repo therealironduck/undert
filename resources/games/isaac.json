@@ -2116,7 +2116,8 @@
             "155",
             "234",
             "407",
-            "635"
+            "635",
+            "341"
         ],
         "hint": "Earn all  12 Completion Marks on Hard mode as The Lost",
         "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Godhead",
@@ -2456,204 +2457,247 @@
         "display_name": "Fart Baby",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "234"
+        ],
+        "hint": "Defeat Hush as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Farting_Baby",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "180",
         "display_name": "Purity",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "1",
+            "234"
+        ],
+        "hint": "Defeat Hush as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Purity",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "181",
         "display_name": "D12",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "2",
+            "234"
+        ],
+        "hint": "Defeat Hush as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/D12",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "182",
         "display_name": "Betrayal",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "234",
+            "3"
+        ],
+        "hint": "Defeat Hush as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Betrayal",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "183",
         "display_name": "Fate's Reward",
         "description": "Unlocked a new item",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "234",
+            "32"
+        ],
+        "hint": "Defeat Hush as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Fate%27s_Reward",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "184",
         "display_name": "Athame",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "234",
+            "42"
+        ],
+        "hint": "Defeat Hush as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Athame",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "185",
         "display_name": "Blind Rage",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "234",
+            "67"
+        ],
+        "hint": "Defeat Hush as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blind_Rage",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "186",
         "display_name": "Maw of the Void",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "79",
+            "234"
+        ],
+        "hint": "Defeat Hush as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Maw_Of_The_Void",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "187",
         "display_name": "Empty Vessel",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "234",
+            "80"
+        ],
+        "hint": "Defeat Hush as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Empty_Vessel",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "188",
         "display_name": "Eden's Blessing",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "81",
+            "234"
+        ],
+        "hint": "Defeat Hush as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Eden%27s_Blessing",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "189",
         "display_name": "Sworn Protector",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "234",
+            "82"
+        ],
+        "hint": "Defeat Hush as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Sworn_Protector",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "190",
         "display_name": "Incubus",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 5,
+        "requires": [
+            "199",
+            "234"
+        ],
+        "hint": "Defeat Hush as Lilith",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Incubus",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "192",
         "display_name": "Lil' Chest",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
+        "weight": 3,
         "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "hint": "Defeat Ultra Greed as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lil_Chest",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "193",
         "display_name": "Censer",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "1"
+        ],
+        "hint": "Defeat Ultra Greed as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Censer",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "194",
         "display_name": "Evil Eye",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "2"
+        ],
+        "hint": "Defeat Ultra Greed as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Evil_Eye",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "195",
         "display_name": "My Shadow",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "3"
+        ],
+        "hint": "Defeat Ultra Greed as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/My_Shadow",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "196",
         "display_name": "Cracked Dice",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "32"
+        ],
+        "hint": "Defeat Ultra Greed as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cracked_Dice",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "197",
