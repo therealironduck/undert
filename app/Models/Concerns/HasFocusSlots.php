@@ -171,9 +171,12 @@ trait HasFocusSlots
     /**
      * Persists a random locked achievement, never the current one again.
      * A connected game rolls for both players, unless the partner has already replaced the achievement seen here.
+     * Games with their own page have their own roll.
      */
     public function rollAchievement(int $gameId, ?int $seenAchievementId = null): void
     {
+        abort_if(SteamGame::query()->find($gameId)?->dedicatedGame() !== null, 404);
+
         $connection = GameConnection::query()
             ->involving($this)
             ->accepted()

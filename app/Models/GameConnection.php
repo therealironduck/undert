@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
  *
  * @property-read User $requester
  * @property-read User $recipient
+ * @property-read SteamGame $steamGame
  */
 class GameConnection extends Model
 {

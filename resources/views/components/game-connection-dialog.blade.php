@@ -219,7 +219,7 @@ new class extends Component
                     @endforeach
                 </dl>
 
-                @if ($this->game->pivot->focused_at === null || ! $this->isInPartnersFocus)
+                @if ($this->game->dedicatedGame() === null && ($this->game->pivot->focused_at === null || ! $this->isInPartnersFocus))
                     <p class="text-sm text-ink-2">You can roll achievements together once you both have this game in focus.</p>
                 @endif
 
@@ -248,7 +248,9 @@ new class extends Component
                                     <span class="min-w-0 flex-1 basis-32 font-semibold break-words">{{ $request->requester->name }}</span>
                                     <span class="flex gap-2">
                                         <button type="button" wire:click="remove({{ $request->id }})" wire:loading.attr="disabled" aria-label="Decline {{ $request->requester->name }}" class="btn">Decline</button>
-                                        <button type="button" wire:click="accept({{ $request->id }})" wire:loading.attr="disabled" aria-label="Accept {{ $request->requester->name }}" class="btn btn-primary">Accept</button>
+                                        @if ($this->game->dedicatedGame() === null)
+                                            <button type="button" wire:click="accept({{ $request->id }})" wire:loading.attr="disabled" aria-label="Accept {{ $request->requester->name }}" class="btn btn-primary">Accept</button>
+                                        @endif
                                     </span>
                                 </li>
                             @endforeach
@@ -265,6 +267,8 @@ new class extends Component
                         </div>
                         <button type="button" wire:click="remove({{ $this->connection->id }})" wire:loading.attr="disabled" class="btn">Cancel request</button>
                     </div>
+                @elseif ($this->game->dedicatedGame() !== null)
+                    <p class="text-ink-2">This game has its own page, where everyone rolls their own achievements.</p>
                 @elseif ($this->friends === null && $this->hasSteamFailed)
                     <div role="alert" class="flex flex-col items-start gap-4">
                         <p class="text-error">Your friends could not be loaded from Steam.</p>

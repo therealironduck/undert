@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\UserFetchStatus;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
+use App\Models\Concerns\HasAchievementGoals;
 use App\Models\Concerns\HasFocusSlots;
 use App\Models\Concerns\HasSteamImages;
 use App\Steam\Steam;
@@ -24,6 +25,8 @@ use Illuminate\Support\Facades\DB;
 #[Hidden(['remember_token'])]
 class User extends Authenticatable
 {
+    use HasAchievementGoals;
+
     /** @use HasFactory<UserFactory> */
     use HasFactory;
 
@@ -82,10 +85,7 @@ class User extends Authenticatable
                 : $user->steamGames()->whereKey($replacedGameId)->wherePivotNotNull('focused_at')->first();
 
             if ($replacedGame !== null) {
-                $user->steamGames()->updateExistingPivot($replacedGame->id, [
-                    'focused_at'              => null,
-                    'achievements_fetched_at' => null,
-                ]);
+                $user->leaveFocus($replacedGame);
                 $removedGameId = $replacedGame->id;
             } elseif ($user->steamGames()->wherePivotNotNull('focused_at')->count() >= self::MAX_FOCUSED_GAMES) {
                 return false;
@@ -114,15 +114,43 @@ class User extends Authenticatable
         DB::transaction(function () use ($gameId): void {
             $user = self::query()->lockForUpdate()->findOrFail($this->id);
 
-            abort_unless($user->steamGames()->whereKey($gameId)->exists(), 404);
+            $game = $user->steamGames()->whereKey($gameId)->first();
 
-            $user->steamGames()->updateExistingPivot($gameId, [
-                'focused_at'              => null,
-                'achievements_fetched_at' => null,
-            ]);
+            abort_if($game === null, 404);
+
+            $user->leaveFocus($game);
         });
 
         $this->announceFocusChange($gameId);
+    }
+
+    /** Only games with their own page are still synced without focus, so every other game forgets its last fetch. */
+    private function leaveFocus(SteamGame $game): void
+    {
+        $this->steamGames()->updateExistingPivot($game->id, [
+            'focused_at' => null,
+            ...($game->dedicatedGame() === null ? ['achievements_fetched_at' => null] : []),
+        ]);
+    }
+
+    /** Queues a new achievement fetch for a game in focus or with its own page, unless it is already waiting for one. */
+    public function refetchAchievements(int $gameId): void
+    {
+        $game = $this->steamGames()
+            ->whereKey($gameId)
+            ->wherePivotNotNull('achievements_fetched_at')
+            ->first();
+
+        if ($game === null || ! $game->syncsAchievements()) {
+            return;
+        }
+
+        $this->steamGames()->updateExistingPivot($gameId, [
+            'achievements_fetched_at'   => null,
+            'achievements_fetch_failed' => false,
+        ]);
+
+        FetchUserSteamGameAchievements::dispatch($this->id, $gameId);
     }
 
     /** A connected partner can only roll while the game is in focus for both players. */
@@ -165,10 +193,13 @@ class User extends Authenticatable
     /**
      * Asks a Steam friend to play an owned game together, or accepts the request that friend has already sent.
      * Returns false when one of them is connected by now, or when this player is still waiting for another answer.
+     * Games with their own page are played alone.
      */
     public function requestGameConnection(int $gameId, int $friendId): bool
     {
-        abort_unless($this->steamGames()->whereKey($gameId)->exists(), 404);
+        $game = $this->steamGames()->find($gameId);
+
+        abort_if($game === null || $game->dedicatedGame() !== null, 404);
         abort_unless($this->steamFriendsWithGame($gameId)?->contains($friendId) === true, 404);
 
         return DB::transaction(function () use ($gameId, $friendId): bool {
@@ -205,13 +236,13 @@ class User extends Authenticatable
         });
     }
 
-    /** Returns false when the request no longer exists. */
+    /** Returns false when the request no longer exists, or when its game has its own page by now and is played alone. */
     public function acceptGameConnection(int $connectionId): bool
     {
         $requests = GameConnection::query()->pending()->where('recipient_id', $this->id);
-        $request = $requests->clone()->find($connectionId);
+        $request = $requests->clone()->with('steamGame')->find($connectionId);
 
-        if ($request === null) {
+        if ($request === null || $request->steamGame->dedicatedGame() !== null) {
             return false;
         }
 

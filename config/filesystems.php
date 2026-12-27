@@ -49,6 +49,14 @@ return [
             'report'     => false,
         ],
 
+        // Curated game data that is part of the repository.
+        'games' => [
+            'driver' => 'local',
+            'root'   => resource_path('games'),
+            'throw'  => true,
+            'report' => false,
+        ],
+
         's3' => [
             'driver'                  => 's3',
             'key'                     => env('AWS_ACCESS_KEY_ID'),

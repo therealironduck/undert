@@ -127,6 +127,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
 };
 ?>
 
+@php($dedicatedGame = $this->game->dedicatedGame())
+
 <div class="flex flex-col gap-4">
     <x-live-refresh :waiting="$this->focus !== null && $this->focus['status'] === AchievementProgressStatus::Pending" />
 
@@ -148,7 +150,9 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
 
             <div class="flex flex-col gap-6">
                 <h2 class="sr-only">Focus</h2>
-                @if ($this->focus === null)
+                @if ($dedicatedGame !== null)
+                    <x-dedicated-game-notice :game="$this->game" />
+                @elseif ($this->focus === null)
                     <div class="flex flex-col gap-1">
                         <p class="text-xl font-semibold">Not in focus</p>
                         <p class="text-ink-2">Add to focus to see progress</p>
@@ -172,11 +176,17 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
                 @enderror
 
                 <div class="flex flex-wrap items-center gap-2">
-                    @if ($this->focus !== null)
+                    @if ($dedicatedGame !== null)
+                        <a href="{{ route($dedicatedGame->routeName()) }}" class="btn btn-primary">Open {{ $dedicatedGame->label() }} page</a>
+                    @elseif ($this->focus !== null)
                         <x-reroll-button wire:key="reroll" :focus="$this->focus" />
                     @endif
-                    <x-focus-button wire:key="focus-button" :game="$this->game" :is-full="$this->isFocusFull" @class(['btn-primary' => $this->focus === null]) />
-                    <x-connection-button wire:key="connection-button" :game="$this->game" :partner="$this->connection?->accepted_at === null ? null : $this->connection->partnerOf(auth()->user())" :label="$this->connection === null ? 'Play together' : 'View request'" />
+                    @if ($dedicatedGame === null || $this->focus !== null)
+                        <x-focus-button wire:key="focus-button" :game="$this->game" :is-full="$this->isFocusFull" @class(['btn-primary' => $this->focus === null]) />
+                    @endif
+                    @if ($dedicatedGame === null || $this->connection !== null)
+                        <x-connection-button wire:key="connection-button" :game="$this->game" :partner="$this->connection?->accepted_at === null ? null : $this->connection->partnerOf(auth()->user())" :label="$this->connection === null ? 'Play together' : 'View request'" />
+                    @endif
                 </div>
             </div>
         </div>
@@ -193,7 +203,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
                 <p role="status" class="text-sm text-error">Steam could not be reached. Your last known progress is shown.</p>
             @endif
             @if ($locked->isNotEmpty())
-                <x-achievement-list title="Still to unlock" :achievements="$locked" />
+                <x-achievement-list title="Still to unlock" :achievements="$locked" :always-colored="$dedicatedGame !== null" />
             @endif
             @if ($unlocked->isNotEmpty())
                 <x-achievement-list title="Unlocked" :achievements="$unlocked" />

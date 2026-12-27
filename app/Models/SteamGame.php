@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\AchievementProgressStatus;
+use App\Enums\DedicatedGame;
 use App\Models\Concerns\HasSteamImages;
 use Database\Factories\SteamGameFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -25,6 +26,17 @@ class SteamGame extends Model
     use HasFactory;
 
     use HasSteamImages;
+
+    public function dedicatedGame(): ?DedicatedGame
+    {
+        return DedicatedGame::tryFromAppId((int) $this->app_id);
+    }
+
+    /** Achievements are only fetched for games in focus and for games with their own page. Requires the player's pivot. */
+    public function syncsAchievements(): bool
+    {
+        return $this->pivot->focused_at !== null || $this->dedicatedGame() !== null;
+    }
 
     public function coverUrl(): ?string
     {

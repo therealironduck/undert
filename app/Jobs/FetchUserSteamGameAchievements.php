@@ -4,6 +4,7 @@ namespace App\Jobs;
 
 use App\Events\UserAchievementsFetched;
 use App\Models\Achievement;
+use App\Models\SteamGame;
 use App\Models\User;
 use App\Steam\Steam;
 use App\Steam\SteamAchievementDto;
@@ -11,6 +12,7 @@ use App\Steam\SteamPlayerAchievementDto;
 use DateTimeInterface;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Attributes\MaxExceptions;
 use Illuminate\Queue\Attributes\Timeout;
@@ -54,10 +56,9 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
 
         $game = $user->steamGames()
             ->whereKey($this->gameId)
-            ->wherePivotNotNull('focused_at')
             ->first();
 
-        if (! $game) {
+        if (! $game?->syncsAchievements()) {
             return;
         }
 
@@ -77,14 +78,15 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
         }
 
         $wasSaved = DB::transaction(function () use ($user, $game, $achievements, $playerAchievements): bool {
-            $focusedGame = DB::table('steam_game_user')
+            // Locks only the player's own row, because everyone who owns the game shares the game's row.
+            $isStillSynced = DB::table('steam_game_user')
                 ->where('user_id', $user->id)
                 ->where('steam_game_id', $game->id)
-                ->whereNotNull('focused_at')
+                ->when($game->dedicatedGame() === null, fn (Builder $games): Builder => $games->whereNotNull('focused_at'))
                 ->lockForUpdate()
-                ->first(['steam_game_id']);
+                ->first(['steam_game_id']) !== null;
 
-            if ($focusedGame === null) {
+            if (! $isStillSynced) {
                 return false;
             }
 
@@ -222,10 +224,12 @@ class FetchUserSteamGameAchievements implements ShouldBeUnique, ShouldQueue
 
     public function failed(): void
     {
+        $isDedicated = SteamGame::query()->find($this->gameId)?->dedicatedGame() !== null;
+
         $gaveUp = DB::table('steam_game_user')
             ->where('user_id', $this->userId)
             ->where('steam_game_id', $this->gameId)
-            ->whereNotNull('focused_at')
+            ->unless($isDedicated, fn (Builder $games): Builder => $games->whereNotNull('focused_at'))
             ->whereNull('achievements_fetched_at')
             ->update(['achievements_fetched_at' => now(), 'achievements_fetch_failed' => true]) > 0;
 

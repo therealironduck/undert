@@ -1,6 +1,11 @@
 <?php
 
+use App\Games\CuratedAchievement;
+use App\Models\Achievement;
+use App\Models\SteamGame;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /*
@@ -44,7 +49,30 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** Replaces the curated achievements of Isaac, so no test depends on the file that is edited by hand. */
+function fakeIsaacCatalog(CuratedAchievement ...$achievements): void
 {
-    // ..
+    Storage::fake('games')->put('isaac.json', json_encode(
+        array_map(fn (CuratedAchievement $achievement): array => $achievement->toArray(), $achievements),
+        JSON_THROW_ON_ERROR,
+    ));
+}
+
+/**
+ * Gives a player Isaac with one achievement per entry.
+ *
+ * @param  array<int|string, bool>  $achievements  Whether the player has unlocked it, by API name.
+ * @param  array<string, mixed>|null  $pivot  Without one, the achievements have just been fetched.
+ */
+function ownIsaac(User $user, array $achievements = [], ?array $pivot = null): SteamGame
+{
+    $game = SteamGame::factory()->create(['app_id' => 250900, 'name' => 'The Binding of Isaac: Rebirth']);
+    $user->steamGames()->attach($game, $pivot ?? ['achievements_fetched_at' => now()]);
+
+    foreach ($achievements as $name => $isUnlocked) {
+        $achievement = Achievement::factory()->for($game)->create(['name' => (string) $name, 'display_name' => 'Goal '.$name]);
+        $user->achievements()->attach($achievement, ['achieved' => $isUnlocked]);
+    }
+
+    return $game;
 }
