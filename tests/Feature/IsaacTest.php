@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AchievementType;
 use App\Enums\DedicatedGame;
 use App\Games\CuratedAchievement;
 use App\Jobs\FetchSteamGameLandscapeImage;
@@ -36,15 +37,15 @@ test('only owners of the game see its page and the link to it', function (): voi
     get(route('dashboard'))->assertOk()->assertSee(route('games.isaac'));
 });
 
-test('a roll fills three slots with achievements the player can unlock now', function (): void {
+test('a roll puts an active achievement between two passive ones that the player can unlock now', function (): void {
     fakeIsaacCatalog(
-        new CuratedAchievement('1', 'Unlocked', weight: 5),
-        new CuratedAchievement('2', 'Free', weight: 1),
-        new CuratedAchievement('3', 'Dependency unlocked', weight: 1, requires: ['1']),
-        new CuratedAchievement('4', 'Dependency locked', weight: 5, requires: ['2']),
+        new CuratedAchievement('1', 'Unlocked', weight: 5, type: AchievementType::Passive),
+        new CuratedAchievement('2', 'Free', weight: 1, type: AchievementType::Passive),
+        new CuratedAchievement('3', 'Dependency unlocked', weight: 1, type: AchievementType::Passive, requires: ['1']),
+        new CuratedAchievement('4', 'Dependency locked', weight: 5, type: AchievementType::Active, requires: ['2']),
         new CuratedAchievement('5', 'Not reviewed'),
-        new CuratedAchievement('6', 'Free too', weight: 1),
-        new CuratedAchievement('7', 'Unknown to Steam', weight: 5),
+        new CuratedAchievement('6', 'Free too', weight: 1, type: AchievementType::Active),
+        new CuratedAchievement('7', 'Unknown to Steam', weight: 5, type: AchievementType::Active),
     );
     $user = User::factory()->create();
     ownIsaac($user, ['1' => true, '2' => false, '3' => false, '4' => false, '5' => false, '6' => false]);
@@ -55,11 +56,13 @@ test('a roll fills three slots with achievements the player can unlock now', fun
         ->assertDontSee('Roll achievements')
         ->assertSee('There is nothing else to roll right now.');
 
-    expect(isaacGoals($user))->toHaveKeys([1, 2, 3])->toHaveCount(3)->toContain('2')->toContain('3')->toContain('6');
+    $goals = isaacGoals($user);
+    expect($goals)->toHaveKeys([1, 2, 3])->toHaveCount(3)->toContain('2')->toContain('3');
+    expect($goals[2])->toBe('6');
 });
 
 test('a roll leaves slots empty when fewer achievements are available', function (): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'Only one', weight: 1), new CuratedAchievement('2', 'Blocked', weight: 1, requires: ['1']));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'Only one', weight: 1, type: AchievementType::Passive), new CuratedAchievement('2', 'Blocked', weight: 1, type: AchievementType::Passive, requires: ['1']));
     $user = User::factory()->create();
     ownIsaac($user, ['1' => false, '2' => false]);
 
@@ -69,7 +72,7 @@ test('a roll leaves slots empty when fewer achievements are available', function
 });
 
 test('an empty slot can be rolled on its own', function (): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1), new CuratedAchievement('2', 'Second', weight: 1));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Active), new CuratedAchievement('2', 'Second', weight: 1, type: AchievementType::Active));
     $user = User::factory()->create();
     ownIsaac($user, ['1' => false, '2' => false]);
 
@@ -82,7 +85,7 @@ test('an empty slot can be rolled on its own', function (): void {
 });
 
 test('locked Isaac achievements are shown with their coloured icon', function (): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Passive));
     $user = User::factory()->create();
     $game = ownIsaac($user, ['1' => false], ['focused_at' => now(), 'achievements_fetched_at' => now()]);
     $icon = $game->achievements()->sole()->iconUrl(true);
@@ -91,8 +94,8 @@ test('locked Isaac achievements are shown with their coloured icon', function ()
     Livewire::actingAs($user)->test('pages::game', ['game' => $game])->assertSee($icon);
 });
 
-test('a reroll replaces one goal with a new achievement', function (): void {
-    fakeIsaacCatalog(...array_map(fn (int $name): CuratedAchievement => new CuratedAchievement((string) $name, 'Goal', weight: 1), range(1, 4)));
+test('a reroll replaces one goal with a new achievement of the same type', function (): void {
+    fakeIsaacCatalog(...array_map(fn (int $name): CuratedAchievement => new CuratedAchievement((string) $name, 'Goal', weight: 1, type: $name > 2 ? AchievementType::Active : AchievementType::Passive), range(1, 4)));
     $user = User::factory()->create();
     ownIsaac($user, ['1' => false, '2' => false, '3' => false, '4' => false]);
     $page = Livewire::actingAs($user)->test('pages::isaac')->call('roll');
@@ -108,8 +111,57 @@ test('a reroll replaces one goal with a new achievement', function (): void {
     expect(isaacGoals($user))->toBe($after);
 });
 
+test('a slot stays empty when only achievements of the other type are left', function (): void {
+    fakeIsaacCatalog(...array_map(fn (int $name): CuratedAchievement => new CuratedAchievement((string) $name, 'Goal', weight: 1, type: AchievementType::Active), range(1, 2)));
+    $user = User::factory()->create();
+    ownIsaac($user, ['1' => false, '2' => false]);
+
+    Livewire::actingAs($user)->test('pages::isaac')
+        ->call('roll', 1)
+        ->assertSee(['Roll achievements', 'Nothing to roll here right now'])
+        ->call('roll')
+        ->assertDontSee('Roll achievements')
+        ->assertSeeInOrder(['Nothing to roll here right now', 'Active', 'Reroll', 'Passive', 'Nothing to roll here right now']);
+
+    expect(isaacGoals($user))->toHaveKeys([2])->toHaveCount(1);
+});
+
+test('a goal in a slot of the other type is dropped and can be rolled again', function (): void {
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Active));
+    $user = User::factory()->create();
+    $game = ownIsaac($user, ['1' => false]);
+    AchievementGoal::factory()->for($user)->for($game)->for($game->achievements()->sole())->create(['slot' => 1]);
+
+    Livewire::actingAs($user)->test('pages::isaac')
+        ->assertDontSee('Reroll')
+        ->call('roll');
+
+    expect(isaacGoals($user))->toBe([2 => '1']);
+});
+
+test('a reroll can pick the achievement of a goal in a slot of the other type', function (): void {
+    fakeIsaacCatalog(...array_map(fn (int $name): CuratedAchievement => new CuratedAchievement((string) $name, 'Goal', weight: 1, type: AchievementType::Active), range(1, 2)));
+    $user = User::factory()->create();
+    $game = ownIsaac($user, ['1' => false, '2' => false]);
+    [$misplaced, $current] = $game->achievements()->orderBy('name')->get();
+    AchievementGoal::factory()->for($user)->for($game)->for($misplaced)->create(['slot' => 1]);
+    AchievementGoal::factory()->for($user)->for($game)->for($current)->create(['slot' => 2]);
+
+    Livewire::actingAs($user)->test('pages::isaac')->call('reroll', 2, $current->id);
+
+    expect(isaacGoals($user))->toBe([2 => '1']);
+});
+
+test('the page says that every DLC is needed', function (): void {
+    fakeIsaacCatalog();
+    $user = User::factory()->create();
+    ownIsaac($user, ['1' => false]);
+
+    Livewire::actingAs($user)->test('pages::isaac')->assertSee(['You need every DLC:', 'Afterbirth, Afterbirth+, Repentance and Repentance+']);
+});
+
 test('a reroll keeps the goal when nothing else is available', function (): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'Only one', weight: 1));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'Only one', weight: 1, type: AchievementType::Passive));
     $user = User::factory()->create();
     ownIsaac($user, ['1' => false]);
 
@@ -123,8 +175,8 @@ test('a reroll keeps the goal when nothing else is available', function (): void
 
 test('a goal shows its hint and wiki link, and can be replaced once it is unlocked', function (): void {
     fakeIsaacCatalog(
-        new CuratedAchievement('1', 'First', weight: 1, hint: 'Defeat <b>Mom</b>', wikiUrl: 'https://example.test/first'),
-        new CuratedAchievement('2', 'Second', weight: 1, requires: ['1']),
+        new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Passive, hint: 'Defeat <b>Mom</b>', wikiUrl: 'https://example.test/first'),
+        new CuratedAchievement('2', 'Second', weight: 1, type: AchievementType::Passive, requires: ['1']),
     );
     $user = User::factory()->create();
     $game = ownIsaac($user, ['1' => false, '2' => false]);
@@ -156,7 +208,7 @@ test('the first visit fetches the achievements although the game is not in focus
 });
 
 test('a visit refreshes progress from over a day ago and keeps it on screen meanwhile', function (string $fetchedAt, int $fetches): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Passive));
     Queue::fake([FetchUserSteamGameAchievements::class, FetchSteamGameLandscapeImage::class]);
     $this->travelTo('2026-01-02 12:00:00');
     $user = User::factory()->create();
@@ -171,7 +223,7 @@ test('a visit refreshes progress from over a day ago and keeps it on screen mean
 ]);
 
 test('a refresh fetches once and blocks rolling until Steam has answered', function (): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Passive));
     Queue::fake([FetchUserSteamGameAchievements::class]);
     $user = User::factory()->create();
     ownIsaac($user, ['1' => false]);
@@ -206,7 +258,7 @@ test('the page explains why there is nothing to work on', function (array $achie
 
 test('a completed game shows one panel instead of the goals, also during a refresh', function (): void {
     Queue::fake();
-    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1), new CuratedAchievement('2', 'Second', weight: 1));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Passive), new CuratedAchievement('2', 'Second', weight: 1, type: AchievementType::Passive));
     $user = User::factory()->create();
     $game = ownIsaac($user, ['1' => false, '2' => true]);
     $page = Livewire::actingAs($user)->test('pages::isaac')
@@ -226,7 +278,7 @@ test('a completed game shows one panel instead of the goals, also during a refre
 });
 
 test('goals belong to one player', function (): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1), new CuratedAchievement('2', 'Second', weight: 1));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1, type: AchievementType::Passive), new CuratedAchievement('2', 'Second', weight: 1, type: AchievementType::Passive));
     [$user, $other] = User::factory()->count(2)->create();
     $game = ownIsaac($user, ['1' => false, '2' => false]);
     $foreignGoal = AchievementGoal::factory()->for($other)->for($game)->for($game->achievements()->firstOrFail())->create();

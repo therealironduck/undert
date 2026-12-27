@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AchievementType;
 use App\Enums\DedicatedGame;
 use App\Games\AchievementCatalog;
 use App\Games\CuratedAchievement;
@@ -55,7 +56,7 @@ test('it asks for an import while there are no achievements', function (): void 
 test('saving stores every field and opens the next achievement without a weight', function (): void {
     fakeIsaacCatalog(
         new CuratedAchievement('1', 'First'),
-        new CuratedAchievement('2', 'Second', weight: 2),
+        new CuratedAchievement('2', 'Second', weight: 2, type: AchievementType::Passive),
         new CuratedAchievement('3', 'Third'),
     );
 
@@ -63,6 +64,7 @@ test('saving stores every field and opens the next achievement without a weight'
         ->assertSet('name', '1')
         ->assertSeeInOrder(['None', 'Quality 0', 'Quality 4', 'Rigging'])
         ->set('weight', 6)
+        ->set('type', 'active')
         ->set('dependencySearch', 'sec')
         ->assertSee('Second')
         ->call('addDependency', '2')
@@ -74,11 +76,12 @@ test('saving stores every field and opens the next achievement without a weight'
         ->assertSee('2 of 3 reviewed')
         ->assertSet('name', '3')
         ->assertSet('weight', null)
+        ->assertSet('type', null)
         ->assertSet('requires', [])
         ->assertSet('hint', '');
 
     expect(AchievementCatalog::load(DedicatedGame::Isaac)->find('1'))
-        ->toEqual(new CuratedAchievement('1', 'First', weight: 6, requires: ['2'], hint: 'Defeat Mom', wikiUrl: 'https://example.test/first'));
+        ->toEqual(new CuratedAchievement('1', 'First', weight: 6, requires: ['2'], hint: 'Defeat Mom', wikiUrl: 'https://example.test/first', type: AchievementType::Active));
 });
 
 test('a saved achievement can be opened again and cleared', function (): void {
@@ -115,6 +118,17 @@ test('invalid values are not saved', function (string $field, mixed $value): voi
     'unencrypted link' => ['wikiUrl', 'http://example.test'],
 ]);
 
+test('a weight needs a type', function (): void {
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1));
+
+    curationTool()
+        ->assertSee('0 of 1 reviewed')
+        ->assertSet('name', '1')
+        ->call('save')
+        ->assertHasErrors('type')
+        ->assertSee('Choose whether it is active or passive.');
+});
+
 test('a circular dependency is refused, also when another tab created it', function (): void {
     fakeIsaacCatalog(new CuratedAchievement('1', 'First', requires: ['2']), new CuratedAchievement('2', 'Second'), new CuratedAchievement('3', 'Third'));
 
@@ -132,7 +146,7 @@ test('a circular dependency is refused, also when another tab created it', funct
 });
 
 test('next goes through the queue and starts over, and previous goes back by one', function (): void {
-    fakeIsaacCatalog(new CuratedAchievement('1', 'First'), new CuratedAchievement('2', 'Second', weight: 1), new CuratedAchievement('3', 'Third'));
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First'), new CuratedAchievement('2', 'Second', weight: 1, type: AchievementType::Passive), new CuratedAchievement('3', 'Third'));
 
     curationTool()
         ->call('next')->assertSet('name', '3')
@@ -189,10 +203,10 @@ test('the skipped filter lists skipped achievements, which can be brought back',
 test('a skipped achievement is reviewed once it gets a weight', function (?int $weight, bool $isSkipped): void {
     fakeIsaacCatalog(new CuratedAchievement('1', 'First', skipped: true));
 
-    curationTool(['achievement' => '1'])->set('weight', $weight)->set('hint', 'A hint')->call('save')->assertHasNoErrors();
+    curationTool(['achievement' => '1'])->set('weight', $weight)->set('type', 'passive')->set('hint', 'A hint')->call('save')->assertHasNoErrors();
 
     expect(AchievementCatalog::load(DedicatedGame::Isaac)->find('1'))
-        ->toEqual(new CuratedAchievement('1', 'First', weight: $weight, hint: 'A hint', skipped: $isSkipped));
+        ->toEqual(new CuratedAchievement('1', 'First', weight: $weight, hint: 'A hint', skipped: $isSkipped, type: AchievementType::Passive));
 })->with([
     'with a weight'    => [3, false],
     'without a weight' => [null, true],

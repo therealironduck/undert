@@ -56,8 +56,7 @@ final class AchievementCatalog
 
         return array_values(array_filter(
             $this->achievements,
-            fn (CuratedAchievement $achievement): bool => $achievement->weight !== null
-                && ! $achievement->skipped
+            fn (CuratedAchievement $achievement): bool => $achievement->isReviewed()
                 && ! isset($unlocked[$achievement->name])
                 && array_all($achievement->requires, fn (string $name): bool => isset($unlocked[$name])),
         ));
@@ -127,6 +126,7 @@ final class AchievementCatalog
                 $current?->hint,
                 $current?->wikiUrl,
                 $current->skipped ?? false,
+                $current?->type,
             );
         }, $steamAchievements));
     }
