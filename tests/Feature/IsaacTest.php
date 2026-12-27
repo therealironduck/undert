@@ -184,11 +184,31 @@ test('the page explains why there is nothing to work on', function (array $achie
     Livewire::actingAs($user)->test('pages::isaac')->assertSee($message);
 })->with([
     'nothing reviewed'  => [['1' => false], [], 'There is nothing to roll right now.'],
-    'all unlocked'      => [['1' => true], [], 'All achievements unlocked'],
     'private profile'   => [[], [], 'Steam did not share your progress.'],
     'no achievements'   => [[], [], 'No achievements available yet.'],
     'outdated progress' => [['1' => false], ['achievements_fetch_failed' => true], 'Your last known progress is shown.'],
 ]);
+
+test('a completed game shows one panel instead of the goals, also during a refresh', function (): void {
+    Queue::fake();
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1), new CuratedAchievement('2', 'Second', weight: 1));
+    $user = User::factory()->create();
+    $game = ownIsaac($user, ['1' => false, '2' => true]);
+    $page = Livewire::actingAs($user)->test('pages::isaac')
+        ->call('roll')
+        ->assertSee('Goal 1')
+        ->assertDontSee('All achievements unlocked');
+
+    $user->achievements()->updateExistingPivot($game->achievements()->where('name', '1')->sole(), ['achieved' => true]);
+
+    $page->call('$refresh')
+        ->assertSee('All achievements unlocked')
+        ->assertSee('You have unlocked all 2 achievements.')
+        ->assertDontSee(['Achievements to work on', 'Goal 1', 'There is nothing else to roll right now.'])
+        ->call('refreshAchievements')
+        ->assertSee(['All achievements unlocked', 'Loading achievements from Steam…'])
+        ->assertDontSee('Goal 1');
+});
 
 test('goals belong to one player', function (): void {
     fakeIsaacCatalog(new CuratedAchievement('1', 'First', weight: 1), new CuratedAchievement('2', 'Second', weight: 1));
