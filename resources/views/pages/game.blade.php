@@ -83,6 +83,41 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
             ->get();
     }
 
+    /**
+     * Which achievements only the connected partner, only this player, both or neither of them has unlocked.
+     * Null until both have the game in focus with progress that Steam has shared.
+     *
+     * @return array{partner: Collection<int, Achievement>, player: Collection<int, Achievement>, both: Collection<int, Achievement>, neither: Collection<int, Achievement>}|null
+     */
+    #[Computed]
+    public function comparison(): ?array
+    {
+        $focus = $this->focus;
+
+        if ($focus === null || $focus['partner'] === null || $focus['isWaitingForPartner'] || $focus['status'] !== AchievementProgressStatus::Available) {
+            return null;
+        }
+
+        [$playerUnlocks, $playerLocked] = $this->achievements
+            ->keyBy('id')
+            ->partition(fn (Achievement $achievement): bool => (bool) $achievement->pivot->achieved);
+        $partnerUnlocks = $focus['partner']->achievements()
+            ->where('achievements.steam_game_id', $this->gameId)
+            ->wherePivot('achieved', true)
+            ->orderByPivot('unlock_time', 'desc')
+            ->orderBy('achievements.display_name')
+            ->orderBy('achievements.id')
+            ->get()
+            ->keyBy('id');
+
+        return [
+            'partner' => $partnerUnlocks->diffKeys($playerUnlocks),
+            'player' => $playerUnlocks->diffKeys($partnerUnlocks),
+            'both' => $playerUnlocks->intersectByKeys($partnerUnlocks),
+            'neither' => $playerLocked->diffKeys($partnerUnlocks),
+        ];
+    }
+
     /** The accepted connection when there is one, or else an open request. */
     #[Computed]
     public function connection(): ?GameConnection
@@ -122,7 +157,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
 
     private function refreshFocus(): void
     {
-        unset($this->game, $this->focus, $this->isFocusFull, $this->achievements);
+        unset($this->game, $this->focus, $this->isFocusFull, $this->achievements, $this->comparison);
     }
 };
 ?>
@@ -191,6 +226,10 @@ new #[Layout('components.signed-in-layout', ['title' => 'Game'])] class extends 
             </div>
         </div>
     </section>
+
+    @if ($this->comparison !== null)
+        <x-achievement-comparison wire:key="comparison" :partner="$this->focus['partner']" :comparison="$this->comparison" :always-colored="$dedicatedGame !== null" />
+    @endif
 
     @if ($this->achievements->isNotEmpty())
         @php([$unlocked, $locked] = $this->achievements->partition(fn (Achievement $achievement): bool => (bool) $achievement->pivot->achieved))
