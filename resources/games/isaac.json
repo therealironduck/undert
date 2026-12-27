@@ -4,42 +4,46 @@
         "display_name": "Magdalene",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": 6,
+        "weight": 1,
         "requires": [],
         "hint": "Have 7 or more Red Heart Containers at one time",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Magdalene"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Magdalene",
+        "skipped": false
     },
     {
         "name": "2",
         "display_name": "Cain",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": 6,
+        "weight": 1,
         "requires": [],
         "hint": "Hold 55 Coins at one time",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cain"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cain",
+        "skipped": false
     },
     {
         "name": "3",
         "display_name": "Judas",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": 6,
+        "weight": 1,
         "requires": [
             "34"
         ],
         "hint": "Defeat Satan",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Judas"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Judas",
+        "skipped": false
     },
     {
         "name": "4",
         "display_name": "The Womb",
         "description": "Chapter 4 - The Womb unlocked.",
         "hidden": false,
-        "weight": 6,
+        "weight": 1,
         "requires": [],
         "hint": "Defeat Mom",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Womb"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Womb",
+        "skipped": false
     },
     {
         "name": "5",
@@ -49,7 +53,8 @@
         "weight": 1,
         "requires": [],
         "hint": "Defeat Mom",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Harbingers"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Harbingers",
+        "skipped": false
     },
     {
         "name": "6",
@@ -59,7 +64,8 @@
         "weight": 2,
         "requires": [],
         "hint": "Defeat Mom",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cube_of_Meat"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cube_of_Meat",
+        "skipped": false
     },
     {
         "name": "7",
@@ -71,7 +77,8 @@
             "5"
         ],
         "hint": "Defeat a Harbinger",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Book_of_Revelations"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Book_of_Revelations",
+        "skipped": false
     },
     {
         "name": "8",
@@ -83,7 +90,8 @@
             "150"
         ],
         "hint": "Defeat Mom's Heart 3 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Transcendence"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Transcendence",
+        "skipped": false
     },
     {
         "name": "9",
@@ -95,7 +103,8 @@
             "79"
         ],
         "hint": "Complete the Boss Rush as Azazel",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Nail"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Nail",
+        "skipped": false
     },
     {
         "name": "10",
@@ -107,7 +116,8 @@
             "141"
         ],
         "hint": "Defeat Mom's Heart 8 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/A_Quarter"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/A_Quarter",
+        "skipped": false
     },
     {
         "name": "11",
@@ -119,7 +129,8 @@
             "10"
         ],
         "hint": "Defeat Mom's Heart 9 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Dr._Fetus"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Dr._Fetus",
+        "skipped": false
     },
     {
         "name": "12",
@@ -131,7 +142,8 @@
             "28"
         ],
         "hint": "Destroy 100 Tinted Rocks",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Small_Rock"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Small_Rock",
+        "skipped": false
     },
     {
         "name": "13",
@@ -141,7 +153,8 @@
         "weight": 1,
         "requires": [],
         "hint": "Beat Chapter 1",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Monstro%27s_Tooth"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Monstro%27s_Tooth",
+        "skipped": false
     },
     {
         "name": "14",
@@ -153,7 +166,8 @@
             "13"
         ],
         "hint": "Beat Chapter 2",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Chubby"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Chubby",
+        "skipped": false
     },
     {
         "name": "15",
@@ -165,7 +179,8 @@
             "4"
         ],
         "hint": "Defeat Lokii",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Loki%27s_Horns"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Loki%27s_Horns",
+        "skipped": false
     },
     {
         "name": "16",
@@ -175,7 +190,8 @@
         "weight": 1,
         "requires": [],
         "hint": "Beat Basement 40 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Steven"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Steven",
+        "skipped": false
     },
     {
         "name": "17",
@@ -187,7 +203,8 @@
             "14"
         ],
         "hint": "Beat Chapter 2 30 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/C.H.A.D."
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/C.H.A.D.",
+        "skipped": false
     },
     {
         "name": "18",
@@ -196,10 +213,11 @@
         "hidden": false,
         "weight": 1,
         "requires": [
-            "14"
+            "17"
         ],
         "hint": "Beat Chapter 3 20 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Gish"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Gish",
+        "skipped": false
     },
     {
         "name": "19",
@@ -211,7 +229,8 @@
             "6"
         ],
         "hint": "Make a Super Bandage Girl by picking up 4 copies of Ball of Bandages in one run; see Unlocking Super Meat Boy & Super Bandage Girl",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Super_Bandage"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Super_Bandage",
+        "skipped": false
     },
     {
         "name": "20",
@@ -224,7 +243,8 @@
             "34"
         ],
         "hint": "Defeat Isaac as Magdalene",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Relic"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Relic",
+        "skipped": false
     },
     {
         "name": "21",
@@ -237,7 +257,8 @@
             "34"
         ],
         "hint": "Defeat Isaac as Cain",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Sack_of_Pennies"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Sack_of_Pennies",
+        "skipped": false
     },
     {
         "name": "22",
@@ -247,7 +268,8 @@
         "weight": 2,
         "requires": [],
         "hint": "Defeat all 7 Deadly Sins",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Book_of_Sin"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Book_of_Sin",
+        "skipped": false
     },
     {
         "name": "23",
@@ -259,7 +281,8 @@
             "18"
         ],
         "hint": "Defeat Gish",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Gish"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Gish",
+        "skipped": false
     },
     {
         "name": "24",
@@ -271,7 +294,8 @@
             "16"
         ],
         "hint": "Defeat Steven",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Steven"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Steven",
+        "skipped": false
     },
     {
         "name": "25",
@@ -283,7 +307,8 @@
             "17"
         ],
         "hint": "Defeat C.H.A.D.",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_C.H.A.D."
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_C.H.A.D.",
+        "skipped": false
     },
     {
         "name": "26",
@@ -293,7 +318,8 @@
         "weight": 2,
         "requires": [],
         "hint": "Visit 10 Arcades",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Gamekid"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Gamekid",
+        "skipped": false
     },
     {
         "name": "27",
@@ -303,7 +329,8 @@
         "weight": 4,
         "requires": [],
         "hint": "Defeat Mom, Mom's Heart, or It Lives! using The Bible",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Halo"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Halo",
+        "skipped": false
     },
     {
         "name": "28",
@@ -313,7 +340,8 @@
         "weight": 3,
         "requires": [],
         "hint": "Destroy 10 Tinted Rocks",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mr._Mega"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mr._Mega",
+        "skipped": false
     },
     {
         "name": "29",
@@ -326,7 +354,8 @@
             "32"
         ],
         "hint": "Defeat Isaac as ???",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_D6"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_D6",
+        "skipped": false
     },
     {
         "name": "30",
@@ -336,7 +365,8 @@
         "weight": 1,
         "requires": [],
         "hint": "Die 100 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Scissors"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Scissors",
+        "skipped": false
     },
     {
         "name": "31",
@@ -346,19 +376,21 @@
         "weight": 4,
         "requires": [],
         "hint": "Pick up any 2 of the following items in a single run: Bob's Rotten Head, Dead Cat, Cricket's Head, and Tammy's Head. Any 2 items that have the 'dead' item tag)",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Parasite"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Parasite",
+        "skipped": false
     },
     {
         "name": "32",
         "display_name": "???",
         "description": null,
         "hidden": true,
-        "weight": 6,
+        "weight": 1,
         "requires": [
             "162"
         ],
         "hint": "Defeat Mom's Heart 10 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/%3F%3F%3F_(Character)"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/%3F%3F%3F_(Character)",
+        "skipped": false
     },
     {
         "name": "33",
@@ -370,7 +402,8 @@
             "139"
         ],
         "hint": "Defeat Mom's Heart 5 times",
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "34",
@@ -382,7 +415,8 @@
             "32"
         ],
         "hint": "Defeat Mom's Heart 11 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/It_Lives"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/It_Lives",
+        "skipped": false
     },
     {
         "name": "35",
@@ -394,7 +428,8 @@
             "43"
         ],
         "hint": "Obtain three Yes Mother? items in one run",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mom%27s_Contacts"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mom%27s_Contacts",
+        "skipped": false
     },
     {
         "name": "36",
@@ -404,7 +439,8 @@
         "weight": 1,
         "requires": [],
         "hint": "Use XIII - Death 4 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Necronomicon"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Necronomicon",
+        "skipped": false
     },
     {
         "name": "37",
@@ -414,7 +450,8 @@
         "weight": 1,
         "requires": [],
         "hint": "Beat Chapter 1 without taking damage",
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "38",
@@ -426,7 +463,8 @@
             "37"
         ],
         "hint": "Beat Chapter 2 without taking damage",
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "39",
@@ -438,7 +476,8 @@
             "38"
         ],
         "hint": "Beat Chapter 3 without taking damage",
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "40",
@@ -450,7 +489,8 @@
             "39"
         ],
         "hint": "Beat Chapter 4 without taking damage",
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "41",
@@ -463,17 +503,19 @@
             "78"
         ],
         "hint": "Defeat ??? and The Lamb",
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "42",
         "display_name": "Eve",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": 6,
+        "weight": 1,
         "requires": [],
         "hint": "Don't pick up any Hearts for 2 floors in a row",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Eve"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Eve",
+        "skipped": false
     },
     {
         "name": "43",
@@ -485,7 +527,8 @@
             "34"
         ],
         "hint": "Defeat Satan as Isaac",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mom%27s_Knife"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mom%27s_Knife",
+        "skipped": false
     },
     {
         "name": "44",
@@ -498,7 +541,8 @@
             "42"
         ],
         "hint": "Defeat Satan as Eve",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Razor_Blade"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Razor_Blade",
+        "skipped": false
     },
     {
         "name": "45",
@@ -511,7 +555,8 @@
             "1"
         ],
         "hint": "Defeat Satan as Magdalene",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Guardian_Angel"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Guardian_Angel",
+        "skipped": false
     },
     {
         "name": "46",
@@ -524,7 +569,8 @@
             "2"
         ],
         "hint": "Defeat Satan as Cain",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bomb_Bag"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bomb_Bag",
+        "skipped": false
     },
     {
         "name": "47",
@@ -537,7 +583,8 @@
             "78"
         ],
         "hint": "Defeat The Lamb as Azazel",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Demon_Baby"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Demon_Baby",
+        "skipped": false
     },
     {
         "name": "48",
@@ -550,7 +597,8 @@
             "32"
         ],
         "hint": "Defeat Satan as ???",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Forget_Me_Now"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Forget_Me_Now",
+        "skipped": false
     },
     {
         "name": "49",
@@ -562,7 +610,8 @@
             "57"
         ],
         "hint": "Defeat ??? as Isaac",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/D20"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/D20",
+        "skipped": false
     },
     {
         "name": "50",
@@ -575,33 +624,36 @@
             "57"
         ],
         "hint": "Defeat ??? as Magdalene",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Celtic_Cross"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Celtic_Cross",
+        "skipped": false
     },
     {
         "name": "51",
         "display_name": "Abel",
         "description": null,
         "hidden": true,
-        "weight": 1,
+        "weight": 2,
         "requires": [
             "78",
             "2"
         ],
         "hint": "Defeat The Lamb as Cain",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Abel"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Abel",
+        "skipped": false
     },
     {
         "name": "52",
         "display_name": "Curved Horn",
         "description": null,
         "hidden": true,
-        "weight": 3,
+        "weight": 2,
         "requires": [
             "78",
             "3"
         ],
         "hint": "Defeat The Lamb as Judas",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Curved_Horn"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Curved_Horn",
+        "skipped": false
     },
     {
         "name": "53",
@@ -614,7 +666,8 @@
             "42"
         ],
         "hint": "Defeat ??? as Eve",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Sacrificial_Dagger"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Sacrificial_Dagger",
+        "skipped": false
     },
     {
         "name": "54",
@@ -627,20 +680,22 @@
             "67"
         ],
         "hint": "Defeat Isaac as Samson",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bloody_Lust"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bloody_Lust",
+        "skipped": false
     },
     {
         "name": "55",
         "display_name": "Blood Penny",
         "description": null,
         "hidden": true,
-        "weight": 1,
+        "weight": 2,
         "requires": [
             "67",
             "57"
         ],
         "hint": "Defeat ??? as Samson",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bloody_Penny"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bloody_Penny",
+        "skipped": false
     },
     {
         "name": "56",
@@ -653,7 +708,8 @@
             "34"
         ],
         "hint": "Defeat Satan as Samson",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blood_Rights"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blood_Rights",
+        "skipped": false
     },
     {
         "name": "57",
@@ -665,7 +721,8 @@
             "34"
         ],
         "hint": "Defeat Isaac 5 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Polaroid"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Polaroid",
+        "skipped": false
     },
     {
         "name": "58",
@@ -673,9 +730,12 @@
         "description": null,
         "hidden": true,
         "weight": 3,
-        "requires": [],
+        "requires": [
+            "155"
+        ],
         "hint": "Pick up both Key Pieces from the Angels in one run",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Dad%27s_Key"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Dad%27s_Key",
+        "skipped": false
     },
     {
         "name": "59",
@@ -687,27 +747,30 @@
             "154"
         ],
         "hint": "Donate 900 coins to the Donation Machine",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Candle"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Candle",
+        "skipped": false
     },
     {
         "name": "60",
         "display_name": "Burnt Penny",
         "description": null,
         "hidden": true,
-        "weight": 1,
+        "weight": 2,
         "requires": [],
         "hint": "Complete Beans! (challenge #13)",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Burnt_Penny"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Burnt_Penny",
+        "skipped": false
     },
     {
         "name": "61",
         "display_name": "Lucky Toe",
         "description": null,
         "hidden": true,
-        "weight": 1,
+        "weight": 2,
         "requires": [],
         "hint": "Blow up 20 Shopkeepers",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lucky_Toe"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lucky_Toe",
+        "skipped": false
     },
     {
         "name": "62",
@@ -719,7 +782,8 @@
             "165"
         ],
         "hint": "Complete The Family Man (challenge #19)",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Epic_Fetus"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Epic_Fetus",
+        "skipped": false
     },
     {
         "name": "63",
@@ -729,7 +793,8 @@
         "weight": 4,
         "requires": [],
         "hint": "Complete It's in the Cards (challenge #14)",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/SMB_Super_Fan"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/SMB_Super_Fan",
+        "skipped": false
     },
     {
         "name": "64",
@@ -739,7 +804,8 @@
         "weight": 2,
         "requires": [],
         "hint": "Play either Shell Game or Hell Game 100 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Counterfeit_Penny"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Counterfeit_Penny",
+        "skipped": false
     },
     {
         "name": "65",
@@ -749,7 +815,8 @@
         "weight": 2,
         "requires": [],
         "hint": "Become Guppy",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Guppy%27s_Hairball"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Guppy%27s_Hairball",
+        "skipped": false
     },
     {
         "name": "66",
@@ -759,17 +826,19 @@
         "weight": 1,
         "requires": [],
         "hint": "Take 10 Angel Room items",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Conquest"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Conquest",
+        "skipped": false
     },
     {
         "name": "67",
         "display_name": "Samson",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": 6,
+        "weight": 1,
         "requires": [],
         "hint": "Complete 2 floors in a row without taking damage",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Samson"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Samson",
+        "skipped": false
     },
     {
         "name": "68",
@@ -781,7 +850,8 @@
             "281"
         ],
         "hint": "Defeat Isaac 10 times",
-        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Triachnid"
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Triachnid",
+        "skipped": false
     },
     {
         "name": "69",
@@ -791,147 +861,191 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": true
     },
     {
         "name": "70",
         "display_name": "Isaac's Head",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete the Boss Rush as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Isaac%27s_Head",
+        "skipped": false
     },
     {
         "name": "71",
         "display_name": "Maggy's Faith",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "78",
+            "1"
+        ],
+        "hint": "Defeat The Lamb as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Maggy%27s_Faith",
+        "skipped": false
     },
     {
         "name": "72",
         "display_name": "Judas' Tongue",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "34",
+            "3"
+        ],
+        "hint": "Defeat Satan as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Judas%27_Tongue",
+        "skipped": false
     },
     {
         "name": "73",
         "display_name": "???'s Soul",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "32",
+            "78"
+        ],
+        "hint": "Defeat The Lamb as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/%3F%3F%3F%27s_Soul",
+        "skipped": false
     },
     {
         "name": "74",
         "display_name": "Samson's Lock",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "78",
+            "67"
+        ],
+        "hint": "Defeat The Lamb as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Samson%27s_Lock",
+        "skipped": false
     },
     {
         "name": "75",
         "display_name": "Cain's Eye",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "57",
+            "2"
+        ],
+        "hint": "Defeat ??? as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cain%27s_Eye",
+        "skipped": false
     },
     {
         "name": "76",
         "display_name": "Eve's Bird Foot",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "42",
+            "34"
+        ],
+        "hint": "Defeat Isaac as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Eve%27s_Bird_Foot",
+        "skipped": false
     },
     {
         "name": "77",
         "display_name": "The Left Hand",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "57",
+            "3"
+        ],
+        "hint": "Defeat Ultra Pride as any character, or ??? as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Left_Hand",
+        "skipped": false
     },
     {
         "name": "78",
         "display_name": "The Negative",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 6,
+        "requires": [
+            "3"
+        ],
+        "hint": "Defeat Satan 5 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Negative",
+        "skipped": false
     },
     {
         "name": "79",
         "display_name": "Azazel",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Make 3 Deals with the Devil in one run",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Azazel",
+        "skipped": false
     },
     {
         "name": "80",
         "display_name": "Lazarus",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Have 4 or more Soul Hearts at one time",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lazarus",
+        "skipped": false
     },
     {
         "name": "81",
         "display_name": "Eden",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "14"
+        ],
+        "hint": "Complete Chapter 4",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Eden",
+        "skipped": false
     },
     {
         "name": "82",
         "display_name": "The Lost",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "149"
+        ],
+        "hint": "Die in a Sacrifice Room while holding Missing Poster",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Lost",
+        "skipped": false
     },
     {
         "name": "83",
         "display_name": "Dead Boy",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "40"
+        ],
+        "hint": "Complete Chapter 6 without taking damage",
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "84",
@@ -941,887 +1055,1147 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": true
     },
     {
         "name": "85",
         "display_name": "Lucky Rock",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Destroy 100 rocks",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lucky_Rock",
+        "skipped": false
     },
     {
         "name": "86",
         "display_name": "The Cellar",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "16",
+            "5",
+            "346"
+        ],
+        "hint": "Beat all Basement bosses (except Baby Plum) (not restricted to beating bosses in The Basement)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cellar",
+        "skipped": false
     },
     {
         "name": "87",
         "display_name": "The Catacombs",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "17",
+            "5",
+            "346",
+            "347"
+        ],
+        "hint": "Beat all Caves bosses (except Bumbino) (not restricted to beating bosses in The Caves)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Catacombs",
+        "skipped": false
     },
     {
         "name": "88",
         "display_name": "The Necropolis",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "18",
+            "5",
+            "346",
+            "347"
+        ],
+        "hint": "Beat all Depths bosses (except Reap Creep) (not restricted to beating bosses in The Depths)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Necropolis",
+        "skipped": false
     },
     {
         "name": "89",
         "display_name": "Rune of Hagalaz",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete Pitch Black (challenge #1)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "90",
         "display_name": "Rune of Jera",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 6,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete High Brow (challenge #2)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "91",
         "display_name": "Rune of Ehwaz",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete Head Trauma (challenge #3)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "92",
         "display_name": "Rune of Dagaz",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "157"
+        ],
+        "hint": "Complete Darkness Falls (challenge #4)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "93",
         "display_name": "Rune of Ansuz",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "158"
+        ],
+        "hint": "Complete The Tank (challenge #5)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "94",
         "display_name": "Rune of Perthro",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 6,
+        "requires": [
+            "159"
+        ],
+        "hint": "Complete Solar System (challenge #6)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "95",
         "display_name": "Rune of Berkano",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "166"
+        ],
+        "hint": "Complete Purist (challenge #20)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "96",
         "display_name": "Rune of Algiz",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "161"
+        ],
+        "hint": "Complete Cat Got Your Tongue (challenge #8)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cards_and_Runes#Runes",
+        "skipped": false
     },
     {
         "name": "97",
         "display_name": "Chaos Card",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 6,
+        "requires": [
+            "162"
+        ],
+        "hint": "Complete Demo Man (challenge #9)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Chaos_Card",
+        "skipped": false
     },
     {
         "name": "98",
         "display_name": "Credit Card",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "163"
+        ],
+        "hint": "Complete Cursed! (challenge #10)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Credit_Card",
+        "skipped": false
     },
     {
         "name": "99",
         "display_name": "Rules Card",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "164"
+        ],
+        "hint": "Complete Glass Cannon (challenge #11)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Rules_Card",
+        "skipped": false
     },
     {
         "name": "100",
         "display_name": "Card Against Humanity",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete When Life Gives You Lemons (challenge #12)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/A_Card_Against_Humanity",
+        "skipped": false
     },
     {
         "name": "101",
         "display_name": "Swallowed Penny",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete Slow Roll (challenge #15)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Swallowed_Penny",
+        "skipped": false
     },
     {
         "name": "102",
         "display_name": "Robo-Baby 2.0",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete Computer Savvy (challenge #16)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Robo-Baby_2.0",
+        "skipped": false
     },
     {
         "name": "103",
         "display_name": "Death's Touch",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 4,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete Waka Waka (challenge #17)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Death%27s_Touch",
+        "skipped": false
     },
     {
         "name": "104",
         "display_name": "Technology .5",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 4,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete The Host (challenge #18)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Tech.5",
+        "skipped": false
     },
     {
         "name": "105",
         "display_name": "Missing No.",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "80"
+        ],
+        "hint": "Complete the Boss Rush as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Missing_No.",
+        "skipped": false
     },
     {
         "name": "106",
         "display_name": "Isaac's Tears",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "34"
+        ],
+        "hint": "Defeat Isaac as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Isaac%27s_Tears",
+        "skipped": false
     },
     {
         "name": "107",
         "display_name": "Guillotine",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "34",
+            "3"
+        ],
+        "hint": "Defeat Isaac as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Guillotine",
+        "skipped": false
     },
     {
         "name": "108",
         "display_name": "Judas' Shadow",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "3"
+        ],
+        "hint": "Complete the Boss Rush as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Judas%27_Shadow",
+        "skipped": false
     },
     {
         "name": "109",
         "display_name": "Maggy's Bow",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 3,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Complete the Boss Rush as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Maggy%27s_Bow",
+        "skipped": false
     },
     {
         "name": "110",
         "display_name": "Cain's Other Eye",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 3,
+        "requires": [
+            "2"
+        ],
+        "hint": "Complete the Boss Rush as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cain%27s_Other_Eye",
+        "skipped": false
     },
     {
         "name": "111",
         "display_name": "Black Lipstick",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "42",
+            "78"
+        ],
+        "hint": "Defeat The Lamb as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Black_Lipstick",
+        "skipped": false
     },
     {
         "name": "112",
         "display_name": "Eve's Mascara",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "42"
+        ],
+        "hint": "Complete the Boss Rush as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Eve%27s_Mascara",
+        "skipped": false
     },
     {
         "name": "113",
         "display_name": "Fate",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "32",
+            "57"
+        ],
+        "hint": "Defeat ??? as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Fate",
+        "skipped": false
     },
     {
         "name": "114",
         "display_name": "???'s Only Friend",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "32"
+        ],
+        "hint": "Complete the Boss Rush as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/%3F%3F%3F%27s_Only_Friend",
+        "skipped": false
     },
     {
         "name": "115",
         "display_name": "Samson's Chains",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "67"
+        ],
+        "hint": "Complete the Boss Rush as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Samson%27s_Chains",
+        "skipped": false
     },
     {
         "name": "116",
         "display_name": "Lazarus' Rags",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "34",
+            "80"
+        ],
+        "hint": "Defeat Isaac as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lazarus%27_Rags",
+        "skipped": false
     },
     {
         "name": "117",
         "display_name": "Broken Ankh",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "80",
+            "34"
+        ],
+        "hint": "Defeat Satan as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Broken_Ankh",
+        "skipped": false
     },
     {
         "name": "118",
         "display_name": "Store Credit",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "57",
+            "80"
+        ],
+        "hint": "Defeat ??? as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Store_Credit",
+        "skipped": false
     },
     {
         "name": "119",
         "display_name": "Pandora's Box",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 3,
+        "requires": [
+            "78",
+            "80"
+        ],
+        "hint": "Defeat The Lamb as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Pandora%27s_Box",
+        "skipped": false
     },
     {
         "name": "120",
         "display_name": "Suicide King",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "160"
+        ],
+        "hint": "Complete Suicide King (challenge #7)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Suicide_King",
+        "skipped": false
     },
     {
         "name": "121",
         "display_name": "Blank Card",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 3,
+        "requires": [
+            "81",
+            "34"
+        ],
+        "hint": "Defeat Isaac as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blank_Card",
+        "skipped": false
     },
     {
         "name": "122",
         "display_name": "Book of Secrets",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "34",
+            "81"
+        ],
+        "hint": "Defeat Satan as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Book_of_Secrets",
+        "skipped": false
     },
     {
         "name": "123",
         "display_name": "Mysterious Paper",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "57",
+            "81"
+        ],
+        "hint": "Defeat ??? as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mysterious_Paper",
+        "skipped": false
     },
     {
         "name": "124",
         "display_name": "Mystery Sack",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 3,
+        "requires": [
+            "78",
+            "81"
+        ],
+        "hint": "Defeat The Lamb as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Mystery_Sack",
+        "skipped": false
     },
     {
         "name": "125",
         "display_name": "Undefined",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "81"
+        ],
+        "hint": "Complete the Boss Rush as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Undefined",
+        "skipped": false
     },
     {
         "name": "126",
         "display_name": "Satanic Bible",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "34",
+            "79"
+        ],
+        "hint": "Defeat Isaac as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Satanic_Bible",
+        "skipped": false
     },
     {
         "name": "127",
         "display_name": "Daemon's Tail",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "34",
+            "79"
+        ],
+        "hint": "Defeat Satan as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Daemon%27s_Tail",
+        "skipped": false
     },
     {
         "name": "128",
         "display_name": "Abaddon",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "57",
+            "79"
+        ],
+        "hint": "Defeat ??? as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Abaddon",
+        "skipped": false
     },
     {
         "name": "129",
         "display_name": "Isaac's Heart",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "82",
+            "34"
+        ],
+        "hint": "Defeat Isaac as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Isaac%27s_Heart",
+        "skipped": false
     },
     {
         "name": "130",
         "display_name": "The Mind",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "34",
+            "82"
+        ],
+        "hint": "Defeat Satan as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Mind",
+        "skipped": false
     },
     {
         "name": "131",
         "display_name": "The Body",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "57",
+            "82"
+        ],
+        "hint": "Defeat ??? as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Body",
+        "skipped": false
     },
     {
         "name": "132",
         "display_name": "The Soul",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "78",
+            "82"
+        ],
+        "hint": "Defeat The Lamb as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Soul",
+        "skipped": false
     },
     {
         "name": "134",
         "display_name": "Blue Map",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Donate 10 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blue_Map",
+        "skipped": false
     },
     {
         "name": "135",
         "display_name": "There's Options",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "151"
+        ],
+        "hint": "Donate 50 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/There%27s_Options",
+        "skipped": false
     },
     {
         "name": "136",
         "display_name": "Black Candle",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "152"
+        ],
+        "hint": "Donate 150 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Black_Candle",
+        "skipped": false
     },
     {
         "name": "138",
         "display_name": "Stop Watch",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 5,
+        "requires": [
+            "59"
+        ],
+        "hint": "Donate 999 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Stop_Watch",
+        "skipped": false
     },
     {
         "name": "139",
         "display_name": "Wire Coat Hanger",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "159"
+        ],
+        "hint": "Defeat Mom's Heart 4 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Wire_Coat_Hanger",
+        "skipped": false
     },
     {
         "name": "140",
         "display_name": "Ipecac",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 5,
+        "requires": [
+            "33"
+        ],
+        "hint": "Defeat Mom's Heart 6 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Ipecac",
+        "skipped": false
     },
     {
         "name": "141",
         "display_name": "Experimental Treatment",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "140"
+        ],
+        "hint": "Defeat Mom's Heart 7 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Experimental_Treatment",
+        "skipped": false
     },
     {
         "name": "142",
         "display_name": "Krampus",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Take 20 items from Devil Rooms",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Krampus",
+        "skipped": false
     },
     {
         "name": "143",
         "display_name": "Head of Krampus",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "142"
+        ],
+        "hint": "Defeat Krampus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Head_of_Krampus",
+        "skipped": false
     },
     {
         "name": "144",
         "display_name": "Super Meat Boy",
         "description": "Built him out of meat cubes.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "6"
+        ],
+        "hint": "Make a Super Meat Boy by picking up 4 copies of Cube of Meat in one run",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cube_of_Meat",
+        "skipped": false
     },
     {
         "name": "145",
         "display_name": "Butter Bean",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Destroy 100 Poops",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Butter_Bean",
+        "skipped": false
     },
     {
         "name": "146",
         "display_name": "Little Baggy",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Pick up any 2 items that have the 'syringe' item tag",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Little_Baggy",
+        "skipped": false
     },
     {
         "name": "147",
         "display_name": "Blood Bag",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 3,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Use the Blood Donation Machine 30 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blood_Bag",
+        "skipped": false
     },
     {
         "name": "148",
         "display_name": "The D4",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 2,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Blow up 30 Slot Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/D4",
+        "skipped": false
     },
     {
         "name": "149",
         "display_name": "Missing Poster",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "78"
+        ],
+        "hint": "Defeat The Lamb as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Missing_Poster",
+        "skipped": false
     },
     {
         "name": "150",
         "display_name": "Rubber Cement",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 4,
+        "requires": [
+            "81"
+        ],
+        "hint": "Defeat Mom's Heart 2 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Rubber_Cement",
+        "skipped": false
     },
     {
         "name": "151",
         "display_name": "Store Upgrade lv.1",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 5,
+        "requires": [
+            "134"
+        ],
+        "hint": "Donate 20 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Shop#Levels",
+        "skipped": false
     },
     {
         "name": "152",
         "display_name": "Store Upgrade lv.2",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 5,
+        "requires": [
+            "135"
+        ],
+        "hint": "Donate 100 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Shop#Levels",
+        "skipped": false
     },
     {
         "name": "153",
         "display_name": "Store Upgrade lv.3",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 5,
+        "requires": [
+            "136"
+        ],
+        "hint": "Donate 200 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Shop#Levels",
+        "skipped": false
     },
     {
         "name": "154",
         "display_name": "Store Upgrade lv.4",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 5,
+        "requires": [
+            "137"
+        ],
+        "hint": "Donate 600 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Shop#Levels",
+        "skipped": false
     },
     {
         "name": "155",
         "display_name": "Angels",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "81"
+        ],
+        "hint": "Complete Chapter 6",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Angel",
+        "skipped": false
     },
     {
         "name": "156",
         "display_name": "Godhead",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 5,
+        "requires": [
+            "82",
+            "34",
+            "57",
+            "78",
+            "155",
+            "234",
+            "407",
+            "635"
+        ],
+        "hint": "Earn all  12 Completion Marks on Hard mode as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Godhead",
+        "skipped": false
     },
     {
         "name": "157",
         "display_name": "Darkness Falls",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "57",
+            "42",
+            "234"
+        ],
+        "hint": "Defeat Mom's Heart 11 times and defeat ??? as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Darkness_Falls",
+        "skipped": false
     },
     {
         "name": "158",
         "display_name": "The Tank",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Have 7 or more Red Heart Containers at one time",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Tank",
+        "skipped": false
     },
     {
         "name": "159",
         "display_name": "Solar System",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "150"
+        ],
+        "hint": "Defeat Mom's Heart 3 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Solar_System",
+        "skipped": false
     },
     {
         "name": "160",
         "display_name": "Suicide King",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "80",
+            "234"
+        ],
+        "hint": "Defeat Mom's Heart 11 times and unlock Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Suicide_King_(Challenge)",
+        "skipped": false
     },
     {
         "name": "161",
         "display_name": "Cat Got Your Tongue",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Become Guppy",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cat_Got_Your_Tongue",
+        "skipped": false
     },
     {
         "name": "162",
         "display_name": "Demo Man",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "10"
+        ],
+        "hint": "Defeat Mom's Heart 9 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Demo_Man",
+        "skipped": false
     },
     {
         "name": "163",
         "display_name": "Cursed!",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Have 7 or more Red Heart Containers at one time",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cursed!",
+        "skipped": false
     },
     {
         "name": "164",
         "display_name": "Glass Cannon",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "62",
+            "3"
+        ],
+        "hint": "Beat The Family Man (challenge #19), defeat Lokii, and unlock Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Glass_Cannon_(Challenge)",
+        "skipped": false
     },
     {
         "name": "165",
         "display_name": "The Family Man",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "155"
+        ],
+        "hint": "Pick up both Key Pieces from the Angels in one run",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Family_Man",
+        "skipped": false
     },
     {
         "name": "166",
         "display_name": "Purist",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Purist",
+        "skipped": false
     },
     {
         "name": "133",
         "display_name": "The D100",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "82"
+        ],
+        "hint": "Complete the Boss Rush as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/D100",
+        "skipped": false
     },
     {
         "name": "137",
         "display_name": "Red Candle",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 2,
+        "requires": [
+            "153"
+        ],
+        "hint": "Donate 400 Coins to the Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Red_Candle",
+        "skipped": false
     },
     {
         "name": "167",
         "display_name": "Lost Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Defeat Mom's Heart on Hard mode as Isaac",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "168",
         "display_name": "Cute Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "1"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Magdalene",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "169",
         "display_name": "Crow Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "42"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "170",
         "display_name": "Shadow Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "3"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Judas",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "171",
         "display_name": "Glass Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "2"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Cain",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "172",
         "display_name": "Wrapped Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "80"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "173",
@@ -1829,59 +2203,75 @@
         "description": null,
         "hidden": true,
         "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "requires": [
+            "79"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "174",
         "display_name": "Dead Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "32"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as ???",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "175",
         "display_name": "-0- Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "82"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "176",
         "display_name": "Glitch Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "81"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "177",
         "display_name": "Fighting Baby",
         "description": null,
         "hidden": true,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "weight": 1,
+        "requires": [
+            "67"
+        ],
+        "hint": "Defeat Mom's Heart on Hard mode as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Co-op",
+        "skipped": false
     },
     {
         "name": "178",
         "display_name": "Lord of the Flies",
         "description": "You became Lord of the Flies.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null
+        "hint": "Become Beelzebub",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Beelzebub",
+        "skipped": false
     },
     {
         "name": "179",
@@ -1891,7 +2281,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "180",
@@ -1901,7 +2292,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "181",
@@ -1911,7 +2303,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "182",
@@ -1921,7 +2314,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "183",
@@ -1931,7 +2325,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "184",
@@ -1941,7 +2336,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "185",
@@ -1951,7 +2347,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "186",
@@ -1961,7 +2358,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "187",
@@ -1971,7 +2369,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "188",
@@ -1981,7 +2380,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "189",
@@ -1991,7 +2391,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "190",
@@ -2001,7 +2402,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "192",
@@ -2011,7 +2413,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "193",
@@ -2021,7 +2424,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "194",
@@ -2031,7 +2435,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "195",
@@ -2041,7 +2446,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "196",
@@ -2051,7 +2457,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "197",
@@ -2061,7 +2468,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "198",
@@ -2071,7 +2479,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "199",
@@ -2081,7 +2490,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "200",
@@ -2091,7 +2501,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "201",
@@ -2101,7 +2512,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "202",
@@ -2111,7 +2523,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "203",
@@ -2121,7 +2534,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "218",
@@ -2131,7 +2545,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "219",
@@ -2141,7 +2556,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "220",
@@ -2151,7 +2567,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "221",
@@ -2161,7 +2578,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "222",
@@ -2171,7 +2589,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "224",
@@ -2181,7 +2600,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "225",
@@ -2191,7 +2611,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "226",
@@ -2201,7 +2622,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "227",
@@ -2211,7 +2633,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "228",
@@ -2221,7 +2644,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "229",
@@ -2231,7 +2655,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "230",
@@ -2241,7 +2666,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "231",
@@ -2251,7 +2677,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "232",
@@ -2261,7 +2688,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "233",
@@ -2271,7 +2699,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "234",
@@ -2281,7 +2710,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "242",
@@ -2291,7 +2721,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "244",
@@ -2301,7 +2732,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "245",
@@ -2311,7 +2743,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "265",
@@ -2321,7 +2754,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "266",
@@ -2331,7 +2765,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "267",
@@ -2341,7 +2776,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "268",
@@ -2351,7 +2787,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "269",
@@ -2361,7 +2798,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "270",
@@ -2371,7 +2809,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "271",
@@ -2381,7 +2820,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "272",
@@ -2391,7 +2831,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "273",
@@ -2401,7 +2842,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "274",
@@ -2411,7 +2853,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "205",
@@ -2421,7 +2864,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "206",
@@ -2431,7 +2875,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "207",
@@ -2441,7 +2886,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "208",
@@ -2451,7 +2897,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "209",
@@ -2461,7 +2908,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "210",
@@ -2471,7 +2919,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "211",
@@ -2481,7 +2930,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "212",
@@ -2491,7 +2941,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "213",
@@ -2501,7 +2952,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "214",
@@ -2511,7 +2963,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "215",
@@ -2521,7 +2974,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "216",
@@ -2531,7 +2985,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "223",
@@ -2541,7 +2996,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "252",
@@ -2551,7 +3007,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "253",
@@ -2561,7 +3018,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "254",
@@ -2571,7 +3029,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "255",
@@ -2581,7 +3040,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "256",
@@ -2591,7 +3051,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "257",
@@ -2601,7 +3062,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "258",
@@ -2611,7 +3073,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "259",
@@ -2621,7 +3084,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "260",
@@ -2631,7 +3095,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "261",
@@ -2641,7 +3106,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "262",
@@ -2651,7 +3117,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "263",
@@ -2661,7 +3128,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "243",
@@ -2671,7 +3139,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "275",
@@ -2681,7 +3150,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "246",
@@ -2691,7 +3161,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "247",
@@ -2701,7 +3172,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "248",
@@ -2711,7 +3183,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "249",
@@ -2721,7 +3194,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "250",
@@ -2731,7 +3205,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "276",
@@ -2741,7 +3216,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "191",
@@ -2751,7 +3227,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "204",
@@ -2761,7 +3238,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "217",
@@ -2771,7 +3249,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "235",
@@ -2781,7 +3260,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "236",
@@ -2791,7 +3271,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "237",
@@ -2801,7 +3282,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "238",
@@ -2811,7 +3293,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "239",
@@ -2821,7 +3304,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "240",
@@ -2831,7 +3315,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "241",
@@ -2841,7 +3326,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "251",
@@ -2851,7 +3337,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "264",
@@ -2861,7 +3348,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "277",
@@ -2871,7 +3359,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "278",
@@ -2881,7 +3370,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "279",
@@ -2891,7 +3381,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "280",
@@ -2901,7 +3392,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "281",
@@ -2911,7 +3403,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "282",
@@ -2921,7 +3414,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "283",
@@ -2931,7 +3425,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "284",
@@ -2941,7 +3436,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "285",
@@ -2951,7 +3447,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "286",
@@ -2961,7 +3458,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "287",
@@ -2971,7 +3469,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "288",
@@ -2981,7 +3480,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "289",
@@ -2991,7 +3491,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "290",
@@ -3001,7 +3502,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "291",
@@ -3011,7 +3513,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "292",
@@ -3021,7 +3524,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "293",
@@ -3031,7 +3535,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "294",
@@ -3041,7 +3546,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "295",
@@ -3051,7 +3557,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "296",
@@ -3061,7 +3568,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "297",
@@ -3071,7 +3579,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "298",
@@ -3081,7 +3590,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "299",
@@ -3091,7 +3601,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "300",
@@ -3101,7 +3612,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "301",
@@ -3111,7 +3623,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "302",
@@ -3121,7 +3634,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "303",
@@ -3131,7 +3645,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "304",
@@ -3141,7 +3656,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "305",
@@ -3151,7 +3667,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "306",
@@ -3161,7 +3678,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "307",
@@ -3171,7 +3689,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "308",
@@ -3181,7 +3700,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "309",
@@ -3191,7 +3711,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "310",
@@ -3201,7 +3722,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "311",
@@ -3211,7 +3733,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "312",
@@ -3221,7 +3744,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "313",
@@ -3231,7 +3755,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "314",
@@ -3241,7 +3766,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "315",
@@ -3251,7 +3777,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "316",
@@ -3261,7 +3788,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "317",
@@ -3271,7 +3799,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "318",
@@ -3281,7 +3810,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "319",
@@ -3291,7 +3821,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "320",
@@ -3301,7 +3832,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "321",
@@ -3311,7 +3843,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "322",
@@ -3321,7 +3854,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "323",
@@ -3331,7 +3865,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "324",
@@ -3341,7 +3876,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "325",
@@ -3351,7 +3887,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "326",
@@ -3361,7 +3898,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "327",
@@ -3371,7 +3909,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "328",
@@ -3381,7 +3920,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "329",
@@ -3391,7 +3931,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "330",
@@ -3401,7 +3942,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "331",
@@ -3411,7 +3953,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "332",
@@ -3421,7 +3964,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "333",
@@ -3431,7 +3975,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "334",
@@ -3441,7 +3986,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "335",
@@ -3451,7 +3997,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "336",
@@ -3461,7 +4008,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "337",
@@ -3471,7 +4019,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "338",
@@ -3481,7 +4030,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "339",
@@ -3491,7 +4041,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "340",
@@ -3501,7 +4052,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "341",
@@ -3511,7 +4063,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "342",
@@ -3521,7 +4074,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "343",
@@ -3531,7 +4085,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "344",
@@ -3541,7 +4096,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "345",
@@ -3551,7 +4107,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "346",
@@ -3561,7 +4118,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "347",
@@ -3571,7 +4129,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "348",
@@ -3581,7 +4140,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "349",
@@ -3591,7 +4151,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "350",
@@ -3601,7 +4162,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "351",
@@ -3611,7 +4173,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "352",
@@ -3621,7 +4184,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "353",
@@ -3631,7 +4195,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "354",
@@ -3641,7 +4206,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "355",
@@ -3651,7 +4217,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "356",
@@ -3661,7 +4228,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "357",
@@ -3671,7 +4239,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "358",
@@ -3681,7 +4250,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "359",
@@ -3691,7 +4261,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "360",
@@ -3701,7 +4272,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "361",
@@ -3711,7 +4283,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "362",
@@ -3721,7 +4294,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "363",
@@ -3731,7 +4305,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "364",
@@ -3741,7 +4316,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "365",
@@ -3751,7 +4327,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "366",
@@ -3761,7 +4338,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "367",
@@ -3771,7 +4349,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "368",
@@ -3781,7 +4360,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "369",
@@ -3791,7 +4371,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "370",
@@ -3801,7 +4382,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "371",
@@ -3811,7 +4393,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "372",
@@ -3821,7 +4404,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "373",
@@ -3831,7 +4415,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "374",
@@ -3841,7 +4426,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "375",
@@ -3851,7 +4437,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "376",
@@ -3861,7 +4448,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "377",
@@ -3871,7 +4459,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "378",
@@ -3881,7 +4470,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "379",
@@ -3891,7 +4481,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "380",
@@ -3901,7 +4492,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "381",
@@ -3911,7 +4503,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "383",
@@ -3921,7 +4514,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "384",
@@ -3931,7 +4525,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "385",
@@ -3941,7 +4536,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "386",
@@ -3951,7 +4547,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "388",
@@ -3961,7 +4558,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "389",
@@ -3971,7 +4569,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "390",
@@ -3981,7 +4580,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "391",
@@ -3991,7 +4591,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "392",
@@ -4001,7 +4602,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "393",
@@ -4011,7 +4613,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "394",
@@ -4021,7 +4624,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "395",
@@ -4031,7 +4635,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "396",
@@ -4041,7 +4646,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "397",
@@ -4051,7 +4657,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "398",
@@ -4061,7 +4668,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "399",
@@ -4071,7 +4679,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "400",
@@ -4081,7 +4690,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "401",
@@ -4091,7 +4701,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "402",
@@ -4101,7 +4712,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "403",
@@ -4111,7 +4723,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "382",
@@ -4121,7 +4734,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "387",
@@ -4131,7 +4745,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "404",
@@ -4141,7 +4756,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "405",
@@ -4151,7 +4767,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "406",
@@ -4161,7 +4778,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "407",
@@ -4171,7 +4789,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "408",
@@ -4181,7 +4800,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "409",
@@ -4191,7 +4811,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "410",
@@ -4201,7 +4822,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "411",
@@ -4211,7 +4833,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "412",
@@ -4221,7 +4844,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "413",
@@ -4231,7 +4855,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "414",
@@ -4241,7 +4866,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "415",
@@ -4251,7 +4877,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "416",
@@ -4261,7 +4888,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "417",
@@ -4271,7 +4899,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "418",
@@ -4281,7 +4910,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "419",
@@ -4291,7 +4921,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "420",
@@ -4301,7 +4932,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "421",
@@ -4311,7 +4943,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "422",
@@ -4321,7 +4954,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "423",
@@ -4331,7 +4965,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "424",
@@ -4341,7 +4976,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "425",
@@ -4351,7 +4987,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "426",
@@ -4361,7 +4998,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "427",
@@ -4371,7 +5009,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "428",
@@ -4381,7 +5020,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "429",
@@ -4391,7 +5031,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "430",
@@ -4401,7 +5042,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "431",
@@ -4411,7 +5053,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "432",
@@ -4421,7 +5064,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "433",
@@ -4431,7 +5075,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "434",
@@ -4441,7 +5086,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "435",
@@ -4451,7 +5097,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "436",
@@ -4461,7 +5108,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "437",
@@ -4471,7 +5119,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "438",
@@ -4481,7 +5130,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "439",
@@ -4491,7 +5141,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "440",
@@ -4501,7 +5152,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "441",
@@ -4511,7 +5163,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "442",
@@ -4521,7 +5174,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "443",
@@ -4531,7 +5185,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "444",
@@ -4541,7 +5196,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "445",
@@ -4551,7 +5207,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "446",
@@ -4561,7 +5218,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "447",
@@ -4571,7 +5229,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "448",
@@ -4581,7 +5240,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "449",
@@ -4591,7 +5251,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "450",
@@ -4601,7 +5262,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "451",
@@ -4611,7 +5273,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "452",
@@ -4621,7 +5284,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "453",
@@ -4631,7 +5295,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "454",
@@ -4641,7 +5306,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "455",
@@ -4651,7 +5317,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "456",
@@ -4661,7 +5328,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "457",
@@ -4671,7 +5339,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "458",
@@ -4681,7 +5350,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "459",
@@ -4691,7 +5361,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "460",
@@ -4701,7 +5372,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "461",
@@ -4711,7 +5383,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "462",
@@ -4721,7 +5394,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "463",
@@ -4731,7 +5405,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "464",
@@ -4741,7 +5416,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "465",
@@ -4751,7 +5427,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "466",
@@ -4761,7 +5438,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "467",
@@ -4771,7 +5449,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "468",
@@ -4781,7 +5460,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "469",
@@ -4791,7 +5471,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "470",
@@ -4801,7 +5482,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "471",
@@ -4811,7 +5493,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "472",
@@ -4821,7 +5504,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "473",
@@ -4831,7 +5515,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "474",
@@ -4841,7 +5526,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "475",
@@ -4851,7 +5537,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "476",
@@ -4861,7 +5548,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "477",
@@ -4871,7 +5559,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "478",
@@ -4881,7 +5570,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "479",
@@ -4891,7 +5581,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "480",
@@ -4901,7 +5592,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "481",
@@ -4911,7 +5603,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "482",
@@ -4921,7 +5614,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "483",
@@ -4931,7 +5625,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "484",
@@ -4941,7 +5636,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "485",
@@ -4951,7 +5647,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "486",
@@ -4961,7 +5658,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "487",
@@ -4971,7 +5669,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "488",
@@ -4981,7 +5680,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "489",
@@ -4991,7 +5691,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "490",
@@ -5001,7 +5702,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "491",
@@ -5011,7 +5713,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "492",
@@ -5021,7 +5724,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "493",
@@ -5031,7 +5735,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "494",
@@ -5041,7 +5746,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "495",
@@ -5051,7 +5757,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "496",
@@ -5061,7 +5768,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "497",
@@ -5071,7 +5779,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "498",
@@ -5081,7 +5790,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "499",
@@ -5091,7 +5801,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "500",
@@ -5101,7 +5812,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "501",
@@ -5111,7 +5823,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "502",
@@ -5121,7 +5834,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "503",
@@ -5131,7 +5845,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "504",
@@ -5141,7 +5856,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "505",
@@ -5151,7 +5867,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "506",
@@ -5161,7 +5878,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "507",
@@ -5171,7 +5889,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "508",
@@ -5181,7 +5900,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "509",
@@ -5191,7 +5911,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "510",
@@ -5201,7 +5922,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "511",
@@ -5211,7 +5933,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "512",
@@ -5221,7 +5944,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "513",
@@ -5231,7 +5955,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "514",
@@ -5241,7 +5966,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "515",
@@ -5251,7 +5977,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "516",
@@ -5261,7 +5988,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "517",
@@ -5271,7 +5999,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "518",
@@ -5281,7 +6010,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "519",
@@ -5291,7 +6021,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "520",
@@ -5301,7 +6032,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "521",
@@ -5311,7 +6043,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "522",
@@ -5321,7 +6054,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "523",
@@ -5331,7 +6065,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "524",
@@ -5341,7 +6076,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "525",
@@ -5351,7 +6087,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "526",
@@ -5361,7 +6098,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "527",
@@ -5371,7 +6109,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "528",
@@ -5381,7 +6120,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "529",
@@ -5391,7 +6131,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "530",
@@ -5401,7 +6142,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "531",
@@ -5411,7 +6153,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "532",
@@ -5421,7 +6164,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "533",
@@ -5431,7 +6175,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "534",
@@ -5441,7 +6186,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "535",
@@ -5451,7 +6197,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "536",
@@ -5461,7 +6208,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "537",
@@ -5471,7 +6219,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "538",
@@ -5481,7 +6230,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "539",
@@ -5491,7 +6241,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "540",
@@ -5501,7 +6252,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "541",
@@ -5511,7 +6263,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "542",
@@ -5521,7 +6274,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "543",
@@ -5531,7 +6285,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "544",
@@ -5541,7 +6296,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "545",
@@ -5551,7 +6307,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "546",
@@ -5561,7 +6318,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "547",
@@ -5571,7 +6329,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "548",
@@ -5581,7 +6340,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "549",
@@ -5591,7 +6351,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "550",
@@ -5601,7 +6362,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "551",
@@ -5611,7 +6373,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "552",
@@ -5621,7 +6384,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "553",
@@ -5631,7 +6395,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "554",
@@ -5641,7 +6406,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "555",
@@ -5651,7 +6417,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "556",
@@ -5661,7 +6428,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "557",
@@ -5671,7 +6439,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "558",
@@ -5681,7 +6450,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "559",
@@ -5691,7 +6461,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "560",
@@ -5701,7 +6472,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "561",
@@ -5711,7 +6483,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "562",
@@ -5721,7 +6494,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "563",
@@ -5731,7 +6505,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "564",
@@ -5741,7 +6516,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "565",
@@ -5751,7 +6527,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "566",
@@ -5761,7 +6538,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "567",
@@ -5771,7 +6549,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "568",
@@ -5781,7 +6560,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "569",
@@ -5791,7 +6571,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "570",
@@ -5801,7 +6582,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "571",
@@ -5811,7 +6593,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "572",
@@ -5821,7 +6604,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "573",
@@ -5831,7 +6615,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "574",
@@ -5841,7 +6626,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "575",
@@ -5851,7 +6637,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "576",
@@ -5861,7 +6648,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "577",
@@ -5871,7 +6659,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "578",
@@ -5881,7 +6670,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "579",
@@ -5891,7 +6681,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "580",
@@ -5901,7 +6692,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "581",
@@ -5911,7 +6703,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "582",
@@ -5921,7 +6714,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "583",
@@ -5931,7 +6725,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "584",
@@ -5941,7 +6736,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "585",
@@ -5951,7 +6747,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "586",
@@ -5961,7 +6758,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "587",
@@ -5971,7 +6769,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "588",
@@ -5981,7 +6780,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "589",
@@ -5991,7 +6791,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "590",
@@ -6001,7 +6802,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "591",
@@ -6011,7 +6813,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "592",
@@ -6021,7 +6824,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "593",
@@ -6031,7 +6835,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "594",
@@ -6041,7 +6846,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "595",
@@ -6051,7 +6857,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "596",
@@ -6061,7 +6868,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "597",
@@ -6071,7 +6879,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "598",
@@ -6081,7 +6890,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "599",
@@ -6091,7 +6901,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "600",
@@ -6101,7 +6912,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "601",
@@ -6111,7 +6923,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "602",
@@ -6121,7 +6934,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "603",
@@ -6131,7 +6945,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "604",
@@ -6141,7 +6956,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "605",
@@ -6151,7 +6967,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "606",
@@ -6161,7 +6978,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "607",
@@ -6171,7 +6989,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "608",
@@ -6181,7 +7000,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "609",
@@ -6191,7 +7011,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "610",
@@ -6201,7 +7022,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "611",
@@ -6211,7 +7033,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "612",
@@ -6221,7 +7044,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "613",
@@ -6231,7 +7055,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "614",
@@ -6241,7 +7066,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "615",
@@ -6251,7 +7077,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "616",
@@ -6261,7 +7088,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "617",
@@ -6271,7 +7099,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "618",
@@ -6281,7 +7110,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "619",
@@ -6291,7 +7121,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "620",
@@ -6301,7 +7132,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "621",
@@ -6311,7 +7143,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "622",
@@ -6321,7 +7154,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "623",
@@ -6331,7 +7165,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "624",
@@ -6341,7 +7176,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "625",
@@ -6351,7 +7187,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "626",
@@ -6361,7 +7198,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "627",
@@ -6371,7 +7209,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "628",
@@ -6381,7 +7220,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "629",
@@ -6391,7 +7231,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "630",
@@ -6401,7 +7242,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "631",
@@ -6411,7 +7253,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "632",
@@ -6421,7 +7264,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "633",
@@ -6431,7 +7275,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "634",
@@ -6441,7 +7286,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "635",
@@ -6451,7 +7297,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "636",
@@ -6461,7 +7308,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "637",
@@ -6471,7 +7319,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "638",
@@ -6481,7 +7330,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "639",
@@ -6491,7 +7341,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "640",
@@ -6501,7 +7352,8 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     },
     {
         "name": "641",
@@ -6511,6 +7363,7 @@
         "weight": null,
         "requires": [],
         "hint": null,
-        "wiki_url": null
+        "wiki_url": null,
+        "skipped": false
     }
 ]
