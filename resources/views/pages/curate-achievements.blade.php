@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\AchievementType;
 use App\Enums\DedicatedGame;
 use App\Games\AchievementCatalog;
 use App\Games\CuratedAchievement;
@@ -27,6 +28,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
     public string $filter = 'open';
 
     public ?int $weight = null;
+
+    public ?AchievementType $type = null;
 
     /** @var list<string> */
     #[Locked]
@@ -80,7 +83,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
     #[Computed]
     public function reviewedCount(): int
     {
-        return collect($this->catalog->all())->where('skipped', false)->whereNotNull('weight')->count();
+        return collect($this->catalog->all())->filter(fn (CuratedAchievement $achievement): bool => $achievement->isReviewed())->count();
     }
 
     /** @return list<CuratedAchievement> */
@@ -128,6 +131,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
 
         $this->name = $achievement->name;
         $this->weight = $achievement->weight;
+        $this->type = $achievement->type;
         $this->requires = $achievement->requires;
         $this->hint = $achievement->hint ?? '';
         $this->wikiUrl = $achievement->wikiUrl ?? '';
@@ -218,9 +222,10 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
         $this->wikiUrl = trim($this->wikiUrl);
         $this->validate([
             'weight' => ['nullable', 'integer', Rule::in(array_keys(CuratedAchievement::WEIGHTS))],
+            'type' => ['required_with:weight'],
             'hint' => ['string', 'max:1000'],
             'wikiUrl' => ['nullable', 'string', 'max:1000', 'url:https'],
-        ], attributes: ['wikiUrl' => 'wiki link']);
+        ], ['type.required_with' => 'Choose whether it is active or passive.'], attributes: ['wikiUrl' => 'wiki link']);
 
         $current = $this->catalog->find($this->name);
 
@@ -246,6 +251,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
             $this->wikiUrl === '' ? null : $this->wikiUrl,
             // A weight is the decision that skipping had put off.
             $current->skipped && $this->weight === null,
+            $this->type,
         ));
         $this->catalog->save();
         $hasWeight = $this->weight !== null;
@@ -260,7 +266,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
         return match ($this->filter) {
             'all' => true,
             'skipped' => $achievement->skipped,
-            default => $achievement->weight === null && ! $achievement->skipped,
+            default => ! $achievement->isReviewed() && ! $achievement->skipped,
         };
     }
 
@@ -348,8 +354,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
             </section>
         @endif
 
-        {{-- A number key sets the weight, unless something is being typed. --}}
-        <form wire:submit="save" wire:key="achievement-{{ $name }}" x-data x-on:keydown.window="if (/^[1-{{ count(CuratedAchievement::WEIGHTS) }}]$/.test($event.key) && ! $event.ctrlKey && ! $event.metaKey && ! $event.altKey && ! $event.target.closest('input, textarea')) { $wire.weight = Number($event.key) }" class="flex flex-col gap-8 rounded-card bg-paper-2 p-5 lg:p-10">
+        {{-- A number key sets the weight, and A or P the type, unless something is being typed. --}}
+        <form wire:submit="save" wire:key="achievement-{{ $name }}" x-data x-on:keydown.window="if ($event.ctrlKey || $event.metaKey || $event.altKey || $event.target.closest('input, textarea, select')) { return } if (/^[1-{{ count(CuratedAchievement::WEIGHTS) }}]$/.test($event.key)) { $wire.weight = Number($event.key) } else if ($event.key === 'a') { $wire.type = 'active' } else if ($event.key === 'p') { $wire.type = 'passive' }" class="flex flex-col gap-8 rounded-card bg-paper-2 p-5 lg:p-10">
             <div class="flex items-start gap-5">
                 <x-fallback-image :cover="[$iconUrl($name), asset('images/achievement-placeholder.svg')]" class="size-18 shrink-0 rounded-image bg-paper-3" />
                 <div class="flex min-w-0 flex-col gap-1.5">
@@ -367,6 +373,18 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
                     @endforeach
                 </div>
                 @error('weight')
+                    <p role="alert" class="text-sm text-error">{{ $message }}</p>
+                @enderror
+            </fieldset>
+
+            <fieldset class="flex flex-col gap-2">
+                <legend class="mb-2 text-sm font-semibold">Type <span class="font-normal text-muted">(active is worked towards on purpose, passive is unlocked along the way; the letter is also the key to press)</span></legend>
+                <div class="flex flex-wrap gap-2">
+                    @foreach (AchievementType::cases() as $option)
+                        <button type="button" x-on:click="$wire.type = {{ Js::from($option) }}" x-bind:aria-pressed="($wire.type === {{ Js::from($option) }}).toString()" x-bind:class="{ 'btn-primary': $wire.type === {{ Js::from($option) }} }" class="btn"><span class="font-normal opacity-70">{{ $option->label()[0] }}</span>{{ $option->label() }}</button>
+                    @endforeach
+                </div>
+                @error('type')
                     <p role="alert" class="text-sm text-error">{{ $message }}</p>
                 @enderror
             </fieldset>

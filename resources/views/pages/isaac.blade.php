@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\AchievementProgressStatus;
+use App\Enums\AchievementType;
 use App\Enums\DedicatedGame;
 use App\Jobs\FetchSteamGameLandscapeImage;
 use App\Jobs\FetchUserSteamGameAchievements;
@@ -54,10 +55,11 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
         return auth()->user()->goalsIn(DedicatedGame::Isaac);
     }
 
+    /** @return list<int> */
     #[Computed]
-    public function canRoll(): bool
+    public function rollableSlots(): array
     {
-        return auth()->user()->canRollGoal(DedicatedGame::Isaac);
+        return auth()->user()->rollableGoalSlots(DedicatedGame::Isaac);
     }
 
     /** Stays true during a refresh, so the page does not fall back to the goals until Steam has answered. */
@@ -89,7 +91,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
 
     private function forgetProgress(): void
     {
-        unset($this->game, $this->status, $this->goals, $this->canRoll, $this->isCompleted);
+        unset($this->game, $this->status, $this->goals, $this->rollableSlots, $this->isCompleted);
     }
 };
 ?>
@@ -131,20 +133,29 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
         @else
             <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <h2 id="goals-title" class="text-2xl">Achievements to work on</h2>
-                @if ($this->canRoll && count($this->goals) < User::MAX_ACHIEVEMENT_GOALS)
+                @if (array_diff($this->rollableSlots, array_column($this->goals, 'slot')) !== [])
                     <button type="button" wire:click="roll" wire:loading.attr="disabled" wire:target="roll" class="btn btn-primary">Roll achievements</button>
                 @endif
             </div>
+            <div class="flex max-w-prose flex-col gap-2 text-ink-2">
+                <p>The middle slot is active: go for this achievement in your next runs. The other two are passive: they come along while you play.</p>
+                <p><strong class="font-semibold text-ink">You need every DLC:</strong> Afterbirth, Afterbirth+, Repentance and Repentance+. Steam does not tell us which ones you own, so you may roll achievements you cannot unlock without them.</p>
+            </div>
 
-            @if ($this->goals !== [] || $this->canRoll)
+            @if ($this->goals !== [] || $this->rollableSlots !== [])
                 @php($goalsBySlot = collect($this->goals)->keyBy('slot'))
                 <ul class="grid gap-4 lg:grid-cols-3">
                     @for ($slot = 1; $slot <= User::MAX_ACHIEVEMENT_GOALS; $slot++)
                         @php($goal = $goalsBySlot->get($slot))
+                        @php($type = AchievementType::forSlot($slot))
+                        @php($canRollSlot = in_array($slot, $this->rollableSlots, true))
                         @if ($goal === null)
                             <li wire:key="slot-{{ $slot }}-empty" class="flex min-h-40 flex-col items-start justify-between gap-6 rounded-card border border-rule p-5 lg:min-h-64 lg:p-6">
-                                <p class="text-lg text-muted">No achievement yet</p>
-                                @if ($this->canRoll)
+                                <div class="flex flex-col gap-1.5">
+                                    <p class="text-sm font-semibold text-ink-2">{{ $type->label() }}</p>
+                                    <p class="text-lg text-muted">{{ $canRollSlot || $isPending ? 'No achievement yet' : 'Nothing to roll here right now' }}</p>
+                                </div>
+                                @if ($canRollSlot)
                                     <button type="button" wire:click="roll({{ $slot }})" wire:loading.attr="disabled" wire:target="roll" aria-label="Roll achievement for slot {{ $slot }}" class="btn">Roll</button>
                                 @endif
                             </li>
@@ -153,6 +164,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
                                 <div class="flex w-full min-w-0 items-start gap-4 lg:flex-col">
                                     <x-fallback-image :cover="[$goal['achievement']->iconUrl(true), asset('images/achievement-placeholder.svg')]" class="size-16 shrink-0 rounded-image bg-paper-3 lg:size-18" />
                                     <div class="flex w-full min-w-0 flex-col gap-1.5">
+                                        <p class="text-sm font-semibold text-ink-2">{{ $type->label() }}</p>
                                         <h3 class="text-2xl leading-tight text-balance break-words">{{ $goal['achievement']->display_name }}</h3>
                                         @if ($goal['achievement']->description)
                                             <p class="break-words text-ink-2">{{ $goal['achievement']->description }}</p>
@@ -166,7 +178,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
                                     </div>
                                 </div>
                                 <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                                    @if ($this->canRoll)
+                                    @if ($canRollSlot)
                                         <button type="button" wire:click="reroll({{ $slot }}, {{ $goal['achievement']->id }})" wire:loading.attr="disabled" wire:target="reroll({{ $slot }}, {{ $goal['achievement']->id }})" aria-label="{{ $goal['isUnlocked'] ? 'Roll next achievement after' : 'Reroll' }} {{ $goal['achievement']->display_name }}" @class(['btn', 'btn-primary' => $goal['isUnlocked']])>{{ $goal['isUnlocked'] ? 'Roll next' : 'Reroll' }}</button>
                                     @endif
                                     @if ($goal['wikiUrl'])
@@ -189,7 +201,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
             <p class="max-w-prose text-ink-2">Steam did not share your progress. Check that your game details are public, then refresh your achievements.</p>
         @elseif ($this->status === AchievementProgressStatus::Empty)
             <p class="text-ink-2">No achievements available yet.</p>
-        @elseif (! $this->canRoll && ! $this->isCompleted)
+        @elseif ($this->rollableSlots === [] && ! $this->isCompleted)
             <p class="max-w-prose text-ink-2">{{ $this->goals === [] ? 'There is nothing to roll right now.' : 'There is nothing else to roll right now.' }} Unlock more achievements in the game, then refresh.</p>
         @elseif ($this->goals === [] && ! $this->isCompleted)
             <p class="max-w-prose text-ink-2">Roll up to {{ User::MAX_ACHIEVEMENT_GOALS }} achievements that you can unlock right now.</p>

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Games;
 
+use App\Enums\AchievementType;
+
 /**
  * An achievement as Steam describes it, with everything that was set by hand in the curation tool.
  */
@@ -23,6 +25,7 @@ final readonly class CuratedAchievement
      * @param  int|null  $weight  How often it is rolled, one of the WEIGHTS. It is never rolled without a weight.
      * @param  list<string>  $requires  The API names of the achievements that have to be unlocked first.
      * @param  bool  $skipped  Set aside in the curation tool. It is never rolled, even with a weight.
+     * @param  AchievementType|null  $type  Decides which slots it can be rolled into. It is never rolled without a type.
      */
     public function __construct(
         public string $name,
@@ -34,7 +37,14 @@ final readonly class CuratedAchievement
         public ?string $hint = null,
         public ?string $wikiUrl = null,
         public bool $skipped = false,
+        public ?AchievementType $type = null,
     ) {}
+
+    /** Only reviewed achievements can be rolled. */
+    public function isReviewed(): bool
+    {
+        return $this->weight !== null && $this->type !== null && ! $this->skipped;
+    }
 
     public function withSkipped(bool $skipped): self
     {
@@ -44,7 +54,7 @@ final readonly class CuratedAchievement
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        /** @var array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string, skipped?: bool} $data */
+        /** @var array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string, skipped?: bool, type?: ?string} $data */
         return new self(
             $data['name'],
             $data['display_name'],
@@ -55,10 +65,11 @@ final readonly class CuratedAchievement
             $data['hint'],
             $data['wiki_url'],
             $data['skipped'] ?? false,
+            AchievementType::tryFrom($data['type'] ?? ''),
         );
     }
 
-    /** @return array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string, skipped: bool} */
+    /** @return array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string, skipped: bool, type: ?string} */
     public function toArray(): array
     {
         return [
@@ -71,6 +82,7 @@ final readonly class CuratedAchievement
             'hint'         => $this->hint,
             'wiki_url'     => $this->wikiUrl,
             'skipped'      => $this->skipped,
+            'type'         => $this->type?->value,
         ];
     }
 }
