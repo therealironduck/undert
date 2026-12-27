@@ -13,6 +13,7 @@ it('offers only reviewed achievements whose dependencies are all unlocked', func
         new CuratedAchievement('2', 'Needs one', weight: 5, requires: ['1']),
         new CuratedAchievement('3', 'Needs two', weight: 5, requires: ['1', '2']),
         new CuratedAchievement('4', 'Not reviewed'),
+        new CuratedAchievement('5', 'Skipped', weight: 5, skipped: true),
     );
 
     $available = AchievementCatalog::load(DedicatedGame::Isaac)->available($unlocked);
@@ -51,6 +52,13 @@ it('keeps the names as strings when it is saved and loaded again', function (): 
     expect(AchievementCatalog::load(DedicatedGame::Isaac)->all())->toEqual([new CuratedAchievement('1', 'First'), $changed]);
     expect(Storage::disk('games')->allFiles())->toBe(['isaac.json']);
     expect(Storage::disk('games')->get('isaac.json'))->toContain('Zweite Ä/Ö')->toContain('"1"');
+});
+
+it('loads entries that were saved before achievements could be skipped', function (): void {
+    fakeIsaacCatalog();
+    Storage::disk('games')->put('isaac.json', '[{"name":"1","display_name":"First","description":null,"hidden":false,"weight":2,"requires":[],"hint":null,"wiki_url":null}]');
+
+    expect(AchievementCatalog::load(DedicatedGame::Isaac)->all())->toEqual([new CuratedAchievement('1', 'First', weight: 2)]);
 });
 
 it('ships a valid achievement file for every dedicated game', function (DedicatedGame $game): void {

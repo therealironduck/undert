@@ -22,6 +22,7 @@ final readonly class CuratedAchievement
     /**
      * @param  int|null  $weight  How often it is rolled, one of the WEIGHTS. It is never rolled without a weight.
      * @param  list<string>  $requires  The API names of the achievements that have to be unlocked first.
+     * @param  bool  $skipped  Set aside in the curation tool. It is never rolled, even with a weight.
      */
     public function __construct(
         public string $name,
@@ -32,12 +33,18 @@ final readonly class CuratedAchievement
         public array $requires = [],
         public ?string $hint = null,
         public ?string $wikiUrl = null,
+        public bool $skipped = false,
     ) {}
+
+    public function withSkipped(bool $skipped): self
+    {
+        return clone($this, ['skipped' => $skipped]);
+    }
 
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): self
     {
-        /** @var array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string} $data */
+        /** @var array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string, skipped?: bool} $data */
         return new self(
             $data['name'],
             $data['display_name'],
@@ -47,10 +54,11 @@ final readonly class CuratedAchievement
             $data['requires'],
             $data['hint'],
             $data['wiki_url'],
+            $data['skipped'] ?? false,
         );
     }
 
-    /** @return array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string} */
+    /** @return array{name: string, display_name: string, description: ?string, hidden: bool, weight: ?int, requires: list<string>, hint: ?string, wiki_url: ?string, skipped: bool} */
     public function toArray(): array
     {
         return [
@@ -62,6 +70,7 @@ final readonly class CuratedAchievement
             'requires'     => $this->requires,
             'hint'         => $this->hint,
             'wiki_url'     => $this->wikiUrl,
+            'skipped'      => $this->skipped,
         ];
     }
 }

@@ -22,8 +22,9 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
     #[Url(as: 'achievement')]
     public string $name = '';
 
-    #[Url(as: 'all')]
-    public bool $isShowingAll = false;
+    /** Which achievements the queue goes through: open, skipped or all. */
+    #[Url(as: 'show')]
+    public string $filter = 'open';
 
     public ?int $weight = null;
 
@@ -79,7 +80,14 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
     #[Computed]
     public function reviewedCount(): int
     {
-        return collect($this->catalog->all())->whereNotNull('weight')->count();
+        return collect($this->catalog->all())->where('skipped', false)->whereNotNull('weight')->count();
+    }
+
+    /** @return list<CuratedAchievement> */
+    #[Computed]
+    public function skipped(): array
+    {
+        return array_values(array_filter($this->catalog->all(), fn (CuratedAchievement $achievement): bool => $achievement->skipped));
     }
 
     /** @return list<CuratedAchievement> */
@@ -104,7 +112,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
     #[Computed]
     public function icons(): Collection
     {
-        $names = [$this->name, ...$this->requires, ...array_column([...$this->jumpResults, ...$this->dependencyResults], 'name')];
+        $names = [$this->name, ...$this->requires, ...array_column([...$this->jumpResults, ...$this->dependencyResults, ...($this->filter === 'skipped' ? $this->skipped : [])], 'name')];
 
         return Achievement::query()
             ->whereRelation('steamGame', 'app_id', $this->game->appId())
@@ -126,6 +134,34 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
         $this->reset('jumpSearch', 'dependencySearch', 'status');
         $this->resetErrorBag();
         unset($this->achievement, $this->position, $this->icons, $this->jumpResults, $this->dependencyResults);
+    }
+
+    /** Leaves the current achievement when it is not part of the chosen list. */
+    public function updatedFilter(): void
+    {
+        unset($this->icons);
+
+        if ($this->achievement !== null && ! $this->isInQueue($this->achievement)) {
+            $this->next();
+        }
+    }
+
+    /** Sets the achievement aside for good, or brings it back. Everything else that was saved for it stays. */
+    public function skip(bool $isSkipped = true): void
+    {
+        $current = $this->catalog->find($this->name);
+
+        abort_if($current === null, 404);
+
+        $this->catalog->replace($current->withSkipped($isSkipped));
+        $this->catalog->save();
+        unset($this->reviewedCount, $this->skipped, $this->achievement, $this->icons);
+
+        if ($isSkipped) {
+            $this->next();
+        }
+
+        $this->status = $isSkipped ? 'Skipped '.$current->displayName.'.' : $current->displayName.' is no longer skipped.';
     }
 
     /** Opens the next achievement of the queue and starts over at the end. */
@@ -208,10 +244,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
             $this->requires,
             $this->hint === '' ? null : $this->hint,
             $this->wikiUrl === '' ? null : $this->wikiUrl,
+            // A weight is the decision that skipping had put off.
+            $current->skipped && $this->weight === null,
         ));
         $this->catalog->save();
         $hasWeight = $this->weight !== null;
-        unset($this->reviewedCount, $this->achievement);
+        unset($this->reviewedCount, $this->skipped, $this->achievement);
 
         $this->next();
         $this->status = 'Saved '.$current->displayName.($hasWeight ? '.' : ' without a weight, so it is never rolled.');
@@ -219,7 +257,11 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
 
     private function isInQueue(CuratedAchievement $achievement): bool
     {
-        return $this->isShowingAll || $achievement->weight === null;
+        return match ($this->filter) {
+            'all' => true,
+            'skipped' => $achievement->skipped,
+            default => $achievement->weight === null && ! $achievement->skipped,
+        };
     }
 
     /**
@@ -255,9 +297,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
             <p class="text-sm text-ink-2 tabular-nums">{{ $this->reviewedCount }} of {{ count($this->catalog->all()) }} reviewed</p>
             <p role="status" class="min-h-5 text-sm text-success">{{ $status }}</p>
         </div>
-        <label class="flex min-h-10 cursor-pointer items-center gap-2 text-sm">
-            <input type="checkbox" wire:model.live="isShowingAll" class="size-4 accent-ink">
-            Include reviewed achievements in the queue
+        <label class="flex items-center gap-3 text-sm">
+            <span class="shrink-0 text-muted">Go through</span>
+            <select wire:model.live="filter" class="field">
+                <option value="open">Not reviewed yet</option>
+                <option value="skipped">Skipped ({{ count($this->skipped) }})</option>
+                <option value="all">All achievements</option>
+            </select>
         </label>
     </div>
 
@@ -281,12 +327,33 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
             @endif
         </div>
 
+        @if ($filter === 'skipped')
+            <section class="flex flex-col gap-3" aria-labelledby="skipped-title">
+                <h2 id="skipped-title" class="text-xl">Skipped achievements</h2>
+                @if ($this->skipped === [])
+                    <p class="text-ink-2">Nothing is skipped.</p>
+                @else
+                    <ul class="grid max-h-80 gap-1 overflow-y-auto rounded-card border border-rule p-1.5 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach ($this->skipped as $skippedAchievement)
+                            <li wire:key="skipped-{{ $skippedAchievement->name }}">
+                                <button type="button" wire:click="open({{ Js::from($skippedAchievement->name) }})" @if ($skippedAchievement->name === $name) aria-current="true" @endif @class(['flex w-full cursor-pointer items-center gap-3 rounded-image p-2 text-left text-sm hover:bg-paper-3 focus-visible:-outline-offset-2 active:bg-rule', 'bg-paper-3' => $skippedAchievement->name === $name])>
+                                    <x-fallback-image :cover="[$iconUrl($skippedAchievement->name), asset('images/achievement-placeholder.svg')]" loading="lazy" class="size-8 shrink-0 rounded-image bg-paper-3" />
+                                    <span class="min-w-0 flex-1 break-words">{{ $skippedAchievement->displayName }}</span>
+                                    <span class="text-muted tabular-nums">#{{ $skippedAchievement->name }}</span>
+                                </button>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </section>
+        @endif
+
         {{-- A number key sets the weight, unless something is being typed. --}}
         <form wire:submit="save" wire:key="achievement-{{ $name }}" x-data x-on:keydown.window="if (/^[1-{{ count(CuratedAchievement::WEIGHTS) }}]$/.test($event.key) && ! $event.ctrlKey && ! $event.metaKey && ! $event.altKey && ! $event.target.closest('input, textarea')) { $wire.weight = Number($event.key) }" class="flex flex-col gap-8 rounded-card bg-paper-2 p-5 lg:p-10">
             <div class="flex items-start gap-5">
                 <x-fallback-image :cover="[$iconUrl($name), asset('images/achievement-placeholder.svg')]" class="size-18 shrink-0 rounded-image bg-paper-3" />
                 <div class="flex min-w-0 flex-col gap-1.5">
-                    <p class="text-sm text-muted tabular-nums">#{{ $name }} · {{ $this->position + 1 }} of {{ count($this->catalog->all()) }}</p>
+                    <p class="text-sm text-muted tabular-nums">#{{ $name }} · {{ $this->position + 1 }} of {{ count($this->catalog->all()) }}{{ $this->achievement->skipped ? ' · Skipped' : '' }}</p>
                     <h2 class="text-3xl break-words">{{ $this->achievement->displayName }}</h2>
                     <p class="max-w-prose text-ink-2">{{ $this->achievement->description ?? 'Steam has no description.' }}</p>
                 </div>
@@ -354,8 +421,13 @@ new #[Layout('components.signed-in-layout', ['title' => 'Curate achievements'])]
 
             <div class="flex flex-wrap items-center gap-2">
                 <button type="submit" wire:loading.attr="disabled" wire:target="save" class="btn btn-primary">Save and next</button>
-                <button type="button" wire:click="next" class="btn">Skip</button>
+                @if ($this->achievement->skipped)
+                    <button type="button" wire:key="unskip" wire:click="skip(false)" wire:loading.attr="disabled" wire:target="skip" class="btn">Stop skipping</button>
+                @else
+                    <button type="button" wire:key="skip" wire:click="skip" wire:loading.attr="disabled" wire:target="skip" class="btn">Skip</button>
+                @endif
                 <button type="button" wire:click="previous" @disabled($this->position === 0) class="btn">Previous</button>
+                <button type="button" wire:click="next" class="btn">Next</button>
             </div>
         </form>
     @endif

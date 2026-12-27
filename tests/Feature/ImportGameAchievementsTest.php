@@ -28,7 +28,7 @@ it('writes the achievements of a game that has no file yet', function (): void {
 it('takes over new texts and keeps everything that was set by hand', function (): void {
     fakeIsaacCatalog(
         new CuratedAchievement('1', 'First'),
-        new CuratedAchievement('2', 'Old name', null, true, 4, ['1'], 'A hint', 'https://example.test/two'),
+        new CuratedAchievement('2', 'Old name', null, true, 4, ['1'], 'A hint', 'https://example.test/two', true),
         new CuratedAchievement('3', 'Removed by Steam'),
     );
     Steam::shouldReceive('getGameAchievements')->once()->andReturn([
@@ -41,7 +41,7 @@ it('takes over new texts and keeps everything that was set by hand', function ()
 
     expect(AchievementCatalog::load(DedicatedGame::Isaac)->all())->toEqual([
         new CuratedAchievement('1', 'First'),
-        new CuratedAchievement('2', 'New name', 'New text', false, 4, ['1'], 'A hint', 'https://example.test/two'),
+        new CuratedAchievement('2', 'New name', 'New text', false, 4, ['1'], 'A hint', 'https://example.test/two', true),
         new CuratedAchievement('4', 'Added', null, true),
     ]);
 });

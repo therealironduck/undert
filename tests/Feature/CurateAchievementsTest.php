@@ -131,7 +131,7 @@ test('a circular dependency is refused, also when another tab created it', funct
     expect(AchievementCatalog::load(DedicatedGame::Isaac)->find('2')->requires)->toBe([]);
 });
 
-test('skipping goes through the queue and starts over, and previous goes back by one', function (): void {
+test('next goes through the queue and starts over, and previous goes back by one', function (): void {
     fakeIsaacCatalog(new CuratedAchievement('1', 'First'), new CuratedAchievement('2', 'Second', weight: 1), new CuratedAchievement('3', 'Third'));
 
     curationTool()
@@ -139,7 +139,7 @@ test('skipping goes through the queue and starts over, and previous goes back by
         ->call('previous')->assertSet('name', '2')
         ->call('next')->assertSet('name', '3')
         ->call('next')->assertSet('name', '1')
-        ->set('isShowingAll', true)
+        ->set('filter', 'all')
         ->call('next')->assertSet('name', '2');
 });
 
@@ -151,3 +151,49 @@ test('an achievement is found by its name or number', function (): void {
         ->call('open', '12')->assertSet('name', '12')->assertSet('jumpSearch', '')
         ->call('open', '99')->assertNotFound();
 });
+
+test('a skipped achievement stays out of the queue after a reload', function (): void {
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', hint: 'A hint'), new CuratedAchievement('2', 'Second'), new CuratedAchievement('3', 'Third'));
+
+    curationTool()
+        ->call('skip')
+        ->assertSee('Skipped First.')
+        ->assertSet('name', '2');
+
+    curationTool()->assertSet('name', '2')
+        ->call('next')->assertSet('name', '3')
+        ->call('next')->assertSet('name', '2');
+    expect(AchievementCatalog::load(DedicatedGame::Isaac)->find('1'))->toEqual(new CuratedAchievement('1', 'First', hint: 'A hint', skipped: true));
+});
+
+test('the skipped filter lists skipped achievements, which can be brought back', function (): void {
+    fakeIsaacCatalog(
+        new CuratedAchievement('1', 'First'),
+        new CuratedAchievement('2', 'Second', skipped: true),
+        new CuratedAchievement('3', 'Third', skipped: true),
+    );
+
+    curationTool()
+        ->assertSee('Skipped (2)')
+        ->set('filter', 'skipped')
+        ->assertSet('name', '2')
+        ->assertSeeInOrder(['Skipped achievements', 'Second', 'Third'])
+        ->call('skip', false)
+        ->assertSet('name', '2')
+        ->assertSee('Second is no longer skipped.')
+        ->assertSee('Skipped (1)');
+
+    expect(AchievementCatalog::load(DedicatedGame::Isaac)->find('2')->skipped)->toBeFalse();
+});
+
+test('a skipped achievement is reviewed once it gets a weight', function (?int $weight, bool $isSkipped): void {
+    fakeIsaacCatalog(new CuratedAchievement('1', 'First', skipped: true));
+
+    curationTool(['achievement' => '1'])->set('weight', $weight)->set('hint', 'A hint')->call('save')->assertHasNoErrors();
+
+    expect(AchievementCatalog::load(DedicatedGame::Isaac)->find('1'))
+        ->toEqual(new CuratedAchievement('1', 'First', weight: $weight, hint: 'A hint', skipped: $isSkipped));
+})->with([
+    'with a weight'    => [3, false],
+    'without a weight' => [null, true],
+]);
