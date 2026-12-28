@@ -10,7 +10,7 @@
             "groupSlug": "all-deps"
         },
         {
-            "matchPackageNames": ["php"],
+            "matchPackageNames": ["php", "mysql"],
             "enabled": false
         }
     ]
