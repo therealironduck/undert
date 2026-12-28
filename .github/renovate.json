@@ -8,6 +8,10 @@
             "matchPackageNames": ["*"],
             "groupName": "all dependencies",
             "groupSlug": "all-deps"
+        },
+        {
+            "matchPackageNames": ["php"],
+            "enabled": false
         }
     ]
 }
