@@ -2,12 +2,16 @@
 
 use App\Jobs\FetchUserSteamGames;
 use App\Models\User;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as TwoUser;
+use SocialiteProviders\Steam\OpenIDValidationException;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;
+use function Pest\Laravel\assertGuest;
+use function Pest\Laravel\followingRedirects;
 use function Pest\Laravel\get;
 
 it('redirects guests to Steam authentication', function (): void {
@@ -62,6 +66,32 @@ it('updates and signs in a returning Steam user', function (): void {
 
     assertAuthenticatedAs($user);
     Queue::assertPushed(FetchUserSteamGames::class, 1);
+});
+
+it('returns guests to the login page with an error when Steam validation fails', function (): void {
+    Queue::fake([FetchUserSteamGames::class]);
+    Socialite::fake('steam', fn () => throw new OpenIDValidationException('Replayed openid.response_nonce'));
+
+    get(route('auth.callback'))->assertRedirect(route('login'));
+
+    followingRedirects()->get(route('auth.callback'))
+        ->assertOk()
+        ->assertSee('Steam could not confirm your sign-in. Please try again.');
+
+    assertGuest();
+    expect(User::count())->toBe(0);
+    Queue::assertNotPushed(FetchUserSteamGames::class);
+});
+
+it('does not report a failed Steam validation as an application error', function (): void {
+    $log = Log::spy();
+    Socialite::fake('steam', fn () => throw new OpenIDValidationException('Replayed openid.response_nonce'));
+
+    get(route('auth.callback'));
+
+    $log->shouldHaveReceived('warning')->once()
+        ->with('Steam sign-in rejected.', ['reason' => 'Replayed openid.response_nonce']);
+    $log->shouldNotHaveReceived('error');
 });
 
 it('redirects signed-in users away from Steam authentication routes', function (string $routeName): void {

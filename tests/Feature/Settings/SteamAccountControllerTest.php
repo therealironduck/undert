@@ -5,6 +5,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as TwoUser;
+use SocialiteProviders\Steam\OpenIDValidationException;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\assertAuthenticatedAs;
@@ -65,6 +66,20 @@ it('keeps the attached account unchanged when a different Steam account signs in
 
     expect($user->fresh()->name)->toBe('Original Name')
         ->and(User::count())->toBe(1);
+    assertAuthenticatedAs($user);
+    Queue::assertNotPushed(FetchUserSteamGames::class);
+});
+
+it('keeps the attached account unchanged when Steam validation fails', function (): void {
+    $user = User::factory()->create(['name' => 'Original Name']);
+    Queue::fake([FetchUserSteamGames::class]);
+    Socialite::fake('steam', fn () => throw new OpenIDValidationException('Replayed openid.response_nonce'));
+
+    actingAs($user)->get(route('profile.steam.callback'))
+        ->assertRedirect(route('profile.edit'))
+        ->assertSessionHas('error', 'Steam could not confirm your sign-in. Please try again.');
+
+    expect($user->fresh()->name)->toBe('Original Name');
     assertAuthenticatedAs($user);
     Queue::assertNotPushed(FetchUserSteamGames::class);
 });
