@@ -781,3 +781,17 @@ test('a focused game with an open request offers to view it', function (): void 
         ->assertSee('View request: Requested Game')
         ->assertDontSee('Play together: Requested Game');
 });
+
+test('the dashboard warns about private games until Steam shares them', function (): void {
+    $user = User::factory()->create(['has_private_games' => true]);
+    actingAs($user);
+
+    $page = Livewire::test('pages::dashboard')
+        ->assertSee('Your Steam profile might be private')
+        ->assertSee('https://steamcommunity.com/my/edit/settings');
+
+    $user->update(['has_private_games' => false]);
+
+    $page->dispatch('echo-private:App.Models.User.'.$user->id.',UserLibraryStatusChanged')
+        ->assertDontSee('Your Steam profile might be private');
+});

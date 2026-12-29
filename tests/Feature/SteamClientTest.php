@@ -369,6 +369,14 @@ it('returns an empty array when Steam reports no games', function (): void {
     expect($games)->toBe([]);
 });
 
+it('returns no games list when it is private', function (): void {
+    $user = User::factory()->make();
+    Http::preventStrayRequests();
+    Http::fake(['api.steampowered.com/IPlayerService/GetOwnedGames/v1*' => Http::response('{"response":{}}')]);
+
+    expect(Steam::getUserGames($user))->toBeNull();
+});
+
 it('throws when Steam returns an error', function (): void {
     $user = User::factory()->make();
     Http::preventStrayRequests();
