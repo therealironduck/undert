@@ -1,0 +1,1 @@
+<a href="https://steamcommunity.com/my/edit/settings" target="_blank" rel="noopener noreferrer" {{ $attributes->class(['flex min-h-10 w-fit items-center text-sm font-semibold underline hover:text-ink-2 active:text-muted pointer-coarse:min-h-11' => ! $attributes->has('class')]) }}>Open Steam privacy settings</a>

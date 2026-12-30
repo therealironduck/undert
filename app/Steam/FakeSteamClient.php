@@ -22,11 +22,11 @@ final class FakeSteamClient extends SteamClient implements Fake
     /** @var array<int, int>|null */
     public ?array $friendSteamIds = [];
 
-    /** @param array<SteamGameDto> $games */
-    public function __construct(private readonly array $games = []) {}
+    /** @param array<SteamGameDto>|null $games */
+    public function __construct(private readonly ?array $games = []) {}
 
-    /** @return array<SteamGameDto> */
-    public function getUserGames(User $user): array
+    /** @return array<SteamGameDto>|null */
+    public function getUserGames(User $user): ?array
     {
         $this->requestedUsers[] = $user;
 

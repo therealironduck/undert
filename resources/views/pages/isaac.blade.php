@@ -198,7 +198,10 @@ new #[Layout('components.signed-in-layout', ['title' => 'Isaac'])] class extends
                 <span>Loading achievements from Steam…</span>
             </div>
         @elseif ($this->status === AchievementProgressStatus::Unavailable)
-            <p class="max-w-prose text-ink-2">Steam did not share your progress. Check that your game details are public, then refresh your achievements.</p>
+            <div class="flex flex-col gap-1">
+                <p class="max-w-prose text-ink-2">Steam did not share your progress. Check that your game details are public, then refresh your achievements.</p>
+                <x-steam-privacy-link />
+            </div>
         @elseif ($this->status === AchievementProgressStatus::Empty)
             <p class="text-ink-2">No achievements available yet.</p>
         @elseif ($this->rollableSlots === [] && ! $this->isCompleted)

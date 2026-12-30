@@ -12,17 +12,27 @@ use UnexpectedValueException;
 
 class SteamClient
 {
-    /** @return array<SteamGameDto> */
-    public function getUserGames(User $user): array
+    /**
+     * Returns null when the player's games are not public. Steam then sends an empty response,
+     * while a public profile without games still has a game count.
+     *
+     * @return array<SteamGameDto>|null
+     */
+    public function getUserGames(User $user): ?array
     {
-        $games = $this->get('/IPlayerService/GetOwnedGames/v1', [
+        $response = $this->get('/IPlayerService/GetOwnedGames/v1', [
             'steamid'                   => $user->steam_id,
             'include_appinfo'           => true,
             'include_played_free_games' => true,
             'include_family_licenses'   => true,
         ], 30)
-            ->throw()
-            ->json('response.games', []);
+            ->throw();
+
+        if ($response->json('response') === []) {
+            return null;
+        }
+
+        $games = $response->json('response.games', []);
 
         if (! is_array($games)) {
             throw new UnexpectedValueException('Steam returned an invalid games list.');

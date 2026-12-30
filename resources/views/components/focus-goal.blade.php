@@ -39,9 +39,14 @@
         @endif
     </div>
 @elseif ($focus['partner'] !== null && $focus['status'] === AchievementProgressStatus::Unavailable)
-    <p class="flex min-h-18 max-w-prose items-center text-ink-2">{{ $focus['progress']['status'] === AchievementProgressStatus::Unavailable
-        ? 'Steam did not share your progress, so you cannot roll together. Check that your game details are public, then refetch your achievements on the dashboard.'
-        : 'Steam did not share the progress of '.$focus['partner']->name.', so you cannot roll together. Their game details have to be public.' }}</p>
+    <div class="flex min-h-18 flex-col justify-center gap-1">
+        @if ($focus['progress']['status'] === AchievementProgressStatus::Unavailable)
+            <p class="max-w-prose text-ink-2">Steam did not share your progress, so you cannot roll together. Check that your game details are public, then refetch your achievements on the dashboard.</p>
+            <x-steam-privacy-link />
+        @else
+            <p class="max-w-prose text-ink-2">Steam did not share the progress of {{ $focus['partner']->name }}, so you cannot roll together. Their game details have to be public.</p>
+        @endif
+    </div>
 @elseif ($focus['target'] !== null)
     <div class="flex items-start gap-4 lg:gap-5">
         <x-fallback-image :cover="[$focus['target']->iconUrl($focus['isTargetAchieved']), asset('images/achievement-placeholder.svg')]" class="size-16 shrink-0 rounded-image bg-paper-3 lg:size-18" />
@@ -69,9 +74,11 @@
     <div class="flex min-h-18 items-center">
         <button type="button" wire:click="rollAchievement({{ $focus['game']->id }}, {{ $focus['target']?->id ?? 'null' }})" wire:loading.attr="disabled" wire:target="rollAchievement({{ $focus['game']->id }}, {{ $focus['target']?->id ?? 'null' }})" aria-label="Roll for achievement in {{ $focus['game']->name }}" class="btn btn-primary">Roll for achievement</button>
     </div>
+@elseif ($focus['status'] === AchievementProgressStatus::Unavailable)
+    <div class="flex min-h-18 flex-col justify-center gap-1">
+        <p class="max-w-prose text-ink-2">Steam did not share your progress. Check that your game details are public, then reload your library.</p>
+        <x-steam-privacy-link />
+    </div>
 @else
-    <p class="flex min-h-18 max-w-prose items-center text-ink-2">{{ match ($focus['status']) {
-        AchievementProgressStatus::Unavailable => 'Steam did not share your progress. Check that your game details are public, then reload your library.',
-        AchievementProgressStatus::Empty => 'No achievements available yet.',
-    } }}</p>
+    <p class="flex min-h-18 max-w-prose items-center text-ink-2">No achievements available yet.</p>
 @endif

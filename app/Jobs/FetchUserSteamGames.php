@@ -85,15 +85,21 @@ class FetchUserSteamGames implements ShouldQueue
     }
 
     /**
-     * @param  array<SteamGameDto>  $games
+     * Without shared games, the ones from earlier imports stay in the library.
+     *
+     * @param  array<SteamGameDto>|null  $games
      * @return array<int, int>
      */
-    private function syncGames(array $games): array
+    private function syncGames(?array $games): array
     {
         return DB::transaction(function () use ($games): array {
             $gameIds = [];
 
-            foreach (array_chunk($games, 500) as $gameChunk) {
+            User::query()
+                ->whereKey($this->user->getKey())
+                ->update(['has_private_games' => $games === null]);
+
+            foreach (array_chunk($games ?? [], 500) as $gameChunk) {
                 array_push($gameIds, ...$this->syncGameChunk($gameChunk));
             }
 

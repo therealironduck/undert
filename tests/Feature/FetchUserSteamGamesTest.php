@@ -50,6 +50,32 @@ it('creates missing games and attaches all fetched games to only its user', func
     'failed'  => UserFetchStatus::Failed,
 ]);
 
+it('remembers that the games are private and keeps the known ones', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create();
+    $user->steamGames()->attach($game);
+    Steam::fake(null);
+
+    (new FetchUserSteamGames($user))->handle();
+
+    expect($user->fresh())
+        ->has_private_games->toBeTrue()
+        ->fetch_status->toBe(UserFetchStatus::Done);
+    expect($user->steamGames()->pluck('steam_games.id')->all())->toBe([$game->id]);
+});
+
+it('forgets that the games were private once Steam shares them', function (array $games): void {
+    $user = User::factory()->create(['has_private_games' => true]);
+    Steam::fake($games);
+
+    (new FetchUserSteamGames($user))->handle();
+
+    expect($user->fresh()->has_private_games)->toBeFalse();
+})->with([
+    'games'         => [[new SteamGameDto(10, 'Game')]],
+    'empty library' => [[]],
+]);
+
 it('leaves a user already fetching untouched', function (): void {
     $user = User::factory()->create(['fetch_status' => UserFetchStatus::Fetching]);
     $steam = Steam::fake([new SteamGameDto(10, 'Game')]);

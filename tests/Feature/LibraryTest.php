@@ -395,3 +395,17 @@ test('game details offer to play an unconnected game together', function (): voi
 
     get(route('game.show', $game))->assertOk()->assertSee('Play together: '.$game->name);
 });
+
+test('the library warns about private games until Steam shares them', function (): void {
+    $user = User::factory()->create(['has_private_games' => true]);
+    actingAs($user);
+
+    $page = Livewire::test('pages::library')
+        ->assertSee('Your Steam profile might be private')
+        ->assertSee('https://steamcommunity.com/my/edit/settings');
+
+    $user->update(['has_private_games' => false]);
+
+    $page->dispatch('echo-private:App.Models.User.'.$user->id.',UserLibraryStatusChanged')
+        ->assertDontSee('Your Steam profile might be private');
+});

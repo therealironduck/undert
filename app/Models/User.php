@@ -36,7 +36,8 @@ class User extends Authenticatable
     public const int MAX_FOCUSED_GAMES = 3;
 
     protected $attributes = [
-        'fetch_status' => UserFetchStatus::Pending->value,
+        'fetch_status'      => UserFetchStatus::Pending->value,
+        'has_private_games' => false,
     ];
 
     public function avatarUrl(): ?string
@@ -311,11 +312,12 @@ class User extends Authenticatable
         }
     }
 
-    /** @return array<string, class-string<UserFetchStatus>> */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
-            'fetch_status' => UserFetchStatus::class,
+            'fetch_status'      => UserFetchStatus::class,
+            'has_private_games' => 'boolean',
         ];
     }
 }

@@ -244,7 +244,7 @@ test('the page explains why there is nothing to work on', function (array $achie
     $user = User::factory()->create();
     $game = ownIsaac($user, $achievements, ['achievements_fetched_at' => now(), ...$pivot]);
 
-    if ($message === 'Steam did not share your progress.') {
+    if (in_array($message, ['Steam did not share your progress.', 'https://steamcommunity.com/my/edit/settings'], true)) {
         Achievement::factory()->for($game)->create();
     }
 
@@ -252,6 +252,7 @@ test('the page explains why there is nothing to work on', function (array $achie
 })->with([
     'nothing reviewed'  => [['1' => false], [], 'There is nothing to roll right now.'],
     'private profile'   => [[], [], 'Steam did not share your progress.'],
+    'privacy settings'  => [[], [], 'https://steamcommunity.com/my/edit/settings'],
     'no achievements'   => [[], [], 'No achievements available yet.'],
     'outdated progress' => [['1' => false], ['achievements_fetch_failed' => true], 'Your last known progress is shown.'],
 ]);

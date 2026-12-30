@@ -709,7 +709,17 @@ test('a connected game waits until the partner has it in focus', function (): vo
         ->assertSee('Play together');
 });
 
-test('a connected game explains missing progress of either player', function (bool $playerHasProgress, bool $partnerIsFetched, bool $partnerHasProgress, string $message): void {
+test('a focused game without shared progress links to the Steam privacy settings', function (): void {
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->has(Achievement::factory())->create();
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->assertSee('Steam did not share your progress.')
+        ->assertSee('https://steamcommunity.com/my/edit/settings');
+});
+
+test('a connected game explains missing progress of either player', function (bool $playerHasProgress, bool $partnerIsFetched, bool $partnerHasProgress, string $message, bool $linksToSettings): void {
     [$player, $partner, $game] = connectedPlayers(['Goal' => [false, false]]);
     $partner->steamGames()->updateExistingPivot($game->id, ['achievements_fetched_at' => $partnerIsFetched ? now() : null]);
 
@@ -721,13 +731,17 @@ test('a connected game explains missing progress of either player', function (bo
         $partner->achievements()->detach();
     }
 
-    Livewire::actingAs($player)->test('pages::dashboard')
+    $dashboard = Livewire::actingAs($player)->test('pages::dashboard')
         ->assertSee($message)
         ->assertDontSee('Roll for achievement');
+
+    $linksToSettings
+        ? $dashboard->assertSee('https://steamcommunity.com/my/edit/settings')
+        : $dashboard->assertDontSee('https://steamcommunity.com/my/edit/settings');
 })->with([
-    'partner is loading' => [true, false, true, 'Loading achievements from Steam…'],
-    'partner is private' => [true, true, false, 'Steam did not share the progress of Player Two'],
-    'player is private'  => [false, true, true, 'Steam did not share your progress, so you cannot roll together.'],
+    'partner is loading' => [true, false, true, 'Loading achievements from Steam…', false],
+    'partner is private' => [true, true, false, 'Steam did not share the progress of Player Two', false],
+    'player is private'  => [false, true, true, 'Steam did not share your progress, so you cannot roll together.', true],
 ]);
 
 test('a connected game without achievements offers no roll', function (): void {
@@ -780,4 +794,18 @@ test('a focused game with an open request offers to view it', function (): void 
     get(route('dashboard'))->assertOk()
         ->assertSee('View request: Requested Game')
         ->assertDontSee('Play together: Requested Game');
+});
+
+test('the dashboard warns about private games until Steam shares them', function (): void {
+    $user = User::factory()->create(['has_private_games' => true]);
+    actingAs($user);
+
+    $page = Livewire::test('pages::dashboard')
+        ->assertSee('Your Steam profile might be private')
+        ->assertSee('https://steamcommunity.com/my/edit/settings');
+
+    $user->update(['has_private_games' => false]);
+
+    $page->dispatch('echo-private:App.Models.User.'.$user->id.',UserLibraryStatusChanged')
+        ->assertDontSee('Your Steam profile might be private');
 });

@@ -171,6 +171,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Library'])] class exten
         <p role="status" class="text-sm text-error">The Steam library import failed. You can reload it here.</p>
     @endif
 
+    <x-private-games-notice />
+
     @if ($this->libraryCount === 0)
         <section class="flex flex-col gap-3 border-t border-rule py-12" aria-label="Empty library">
             <h2 class="text-2xl">Your library is empty</h2>

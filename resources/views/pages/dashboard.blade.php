@@ -198,6 +198,8 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     {{-- Stays ahead of the content that comes and goes, because the browser closes an open dialog when an update moves it. --}}
     <livewire:game-connection-dialog />
 
+    <x-private-games-notice />
+
     @error('requests')
         <p role="alert" class="text-sm text-error">{{ $message }}</p>
     @enderror
