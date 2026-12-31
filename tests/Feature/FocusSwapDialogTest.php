@@ -58,6 +58,19 @@ test('swapping replaces the chosen game and queues the fetch of the new one', fu
     Queue::assertPushed(FetchUserSteamGameAchievements::class, fn (FetchUserSteamGameAchievements $job): bool => $job->gameId === $this->waiting->id);
 });
 
+test('removing a game frees its slot without focusing the waiting game', function (): void {
+    Livewire::actingAs($this->user)->test('focus-swap-dialog')
+        ->call('open', $this->waiting->id)
+        ->assertSee('Remove from focus: Second Focus')
+        ->call('removeFromFocus', $this->focused[1]->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('focus-swapped');
+
+    expect($this->user->steamGames()->wherePivotNotNull('focused_at')->pluck('name')->all())
+        ->toEqualCanonicalizing(['First Focus', 'Third Focus']);
+    Queue::assertNothingPushed();
+});
+
 test('a swap with a game that already left focus never exceeds the limit', function (): void {
     $dialog = Livewire::actingAs($this->user)->test('focus-swap-dialog')->call('open', $this->waiting->id);
     $replacement = SteamGame::factory()->create(['name' => 'Replacement']);

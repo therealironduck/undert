@@ -515,6 +515,25 @@ test('swapping a focused game puts the new game into the same slot', function ()
     Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
 });
 
+test('the game picker removes the swapped game from focus without a replacement', function (): void {
+    Queue::fake();
+    $user = User::factory()->create();
+    $game = SteamGame::factory()->create(['name' => 'Second Game']);
+    $user->steamGames()->attach($game, ['focused_at' => now(), 'achievements_fetched_at' => now()]);
+
+    Livewire::actingAs($user)->test('pages::dashboard')
+        ->call('openGamePicker')
+        ->assertDontSee('Remove from focus')
+        ->call('openGamePicker', $game->id)
+        ->assertSee('Remove from focus: Second Game')
+        ->call('removeFromFocus', $game->id)
+        ->call('closeGamePicker')
+        ->assertDontSee('Second Game');
+
+    expect($user->steamGames()->findOrFail($game->id)->pivot->focused_at)->toBeNull();
+    Queue::assertNothingPushed();
+});
+
 test('a swap does not exceed the focus limit when the old game already left focus', function (): void {
     Queue::fake();
     $user = User::factory()->create();

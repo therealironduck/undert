@@ -304,6 +304,9 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
                 <h2 id="game-picker-title" class="truncate text-2xl">{{ $this->swappedGame ? 'Swap '.$this->swappedGame->name : 'Select a game' }}</h2>
                 <button type="button" x-on:click="$refs.gamePicker.close()" class="btn btn-text shrink-0">Close</button>
             </div>
+            @if ($this->swappedGame)
+                <button type="button" x-on:click="$refs.gamePicker.close()" wire:click="removeFromFocus({{ $this->swappedGame->id }})" aria-label="Remove from focus: {{ $this->swappedGame->name }}" class="btn w-full">Remove from focus</button>
+            @endif
             <input type="search" autofocus autocomplete="off" wire:model.live.debounce.350ms="search" aria-label="Search games by title" placeholder="Search games by title" class="field">
             @error('focus')
                 <p role="alert" class="text-sm text-error">{{ $message }}</p>
