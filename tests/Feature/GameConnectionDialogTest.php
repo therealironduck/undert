@@ -105,11 +105,30 @@ test('a received request can be accepted in the dialog', function (): void {
         ->assertDontSee('Steam friends who have this game')
         ->call('accept', $request->id)
         ->assertHasNoErrors()
+        ->assertNotDispatched('open-focus-swap')
         ->assertSee('Connected since')
+        ->assertSeeInOrder(['You', 'In focus'])
         ->call('accept', $request->id)
         ->assertSee('This request is no longer open.');
 
     expect($request->refresh()->accepted_at)->not->toBeNull();
+});
+
+test('accepting in the dialog with full focus slots asks which game to replace', function (): void {
+    $player = User::factory()->create();
+    $request = GameConnection::factory()->for($player, 'recipient')->create();
+    $player->steamGames()->attach(SteamGame::factory()->count(3)->create(), ['focused_at' => now()]);
+    $player->steamGames()->attach($request->steam_game_id);
+    Steam::fake();
+
+    Livewire::actingAs($player)->test('game-connection-dialog')
+        ->call('open', $request->steam_game_id)
+        ->call('accept', $request->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('open-focus-swap', gameId: $request->steam_game_id);
+
+    expect($request->refresh()->accepted_at)->not->toBeNull();
+    expect($player->steamGames()->findOrFail($request->steam_game_id)->pivot->focused_at)->toBeNull();
 });
 
 test('a connected game shows the partner and disconnects after a confirmation', function (): void {

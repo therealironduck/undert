@@ -140,6 +140,8 @@ new class extends Component
 
         if (! auth()->user()->acceptGameConnection($connectionId)) {
             $this->addError('connection', 'This request is no longer open.');
+        } elseif (! auth()->user()->focusGame($this->gameId)) {
+            $this->dispatch('open-focus-swap', gameId: $this->gameId);
         }
 
         $this->refreshConnection();
@@ -174,7 +176,7 @@ new class extends Component
 };
 ?>
 
-<div class="contents" x-data x-on:open-game-connection.window="$refs.connectionDialog.showModal(); $wire.open($event.detail.gameId)" x-on:connection-step-changed.window="setTimeout(() => $root.querySelector(`[data-step=${$event.detail.focus}]`)?.focus())">
+<div class="contents" x-data x-on:open-game-connection.window="$refs.connectionDialog.showModal(); $wire.open($event.detail.gameId)" x-on:open-focus-swap.window="$refs.connectionDialog.close()" x-on:connection-step-changed.window="setTimeout(() => $root.querySelector(`[data-step=${$event.detail.focus}]`)?.focus())">
     {{-- Each step removes the button that was pressed, so the focus moves on to what replaced it. --}}
     {{-- The browser owns the dialog's open attribute, so Livewire must not morph it away. --}}
     <dialog x-ref="connectionDialog" wire:ignore.self x-on:close="$wire.close()" x-on:click.self="$el.close()" aria-labelledby="game-connection-title" class="m-auto max-h-[85dvh] w-[calc(100%-2.5rem)] max-w-lg flex-col overflow-hidden rounded-card border border-edge bg-paper-2 text-ink backdrop:bg-paper/80 open:flex">

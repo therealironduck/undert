@@ -37,6 +37,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
             $channel.',GameLandscapeImageFetched' => '$refresh',
             $channel.',GameConnectionChanged' => '$refresh',
             'game-connection-changed' => '$refresh',
+            'focus-swapped' => '$refresh',
         ];
     }
 
@@ -143,9 +144,12 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
     public function acceptRequest(int $connectionId): void
     {
         $this->resetErrorBag('requests');
+        $gameId = $this->receivedRequests->find($connectionId)?->steam_game_id;
 
-        if (! auth()->user()->acceptGameConnection($connectionId)) {
+        if ($gameId === null || ! auth()->user()->acceptGameConnection($connectionId)) {
             $this->addError('requests', 'This request is no longer open.');
+        } elseif (! auth()->user()->focusGame($gameId)) {
+            $this->dispatch('open-focus-swap', gameId: $gameId);
         }
 
         $this->refreshRequests();
@@ -197,6 +201,7 @@ new #[Layout('components.signed-in-layout', ['title' => 'Dashboard'])] class ext
 
     {{-- Stays ahead of the content that comes and goes, because the browser closes an open dialog when an update moves it. --}}
     <livewire:game-connection-dialog />
+    <livewire:focus-swap-dialog />
 
     <x-private-games-notice />
 

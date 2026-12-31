@@ -787,6 +787,7 @@ test('players answer requests on the dashboard', function (): void {
     $player = User::factory()->create();
     [$accepted, $declined] = GameConnection::factory()->count(2)->for($player, 'recipient')->create();
     $player->steamGames()->attach([$accepted->steam_game_id, $declined->steam_game_id]);
+    $accepted->requester->steamGames()->attach($accepted->steam_game_id);
     GameConnection::factory()->create();
 
     Livewire::actingAs($player)->test('pages::dashboard')
@@ -801,6 +802,37 @@ test('players answer requests on the dashboard', function (): void {
 
     expect($accepted->refresh()->accepted_at)->not->toBeNull();
     expect($declined->fresh())->toBeNull();
+});
+
+test('accepting a request puts the game into a free focus slot', function (): void {
+    Queue::fake();
+    $player = User::factory()->create();
+    $request = GameConnection::factory()->for($player, 'recipient')->create();
+    $request->steamGame->users()->attach([$player->id, $request->requester_id]);
+
+    Livewire::actingAs($player)->test('pages::dashboard')
+        ->call('acceptRequest', $request->id)
+        ->assertNotDispatched('open-focus-swap')
+        ->assertSee('Swap '.$request->steamGame->name);
+
+    expect($player->steamGames()->sole()->pivot->focused_at)->not->toBeNull();
+    Queue::assertPushed(FetchUserSteamGameAchievements::class, 1);
+});
+
+test('accepting a request with full focus slots asks which game to replace', function (): void {
+    Queue::fake();
+    $player = User::factory()->create();
+    $request = GameConnection::factory()->for($player, 'recipient')->create();
+    $player->steamGames()->attach(SteamGame::factory()->count(3)->create(), ['focused_at' => now()]);
+    $player->steamGames()->attach($request->steam_game_id);
+
+    Livewire::actingAs($player)->test('pages::dashboard')
+        ->call('acceptRequest', $request->id)
+        ->assertHasNoErrors()
+        ->assertDispatched('open-focus-swap', gameId: $request->steam_game_id);
+
+    expect($request->refresh()->accepted_at)->not->toBeNull();
+    expect($player->steamGames()->findOrFail($request->steam_game_id)->pivot->focused_at)->toBeNull();
 });
 
 test('a focused game with an open request offers to view it', function (): void {
