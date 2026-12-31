@@ -54,6 +54,15 @@ new class extends Component
 
         unset($this->focusedGames);
     }
+
+    /** Frees a slot without filling it with the waiting game. */
+    public function removeFromFocus(int $gameId): void
+    {
+        auth()->user()->unfocusGame($gameId);
+        $this->dispatch('focus-swapped');
+
+        unset($this->focusedGames);
+    }
 };
 ?>
 
@@ -64,7 +73,7 @@ new class extends Component
             <div class="flex min-w-0 flex-col gap-1">
                 <h2 id="focus-swap-title" class="text-2xl">Swap into focus</h2>
                 @if ($this->game)
-                    <p class="break-words text-ink-2">Choose the game that makes room for <span class="font-semibold text-ink">{{ $this->game->name }}</span>.</p>
+                    <p class="break-words text-ink-2">Choose the game that makes room for <span class="font-semibold text-ink">{{ $this->game->name }}</span>, or remove one to free its slot.</p>
                 @endif
             </div>
             <button type="button" x-on:click="$refs.focusSwapDialog.close()" class="btn btn-text shrink-0">Close</button>
@@ -83,12 +92,13 @@ new class extends Component
             @else
                 <ul>
                     @foreach ($this->focusedGames as $game)
-                        <li wire:key="focused-game-{{ $game->id }}">
-                            <button type="button" wire:click="swapWith({{ $game->id }})" wire:loading.attr="disabled" wire:target="swapWith" aria-label="Swap out {{ $game->name }}" class="flex w-full cursor-pointer items-center gap-4 rounded-control p-2 text-left font-semibold hover:bg-paper-3 focus-visible:-outline-offset-2 active:bg-rule disabled:cursor-not-allowed disabled:opacity-55">
+                        <li wire:key="focused-game-{{ $game->id }}" class="flex items-center gap-1">
+                            <button type="button" wire:click="swapWith({{ $game->id }})" wire:loading.attr="disabled" wire:target="swapWith, removeFromFocus" aria-label="Swap out {{ $game->name }}" class="flex min-w-0 flex-1 cursor-pointer items-center gap-4 rounded-control p-2 text-left font-semibold hover:bg-paper-3 focus-visible:-outline-offset-2 active:bg-rule disabled:cursor-not-allowed disabled:opacity-55">
                                 <x-fallback-image :cover="[$game->coverUrl()]" :contain="[$game->iconUrl(), asset('images/game-placeholder.svg')]" class="aspect-[2/3] w-12 shrink-0 rounded-image bg-paper-3" />
                                 <span class="min-w-0 flex-1 break-words">{{ $game->name }}</span>
                                 <x-swap class="mr-2 size-5 text-muted" />
                             </button>
+                            <button type="button" wire:click="removeFromFocus({{ $game->id }})" wire:loading.attr="disabled" wire:target="swapWith, removeFromFocus" aria-label="Remove from focus: {{ $game->name }}" title="Remove from focus" class="btn btn-text mx-0 shrink-0">Remove</button>
                         </li>
                     @endforeach
                 </ul>
