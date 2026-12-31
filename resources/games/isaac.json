@@ -2704,274 +2704,324 @@
         "display_name": "Black Feather",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "42"
+        ],
+        "hint": "Defeat Ultra Greed as Eve",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Black_Feather",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "198",
         "display_name": "Lusty Blood",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "67"
+        ],
+        "hint": "Defeat Ultra Greed as Samson",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lusty_Blood",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "199",
         "display_name": "Lilith",
         "description": "Unlocked a new character.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "79"
+        ],
+        "hint": "Defeat Ultra Greed as Azazel",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Lilith",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "200",
         "display_name": "Key Bum",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "80"
+        ],
+        "hint": "Defeat Ultra Greed as Lazarus",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Key_Bum",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "201",
         "display_name": "GB Bug",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "81"
+        ],
+        "hint": "Defeat Ultra Greed as Eden",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/GB_Bug",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "202",
         "display_name": "Zodiac",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "82"
+        ],
+        "hint": "Defeat Ultra Greed as The Lost",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Zodiac",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "203",
         "display_name": "Box of Friends",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "199"
+        ],
+        "hint": "Defeat Ultra Greed as Lilith",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Box_of_Friends",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "218",
         "display_name": "Rune Bag",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "199",
+            "34"
+        ],
+        "hint": "Defeat Isaac as Lilith",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Rune_Bag",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "219",
         "display_name": "Cambion Conception",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "199",
+            "57"
+        ],
+        "hint": "Defeat ??? as Lilith",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cambion_Conception",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "220",
         "display_name": "Serpent's Kiss",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "34",
+            "199"
+        ],
+        "hint": "Defeat Satan as Lilith",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Serpent%27s_Kiss",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "221",
         "display_name": "Succubus",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "78",
+            "199"
+        ],
+        "hint": "Defeat The Lamb as Lilith",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Succubus",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "222",
         "display_name": "Immaculate Conception",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "199"
+        ],
+        "hint": "Complete the Boss Rush as Lilith",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Immaculate_Conception",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "224",
         "display_name": "Gold Heart",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "265"
+        ],
+        "hint": "Complete XXXXXXXXL (challenge #21)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Hearts",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "225",
         "display_name": "Get out of Jail Free Card",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "266"
+        ],
+        "hint": "Complete SPEED! (challenge #22)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Get_out_of_Jail_Free_Card",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "226",
         "display_name": "Gold Bomb",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "267"
+        ],
+        "hint": "Complete Blue Bomber (challenge #23)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Bombs#Golden_Bomb",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "227",
         "display_name": "2 new pills",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "268"
+        ],
+        "hint": "Complete PAY TO PLAY (challenge #24)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Pills#Percs!",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "228",
         "display_name": "2 new pills",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "269"
+        ],
+        "hint": "Complete Have a Heart (challenge #25)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Pills#Re-Lax",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "229",
         "display_name": "Poker Chip",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "270"
+        ],
+        "hint": "Complete I RULE! (challenge #26)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Poker_Chip",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "230",
         "display_name": "Stud Finder",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "271"
+        ],
+        "hint": "Complete BRAINS! (challenge #27)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Stud_Finder",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "231",
         "display_name": "D8",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "272"
+        ],
+        "hint": "Complete PRIDE DAY! (challenge #28)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/D8",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "232",
         "display_name": "Kidney Stone",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "273"
+        ],
+        "hint": "Complete Onan's Streak (challenge #29)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Kidney_Stone",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "233",
         "display_name": "Blank Rune",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 3,
+        "requires": [
+            "274"
+        ],
+        "hint": "Complete The Guardian (challenge #30)",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Blank_Rune_(Achievement)",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "234",
         "display_name": "Blue Womb",
         "description": "Unlocked a hidden chapter.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "162"
+        ],
+        "hint": "Defeat Mom's Heart 10 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/%3F%3F%3F_(Floor)",
         "skipped": false,
         "type": "passive"
     },
@@ -2980,10 +3030,10 @@
         "display_name": "Lucky Pennies",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
+        "weight": 4,
         "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "hint": "Donate 2 Coins to the Greed Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Coins#Lucky_Penny",
         "skipped": false,
         "type": "passive"
     },
@@ -2992,10 +3042,12 @@
         "display_name": "Wooden Nickel",
         "description": "Unlocked a new item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 2,
+        "requires": [
+            "243"
+        ],
+        "hint": "Donate 33 Coins to the Greed Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Wooden_Nickel",
         "skipped": false,
         "type": "passive"
     },
@@ -3004,10 +3056,13 @@
         "display_name": "Cain holds Paperclip",
         "description": "Unlocked a new starting item.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 4,
+        "requires": [
+            "2",
+            "244"
+        ],
+        "hint": "Donate 68 Coins to the Greed Donation Machine",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Cain",
         "skipped": false,
         "type": "passive"
     },
@@ -3016,33 +3071,35 @@
         "display_name": "XXXXXXXXL",
         "description": "Unlocked Challenge #21.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/XXXXXXXXL",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "266",
         "display_name": "SPEED!",
         "description": "Unlocked Challenge #22.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/SPEED!",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "267",
         "display_name": "Blue Bomber",
         "description": "Unlocked Challenge #23.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
+        "weight": 1,
+        "requires": [
+            "234"
+        ],
+        "hint": "Destroy 10 Tinted Rocks and defeat Mom's Heart 11 times",
         "wiki_url": null,
         "skipped": false,
         "type": "passive"
@@ -3052,10 +3109,12 @@
         "display_name": "PAY TO PLAY",
         "description": "Unlocked Challenge #24.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "21"
+        ],
+        "hint": "Defeat Isaac as Cain and destroy 10 Tinted Rocks",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/PAY_TO_PLAY",
         "skipped": false,
         "type": "passive"
     },
@@ -3064,34 +3123,38 @@
         "display_name": "Have a heart",
         "description": "Unlocked Challenge #25.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Have_a_Heart",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "270",
         "display_name": "I RULE!",
         "description": "Unlocked Challenge #26.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "78"
+        ],
+        "hint": "Defeat Mega Satan and unlock The Negative",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/I_RULE!",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "271",
         "display_name": "BRAINS!",
         "description": "Unlocked Challenge #27.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "34"
+        ],
+        "hint": "Defeat Isaac 5 times",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/BRAINS!",
         "skipped": false,
         "type": "passive"
     },
@@ -3100,22 +3163,25 @@
         "display_name": "PRIDE DAY!",
         "description": "Unlocked Challenge #28.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/PRIDE_DAY!",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "273",
         "display_name": "Onan's Streak",
         "description": "Unlocked Challenge #29.",
         "hidden": false,
-        "weight": null,
-        "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "weight": 1,
+        "requires": [
+            "34",
+            "3"
+        ],
+        "hint": "Unlock Judas and It Lives.",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/Onan%27s_Streak",
         "skipped": false,
         "type": "passive"
     },
@@ -3124,12 +3190,12 @@
         "display_name": "The Guardian",
         "description": "Unlocked Challenge #30.",
         "hidden": false,
-        "weight": null,
+        "weight": 1,
         "requires": [],
-        "hint": null,
-        "wiki_url": null,
+        "hint": "Defeat Mom",
+        "wiki_url": "https://bindingofisaacrebirth.fandom.com/wiki/The_Guardian",
         "skipped": false,
-        "type": "passive"
+        "type": "active"
     },
     {
         "name": "205",
