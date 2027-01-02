@@ -1788,16 +1788,16 @@
         },
         {
             "name": "laravel/horizon",
-            "version": "v5.52.0",
+            "version": "v5.53.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/horizon.git",
-                "reference": "8ea23ed9a48a0c08962314761dbd91cdd57fee7e"
+                "reference": "d273c66f86a2af6ffba6a5723afd0f189da118e0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/horizon/zipball/8ea23ed9a48a0c08962314761dbd91cdd57fee7e",
-                "reference": "8ea23ed9a48a0c08962314761dbd91cdd57fee7e",
+                "url": "https://api.github.com/repos/laravel/horizon/zipball/d273c66f86a2af6ffba6a5723afd0f189da118e0",
+                "reference": "d273c66f86a2af6ffba6a5723afd0f189da118e0",
                 "shasum": ""
             },
             "require": {
@@ -1861,11 +1861,10 @@
                 "queue"
             ],
             "support": {
-                "issues": "https://github.com/laravel/horizon/issues",
-                "source": "https://github.com/laravel/horizon/tree/v5.52.0"
+                "source": "https://github.com/laravel/horizon/tree/v5.53.0"
             },
-            "time": "2026-11-16T15:32:25+00:00",
-            "published-time": "2026-11-17T15:16:42+00:00"
+            "time": "2027-01-01T22:28:17+00:00",
+            "published-time": "2027-01-01T22:31:09+00:00"
         },
         {
             "name": "laravel/nightwatch",
@@ -2366,16 +2365,16 @@
         },
         {
             "name": "laravel/telescope",
-            "version": "v5.29.0",
+            "version": "v5.30.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/telescope.git",
-                "reference": "ccd60c1bca4fd7d125234f2bf8d572229ff3c44a"
+                "reference": "1a690fd7eaddeb95ed89bd9badf4451f9ecba42a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/telescope/zipball/ccd60c1bca4fd7d125234f2bf8d572229ff3c44a",
-                "reference": "ccd60c1bca4fd7d125234f2bf8d572229ff3c44a",
+                "url": "https://api.github.com/repos/laravel/telescope/zipball/1a690fd7eaddeb95ed89bd9badf4451f9ecba42a",
+                "reference": "1a690fd7eaddeb95ed89bd9badf4451f9ecba42a",
                 "shasum": ""
             },
             "require": {
@@ -2428,10 +2427,10 @@
                 "monitoring"
             ],
             "support": {
-                "source": "https://github.com/laravel/telescope/tree/v5.29.0"
+                "source": "https://github.com/laravel/telescope/tree/v5.30.0"
             },
-            "time": "2026-11-11T14:11:33+00:00",
-            "published-time": "2026-11-17T15:22:35+00:00"
+            "time": "2027-01-01T22:28:29+00:00",
+            "published-time": "2027-01-01T22:31:43+00:00"
         },
         {
             "name": "laravel/tinker",
@@ -10464,16 +10463,16 @@
         },
         {
             "name": "laravel/boost",
-            "version": "v2.11.2",
+            "version": "v2.11.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/boost.git",
-                "reference": "df11f33496bb31fb6b452eb78550941c9208a3fc"
+                "reference": "9df1f74875dd2242b153f1d9a7ed01fa454c51c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/boost/zipball/df11f33496bb31fb6b452eb78550941c9208a3fc",
-                "reference": "df11f33496bb31fb6b452eb78550941c9208a3fc",
+                "url": "https://api.github.com/repos/laravel/boost/zipball/9df1f74875dd2242b153f1d9a7ed01fa454c51c9",
+                "reference": "9df1f74875dd2242b153f1d9a7ed01fa454c51c9",
                 "shasum": ""
             },
             "require": {
@@ -10528,8 +10527,8 @@
                 "issues": "https://github.com/laravel/boost/issues",
                 "source": "https://github.com/laravel/boost"
             },
-            "time": "2026-12-18T07:46:33+00:00",
-            "published-time": "2026-12-18T07:47:41+00:00"
+            "time": "2027-01-01T16:38:52+00:00",
+            "published-time": "2027-01-01T16:39:38+00:00"
         },
         {
             "name": "laravel/mcp",
